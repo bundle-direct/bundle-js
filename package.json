@@ -1,0 +1,60 @@
+{
+  "name": "@bundle-direct/sdk",
+  "version": "0.1.0",
+  "description": "Official Bundle SDK for JavaScript and TypeScript: Web API client, OAuth, request verification, webhooks and agents.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://bundle.direct/developers/sdks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bundle-direct/bundle-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bundle-direct/bundle-js/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "import": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "require": {
+          "types": "./dist/index.d.cts",
+          "default": "./dist/index.cjs"
+        }
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "spec": "node ../spec/build.ts",
+    "generate": "node ../spec/build.ts && openapi-ts && node scripts/methods.ts",
+    "check": "node ../spec/build.ts --check && openapi-ts && node scripts/methods.ts && git diff --exit-code -- src/generated src/methods.gen.ts",
+    "build": "tsdown",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@types/node": "^26.6.5",
+    "tsdown": "0.23.10",
+    "typescript": "~5.9.3",
+    "vitest": "~4.1.12"
+  }
+}
