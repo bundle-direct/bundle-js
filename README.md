@@ -1,3 +1,5 @@
+<img src="https://github.com/bundle-direct.png" alt="Bundle" width="64" height="64">
+
 # @bundle-direct/sdk
 
 The official Bundle SDK for JavaScript and TypeScript (Node 20+, Cloudflare Workers, Deno, Bun, browsers).
