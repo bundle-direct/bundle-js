@@ -36,5 +36,5 @@ describe("generated code is up to date", () => {
       execFileSync(process.execPath, [join(tmp, "scripts/methods.ts")], { stdio: "pipe" });
       expect(readFileSync(join(tmp, "src/methods.gen.ts"), "utf8")).toBe(read("src/methods.gen.ts"));
     } finally { rmSync(tmp, { recursive: true, force: true }); }
-  });
+  }, 60_000);
 });

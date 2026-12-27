@@ -1,6 +1,6 @@
 {
   "name": "@bundle-direct/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Bundle SDK for JavaScript and TypeScript: Web API client, OAuth, request verification, webhooks and agents.",
   "license": "MIT",
   "type": "module",

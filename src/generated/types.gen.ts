@@ -4,6 +4,325 @@ export type ClientOptions = {
     baseUrl: 'https://app.bundle.direct' | (string & {});
 };
 
+export type AccentColor = 'indigo' | 'teal' | 'orange' | 'purple';
+
+export type AcceptInviteResponse = {
+    workspace: Workspace;
+    alreadyMember: boolean;
+};
+
+export type AcceptSalesAiProposalRequest = {
+    shown: string;
+};
+
+export type AccessPolicy = {
+    level: 'full' | 'restricted';
+    sponsorId?: string;
+    organization?: Organization;
+    expiresAt?: number;
+    pageIds?: Array<string>;
+    maxChannels?: number;
+    can: Capabilities;
+};
+
+export type AccountDeletionAction = 'transfer' | 'deleteWithAccount';
+
+export type AccountDeletionWorkspace = {
+    id: string;
+    name: string;
+    slug: string;
+    action: AccountDeletionAction;
+    otherMembers: number;
+};
+
+export type AccountEmail = {
+    id: string;
+    email: string;
+    primary: boolean;
+    verified: boolean;
+    addedAt: number;
+};
+
+export type AccountEmailResponse = {
+    email: AccountEmail;
+};
+
+export type AccountPasskey = {
+    id: string;
+    name?: string;
+    createdAt: number;
+    lastUsedAt?: number;
+    deviceType: 'singleDevice' | 'multiDevice';
+    backedUp: boolean;
+};
+
+export type AccountPhone = {
+    number: string;
+    last4: string;
+    verifiedAt: number;
+};
+
+export type AccountResponse = {
+    userId: string;
+    email?: string;
+    name: string;
+    locale: Locale;
+    providers: Array<SignInProvider>;
+    ownedWorkspaces: Array<OwnedWorkspace>;
+    deletionBlockedBy: Array<string>;
+    deletionPlan?: Array<AccountDeletionWorkspace>;
+    emails?: Array<AccountEmail>;
+    hasPassword?: boolean;
+    passwordChangedAt?: number;
+    freshSignup?: boolean;
+    passkeys?: Array<AccountPasskey>;
+    twoFactorEnabled?: boolean;
+    backupCodesRemaining?: number;
+    emailCode?: boolean;
+    phoneSignIn?: boolean;
+    phone?: AccountPhone;
+    phoneImport?: PhoneImport;
+    phoneRequired?: boolean;
+    phoneCountries?: Array<string>;
+    phoneVoice?: boolean;
+};
+
+export type AccountSession = {
+    id: string;
+    createdAt: number;
+    updatedAt: number;
+    expiresAt: number;
+    userAgent?: string;
+    deviceName?: string;
+    city?: string;
+    country?: string;
+    current: boolean;
+};
+
+export type ActivitiesReportResponse = {
+    building?: ReportBuilding;
+    period: ReportRange;
+    previous: ReportRange;
+    timeZone: string;
+    total: ReportActivityTotal;
+    kinds: Array<ReportActivityKindRow>;
+    owners: Array<ReportActivityOwnerRow>;
+    tags: Array<ReportTagRow>;
+};
+
+export type ActivityCounts = {
+    open: number;
+    overdue: number;
+    doneWeek: number;
+};
+
+export type ActivityItem = {
+    id: string;
+    kind: 'member_joined';
+    userId: string;
+    via: 'domain';
+    domain: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'mention';
+    userId: string;
+    channelId: string;
+    messageId: string;
+    threadRootId?: string;
+    broadcast?: 'here' | 'channel' | 'everyone';
+    groupHandle?: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'thread_reply';
+    userIds: Array<string>;
+    count: number;
+    channelId: string;
+    threadRootId: string;
+    messageId: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'reaction';
+    userIds: Array<string>;
+    emoji: string;
+    channelId: string;
+    messageId: string;
+    threadRootId?: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'channel_added';
+    userId: string;
+    channelId: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'reminder';
+    laterId: string;
+    channelId?: string;
+    messageId?: string;
+    threadRootId?: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'event_reminder';
+    eventId: string;
+    at: number;
+    start: number;
+    title: string;
+    allDay?: boolean;
+    change?: 'invited' | 'changed' | 'cancelled';
+    by?: string;
+    response?: RsvpStatus;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'doc_mention';
+    userId: string;
+    pageId: string;
+    blockId?: string;
+    huddleId?: string;
+    title: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'doc_comment';
+    userIds: Array<string>;
+    pageId: string;
+    commentId: string;
+    title: string;
+    preview: string;
+    count: number;
+    ts: number;
+    unread?: boolean;
+    threadId?: string;
+    reason?: 'mention' | 'reply' | 'assigned' | 'owner' | 'resolved';
+    row?: boolean;
+} | {
+    id: string;
+    kind: 'keyword';
+    userId: string;
+    channelId: string;
+    messageId: string;
+    threadRootId?: string;
+    keyword: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'deal';
+    reason: 'assigned' | 'activityDue' | 'won' | 'new';
+    userId?: string;
+    pageId: string;
+    title: string;
+    preview?: string;
+    activityId?: string;
+    ts: number;
+    unread?: boolean;
+} | {
+    id: string;
+    kind: 'app_message';
+    appId: string;
+    userId: string;
+    channelId: string;
+    messageId: string;
+    threadRootId?: string;
+    preview: string;
+    ts: number;
+    unread?: boolean;
+};
+
+export type ActivityKind = 'note' | 'call' | 'meeting' | 'email' | 'task';
+
+export type ActivityPrefs = {
+    broadcasts: boolean;
+    reactions: boolean;
+};
+
+export type ActivityPrefsResponse = {
+    prefs: ActivityPrefs;
+};
+
+export type ActivityResponse = {
+    activity: CrmActivity;
+};
+
+export type AddAccountEmailRequest = {
+    email: string;
+};
+
+export type AddAgentConnectorRequest = {
+    directoryId?: string;
+    name: string;
+    url: string;
+    transport?: AgentConnectorTransport;
+    auth: AgentConnectorAuth;
+    headerName?: string;
+    secret?: string;
+    client?: 'web' | 'desktop' | 'ios' | 'android';
+};
+
+export type AddAgentSkillRequest = {
+    pageId: string;
+};
+
+export type AddChannelMembersRequest = {
+    userIds: Array<string>;
+};
+
+export type AddDriveVersionRequest = {
+    fileId: string;
+    baseVersion?: number;
+    device?: string;
+};
+
+export type AddMailDomainRequest = {
+    domain: string;
+    mailboxes?: MailboxesFor;
+    aliasOf?: string;
+};
+
+export type AddPageHtmlRequest = {
+    title?: string;
+    summary?: string;
+    html?: string;
+    afterBlockId?: string;
+    replaces?: string;
+    fromFileId?: string;
+};
+
+export type AddPageHtmlResponse = {
+    blockId: string;
+    htmlId: string;
+    version: number;
+};
+
+export type AddRestApiRequest = {
+    name: string;
+    rest: RestApi;
+    secrets?: RestSecretsInput;
+};
+
+export type AddSignPageRequest = {
+    pageId: string;
+};
+
 export type AgentAddReactionRequest = {
     emoji: string;
 };
@@ -243,6 +562,13 @@ export type AgentBootstrapResponse = {
             title: string;
             at?: number;
         };
+        icon?: {
+            kind: 'emoji';
+            emoji: string;
+        } | {
+            kind: 'image';
+            url: string;
+        };
     }>;
     memberships: Array<{
         channelId: string;
@@ -391,6 +717,7 @@ export type AgentBootstrapResponse = {
     }>;
     seq: number;
     aiAvailable?: boolean;
+    aiOff?: boolean;
     mail?: boolean;
     pageHtmlEmbeds?: boolean;
     embeddedTools?: boolean;
@@ -414,6 +741,59 @@ export type AgentBootstrapResponse = {
     country?: string;
 };
 
+export type AgentChange = {
+    field: string;
+    from: string;
+    to: string;
+};
+
+export type AgentConnector = {
+    id: string;
+    agentId: string;
+    kind?: AgentConnectorKind;
+    rest?: RestApi;
+    name: string;
+    url: string;
+    directoryId?: string;
+    logoUrl?: string;
+    transport: AgentConnectorTransport;
+    auth: AgentConnectorAuth;
+    hasSecret: boolean;
+    headerName?: string;
+    state: AgentConnectorState;
+    error?: string;
+    signedInAs?: string;
+    enabled: boolean;
+    tools: Array<AgentTool>;
+    addedBy: string;
+    addedAt: number;
+    lastUsedAt?: number;
+};
+
+export type AgentConnectorAuth = 'oauth' | 'header' | 'none';
+
+export type AgentConnectorKind = 'mcp' | 'rest';
+
+export type AgentConnectorRequest = {
+    id: string;
+    agentId?: string;
+    directoryId?: string;
+    name: string;
+    url?: string;
+    note?: string;
+    requestedBy: string;
+    requestedAt: number;
+};
+
+export type AgentConnectorResponse = {
+    connector: AgentConnector;
+    authUrl?: string;
+};
+
+export type AgentConnectorState = 'connecting' | 'needs_auth' | 'ready' | 'failed';
+
+export type AgentConnectorTransport = 'auto' | 'streamable-http' | 'sse';
+
 export type AgentGetEventsResponse = {
     subscription: {
         url: string;
@@ -422,7 +802,133 @@ export type AgentGetEventsResponse = {
         createdAt: number;
         updatedAt: number;
         loopAt?: number;
-    } | null;
+    };
+};
+
+export type AgentHistoryEntry = {
+    version: number;
+    actorId: string;
+    at: number;
+    kind: AgentHistoryKind;
+    changes: Array<AgentChange>;
+};
+
+export type AgentHistoryKind = 'edited' | 'paused' | 'resumed' | 'editors' | 'owner' | 'deleted' | 'restored' | 'duplicated';
+
+export type AgentHistoryResponse = {
+    entries: Array<AgentHistoryEntry>;
+    nextBefore?: number;
+};
+
+export type AgentInternetPolicy = {
+    allowed: boolean;
+    mode: 'block' | 'allow';
+    domains: Array<string>;
+    maxSearches: number;
+    maxFetches: number;
+};
+
+export type AgentJob = {
+    id: string;
+    agentId: string;
+    name: string;
+    trigger: AgentJobTrigger;
+    instructions: string;
+    channelId?: string;
+    limits: AgentJobLimits;
+    state: AgentJobState;
+    reason?: AgentJobReason;
+    tested: boolean;
+    version: number;
+    authorId: string;
+    nextRunAt?: number;
+    lastRunAt?: number;
+};
+
+export type AgentJobLimits = {
+    perHour: number;
+    perDay: number;
+};
+
+export type AgentJobPolicy = {
+    enabled: boolean;
+    perHour: number;
+    perDay: number;
+    agentCreditsPerMonth: number;
+    workspaceCreditsPerMonth: number;
+};
+
+export type AgentJobPolicyResponse = {
+    policy: AgentJobPolicy;
+};
+
+export type AgentJobReason = 'failures' | 'agent_changed' | 'owner_gone' | 'author_gone' | 'no_access' | 'hour_limit' | 'day_limit' | 'credit_limit' | 'workspace_limit' | 'run_limit' | 'agent_off' | 'policy_off' | 'stopped' | 'model' | 'credits' | 'unavailable' | 'timed_out' | 'unassigned' | 'row_gone';
+
+export type AgentJobResponse = {
+    job: AgentJob;
+};
+
+export type AgentJobRun = {
+    id: string;
+    jobId?: string;
+    jobName: string;
+    task?: AgentTaskRef;
+    agentId: string;
+    state: AgentJobRunState;
+    reason?: AgentJobReason;
+    test: boolean;
+    event: string;
+    startedAt: number;
+    endedAt?: number;
+    outcome?: string;
+    steps: Array<AgentJobStep>;
+    credits: number;
+};
+
+export type AgentJobRunResponse = {
+    run: AgentJobRun;
+};
+
+export type AgentJobRunsResponse = {
+    runs: Array<AgentJobRun>;
+    nextBefore?: string;
+};
+
+export type AgentJobRunState = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'skipped' | 'stopped';
+
+export type AgentJobsResponse = {
+    jobs: Array<AgentJob>;
+    policy: AgentJobPolicy;
+    usage: AgentJobUsage;
+    canManage: boolean;
+};
+
+export type AgentJobState = 'off' | 'on';
+
+export type AgentJobStep = {
+    tool: string;
+    connector: string;
+    state: 'did' | 'would' | 'refused';
+    input?: string;
+};
+
+export type AgentJobTrigger = {
+    type: 'schedule';
+    schedule: WorkflowSchedule;
+} | {
+    type: 'message';
+    channelId: string;
+    words?: Array<string>;
+    fromIds?: Array<string>;
+} | {
+    type: 'row';
+    databaseId: string;
+    on: 'added' | 'changed';
+};
+
+export type AgentJobUsage = {
+    agentCredits: number;
+    workspaceCredits: number;
 };
 
 export type AgentListChannelsResponse = {
@@ -453,6 +959,13 @@ export type AgentListChannelsResponse = {
             title: string;
             at?: number;
         };
+        icon?: {
+            kind: 'emoji';
+            emoji: string;
+        } | {
+            kind: 'image';
+            url: string;
+        };
     }>;
 };
 
@@ -463,6 +976,19 @@ export type AgentListMessagesResponse = {
      * Thread pages: the seq of the last reply the caller read.
      */
     lastReadSeq?: number;
+};
+
+export type AgentPageGrant = {
+    pageId: string;
+    access: PageAccess;
+    grantedBy?: string;
+    grantedAt?: number;
+};
+
+export type AgentPagesResponse = {
+    pages: Array<AgentPageGrant>;
+    hidden: number;
+    full: boolean;
 };
 
 export type AgentPostMessageRequest = {
@@ -488,6 +1014,39 @@ export type AgentPostMessageRequest = {
 export type AgentPostMessageResponse = {
     message: Message;
 };
+
+export type AgentProfile = {
+    runtime: 'hosted' | 'external';
+    model?: string;
+    description?: string;
+    state: AgentState;
+    activity?: string;
+    appId?: string;
+    internet?: boolean;
+    pages?: boolean;
+    instructions?: string;
+    dmOpen?: boolean;
+    acceptsMessages?: boolean;
+    messagesAllowed?: boolean;
+    paused?: {
+        at: number;
+        by: string;
+        reason?: string;
+    };
+    connectorCount?: number;
+    searchesThisWeek?: number;
+    sales?: boolean;
+};
+
+export type AgentReach = {
+    chat: AgentReachLevel;
+    docs: AgentReachLevel;
+    databases: AgentReachLevel;
+    files: AgentReachLevel;
+    sales?: AgentReachLevel;
+};
+
+export type AgentReachLevel = 'off' | 'read' | 'ask' | 'change';
 
 export type AgentRealtimeTicketResponse = {
     ticket: string;
@@ -522,7 +1081,73 @@ export type AgentSetEventsResponse = {
         createdAt: number;
         updatedAt: number;
         loopAt?: number;
-    } | null;
+    };
+};
+
+export type AgentSettings = {
+    agentId: string;
+    version: number;
+    displayName: string;
+    description: string;
+    runtime: 'hosted' | 'external';
+    model?: string;
+    instructions: string;
+    dmOpen: boolean;
+    ownerId: string;
+    editorIds: Array<string>;
+    canManage: boolean;
+    reach?: AgentReach;
+};
+
+export type AgentSettingsResponse = {
+    settings: AgentSettings;
+};
+
+export type AgentSkill = {
+    id: string;
+    agentId: string;
+    pageId: string;
+    title: string;
+    enabled: boolean;
+    addedBy: string;
+    addedAt: number;
+};
+
+export type AgentSkillResponse = {
+    skill: AgentSkill;
+};
+
+export type AgentState = 'idle' | 'working' | 'waiting' | 'error' | 'offline';
+
+export type AgentTaskRef = {
+    rowId: string;
+    databaseId: string;
+    title: string;
+};
+
+export type AgentTool = {
+    name: string;
+    title?: string;
+    description?: string;
+    kind: AgentToolKind;
+    method?: RestMethod;
+    path?: string;
+    permission: AgentToolPermission;
+    allowLocked: boolean;
+};
+
+export type AgentToolKind = 'read' | 'write' | 'destructive';
+
+export type AgentToolPermission = 'allow' | 'ask' | 'off';
+
+export type AgentToolsPolicy = {
+    enabled: boolean;
+    whoCanAdd: 'admins' | 'sponsors';
+    servers: 'any' | 'directory' | 'approved';
+    approvedHosts: Array<string>;
+    writesAsk: boolean;
+    internet: AgentInternetPolicy;
+    htmlPreviews?: HtmlPreviewsPolicy;
 };
 
 export type AgentWorkspacesResponse = {
@@ -559,6 +1184,223 @@ export type AgentWorkspacesResponse = {
     }>;
 };
 
+export type AiAccess = {
+    workspaceOff: boolean;
+    groupIds: Array<string>;
+    userIds: Array<string>;
+};
+
+export type AiAccessResponse = {
+    access: AiAccess;
+};
+
+export type AiBranch = {
+    id: VariableKey;
+    when: string;
+};
+
+export type AiCollectField = {
+    key: VariableKey;
+    label: string;
+};
+
+export type AiCreditPack = 'usd5' | 'usd10' | 'usd25';
+
+export type AiCreditsCheckoutResponse = {
+    url: string;
+};
+
+export type AiDecideStep = {
+    type: 'ai_decide';
+    id: StepId;
+    condition?: WorkflowCondition;
+    agentId: string;
+    maxCredits?: number;
+    input: string;
+    branches: Array<AiBranch>;
+};
+
+export type AiStepAgent = {
+    id: string;
+    name: string;
+    state: 'on' | 'paused' | 'deleted';
+    ownerId?: string;
+    tools: Array<AiStepTool>;
+};
+
+export type AiStepState = 'done' | 'ai_off' | 'agent_paused' | 'agent_deleted' | 'tool_missing' | 'cap' | 'no_credits' | 'waiting_approval' | 'denied' | 'waiting_reply' | 'no_reply' | 'skipped_test' | 'failed';
+
+export type AiStepTool = {
+    id: AiToolId;
+    name: string;
+    area: string;
+    writes: boolean;
+    blocked?: AiToolBlock;
+};
+
+export type AiStepTrace = {
+    agentId: string;
+    state: AiStepState;
+    saw: Array<AiTraceSaw>;
+    calls: Array<AiTraceCall>;
+    credits: number;
+    costMicros: number;
+    chose?: string;
+    reason?: string;
+    test?: boolean;
+};
+
+export type AiToolBlock = 'agent_off' | 'outward' | 'level' | 'owner';
+
+export type AiToolId = string;
+
+export type AiTraceCall = {
+    tool: AiToolId;
+    status: AiTraceCallStatus;
+};
+
+export type AiTraceCallStatus = 'ok' | 'error' | 'not_allowed' | 'needs_ok' | 'denied';
+
+export type AiTraceSaw = {
+    source: string;
+    label: string;
+    chars: number;
+};
+
+export type AiUsage = {
+    month: string;
+    usedMicros: number;
+    fromCreditsMicros: number;
+    allowanceMicros: number;
+    creditsMicros: number;
+    resetsAt: number;
+    paused: boolean;
+    founding: boolean;
+    canBuy: boolean;
+};
+
+export type AiUsageEntry = {
+    id: string;
+    at: number;
+    feature: string;
+    agentId?: string;
+    requesterId?: string;
+    models: Array<string>;
+    calls: number;
+    inputTokens: number;
+    outputTokens: number;
+    cachedInputTokens: number;
+    audioMs: number;
+    costMicros: number;
+};
+
+export type AiUsageHistoryResponse = {
+    entries: Array<AiUsageEntry>;
+    nextCursor?: string;
+};
+
+export type AiUsageKind = 'agents' | 'other';
+
+export type AiUsageResponse = {
+    usage: AiUsage;
+};
+
+export type AnswerMailInviteRequest = {
+    response: 'accepted' | 'declined' | 'tentative';
+    scope?: 'series' | 'occurrence';
+};
+
+export type App = {
+    id: string;
+    name: string;
+    description?: string;
+    iconUrl?: string;
+    ownerWorkspaceId: string;
+    external: boolean;
+    botUserId: string;
+    clientId: string;
+    scopes: Array<AppScope>;
+    redirectUrls: Array<string>;
+    interactivityUrl?: string;
+    optionsUrl?: string;
+    eventsUrl?: string;
+    events?: Array<AppEventType>;
+    eventsLoopAt?: number;
+    socketMode?: boolean;
+    socketConnections?: number;
+    userScopes?: Array<UserScope>;
+    tokenRotation?: boolean;
+    commands: Array<AppCommand>;
+    workflowSteps?: Array<AppWorkflowStep>;
+    createdBy: string;
+    createdAt: number;
+    installedAt: number;
+};
+
+export type AppAuthor = {
+    appId: string;
+    name: string;
+    iconUrl?: string;
+};
+
+export type AppCommand = {
+    command: SlashCommandName;
+    url: string;
+    description: string;
+    usageHint?: string;
+};
+
+export type AppearanceSettings = {
+    accent?: AccentColor;
+    theme?: ThemeSetting;
+    chatBackground?: string;
+};
+
+export type AppearanceSettingsResponse = {
+    settings: AppearanceSettings;
+};
+
+export type AppEventType = 'message.channels' | 'message.groups' | 'message.im' | 'message.mpim' | 'app_mention' | 'reaction_added' | 'reaction_removed' | 'member_joined_channel' | 'member_left_channel' | 'channel_created' | 'channel_rename' | 'file_shared' | 'pin_added' | 'pin_removed' | 'user_change' | 'team_join' | 'channel_archive' | 'channel_unarchive' | 'team_rename';
+
+export type AppHome = {
+    appId: string;
+    botUserId: string;
+    app: AppAuthor;
+    view?: KitHomeView;
+    viewId?: string;
+    hash?: string;
+};
+
+export type AppHomeResponse = {
+    home: AppHome;
+};
+
+export type AppInteractionResponse = {
+    ephemeral?: EphemeralMessage;
+    message?: Message;
+    views?: ViewStack;
+};
+
+export type AppLevelToken = {
+    id: string;
+    name: string;
+    scopes: Array<'connections:write'>;
+    createdBy: string;
+    createdAt: number;
+    lastUsedAt?: number;
+};
+
+export type AppPassword = {
+    id: string;
+    label: string | null;
+    createdAt: number;
+    usedAt: number | null;
+};
+
+export type AppResponse = {
+    app: App;
+};
+
 export type AppsConnectionsOpenResponse = {
     ok?: boolean;
     /**
@@ -566,6 +1408,117 @@ export type AppsConnectionsOpenResponse = {
      */
     url?: string;
 };
+
+export type AppScope = 'chat:write' | 'channels:read' | 'channels:history' | 'users:read' | 'reactions:write' | 'commands' | 'groups:read' | 'groups:history' | 'im:history' | 'mpim:history' | 'app_mentions:read' | 'reactions:read' | 'crm:read' | 'crm:write' | 'channels:join' | 'im:write' | 'mpim:write' | 'pins:read' | 'pins:write' | 'files:write' | 'search:read' | 'files:read' | 'team:read' | 'docs:read' | 'docs:write' | 'calendar:read' | 'calendar:write';
+
+export type AppSecretKind = 'botToken' | 'clientSecret' | 'signingSecret';
+
+export type AppSecretResponse = {
+    kind: AppSecretKind;
+    secret: string;
+};
+
+export type AppStepCallbackId = string;
+
+export type AppStepInput = {
+    name: VariableKey;
+    label: string;
+    type: WorkflowVarType;
+    required?: boolean;
+};
+
+export type AppStepOutput = {
+    name: VariableKey;
+    type: WorkflowVarType;
+};
+
+export type AppUserGrant = {
+    id: string;
+    appId: string;
+    appName: string;
+    appIconUrl?: string;
+    workspaceId: string;
+    workspaceName: string;
+    scopes: Array<UserScope>;
+    createdAt: number;
+    lastUsedAt?: number;
+};
+
+export type AppView = {
+    id: string;
+    app: AppAuthor;
+    view: KitView;
+    hash: string;
+    channelId?: string;
+};
+
+export type AppWorkflowStep = {
+    callbackId: AppStepCallbackId;
+    title: string;
+    description?: string;
+    inputs: Array<AppStepInput>;
+    outputs: Array<AppStepOutput>;
+};
+
+export type AskAgentStep = {
+    type: 'ask_agent';
+    id: StepId;
+    condition?: WorkflowCondition;
+    agentId: string;
+    maxCredits?: number;
+    instruction: string;
+    tools: Array<AiToolId>;
+    output: VariableKey;
+};
+
+export type AssignConversationRequest = {
+    assignee: InboxAssignee & ({
+        [key: string]: unknown;
+    } | null);
+};
+
+export type AtRiskDeal = {
+    dealId: string;
+    pipelineId: string;
+    title: string;
+    value: number;
+    flags: Array<AtRiskFlag>;
+};
+
+export type AtRiskFlag = {
+    reason: AtRiskReason;
+    days?: number;
+};
+
+export type AtRiskReason = 'noNextActivity' | 'noOwner' | 'proposalWaiting' | 'rotting';
+
+export type Attendee = {
+    userId?: string;
+    email?: EmailAddress;
+    name?: string;
+    response: RsvpStatus;
+    optional?: boolean;
+    occurrenceResponses?: Array<{
+        at: number;
+        response: RsvpStatus;
+        following?: boolean;
+    }>;
+};
+
+export type AuditLogEntry = {
+    id: string;
+    action: string;
+    actorId?: string;
+    target: string;
+    details: {
+        [key: string]: string | number | boolean;
+    };
+    createdAt: number;
+};
+
+export type AuditLogType = 'agent.tool' | 'agent.web';
+
+export type AuthResult = 'pass' | 'fail' | 'softfail' | 'neutral' | 'none' | 'temperror' | 'permerror';
 
 export type AuthRevokeRequest = {
     /**
@@ -603,6 +1556,466 @@ export type AuthTestResponse = {
      */
     bot_id: string;
     app_id: string;
+};
+
+export type AutoTranscript = {
+    state: 'on' | 'stopped';
+    by?: string;
+    name?: string;
+    at?: number;
+};
+
+export type AvailableCommand = {
+    command: SlashCommandName;
+    description: string;
+    usageHint?: string;
+    appId: string;
+    appName: string;
+};
+
+export type AvatarTone = number;
+
+export type BillingAccess = 'full' | 'locked';
+
+export type BillingCurrency = 'usd' | 'brl';
+
+export type BillingInterval = 'month' | 'year';
+
+export type BillingLifetime = {
+    codes: number;
+    maxCodes: number;
+    storage?: BillingLifetimeStorage;
+    videoHours?: number;
+};
+
+export type BillingLifetimeStorage = {
+    addons: number;
+    pastDue: boolean;
+    cancelAtPeriodEnd: boolean;
+    currentPeriodEnd?: number;
+};
+
+export type BillingLimits = {
+    members?: number;
+    storageBytes?: number;
+};
+
+export type BillingRedirectResponse = {
+    url: string;
+};
+
+export type BillingResponse = {
+    billing: WorkspaceBilling;
+};
+
+export type BillingSource = 'stripe' | 'app_store' | 'play';
+
+export type BillingStatus = 'trialing' | 'active' | 'past_due' | 'canceled' | 'expired';
+
+export type BillingUsage = {
+    members: number;
+    pendingInvites: number;
+    storageBytes?: number;
+    meetingHours?: number;
+    meetingBytes?: number;
+};
+
+export type Block = {
+    type: 'paragraph';
+    children: Array<Inline>;
+} | {
+    type: 'code_block';
+    text: string;
+    lang?: string;
+} | {
+    type: 'quote';
+    children: Array<Block>;
+} | {
+    type: 'list';
+    ordered: boolean;
+    items: Array<Array<Block>>;
+};
+
+export type BlockActionRequest = {
+    actionId: string;
+    blockId?: string;
+    value?: string;
+    selected?: KitStateValue;
+    values?: KitStateValues;
+    clientToken?: string;
+};
+
+export type BlockConversationRequest = {
+    blocked: boolean;
+};
+
+export type BlockProps = {
+    checked?: boolean;
+    icon?: string;
+    color?: OptionColor;
+    language?: string;
+    fileId?: string;
+    caption?: string;
+    url?: string;
+    preview?: EmbedPreview;
+    pageId?: string;
+    cells?: Array<Array<string>>;
+    hasHeaderRow?: boolean;
+    htmlId?: string;
+    version?: number;
+    title?: string;
+    summary?: string;
+    width?: number;
+    height?: number;
+    align?: 'left' | 'center' | 'right';
+};
+
+export type BlockType = 'paragraph' | 'heading1' | 'heading2' | 'heading3' | 'bulleted' | 'numbered' | 'todo' | 'toggle' | 'quote' | 'callout' | 'code' | 'divider' | 'image' | 'file' | 'embed' | 'child_page' | 'child_database' | 'link_to_page' | 'table' | 'html';
+
+export type BookingLocation = {
+    kind: 'bundle_meeting' | 'in_person' | 'phone' | 'none';
+    detail?: string;
+};
+
+export type BookingPage = {
+    title: string;
+    description?: string;
+    durationMinutes: number;
+    timeZone: string;
+    weekly: WeeklyHours;
+    dateHours?: Array<DateHours>;
+    maxDaysAhead: number | null;
+    minNoticeMinutes?: number;
+    bufferMinutes?: number;
+    maxPerDay?: number | null;
+    guestsCanInvite?: boolean;
+    checkCalendars?: boolean;
+    location: BookingLocation;
+    questions?: Array<BookingQuestion>;
+    verifyEmail?: boolean;
+    reminders?: Array<number>;
+    color?: string;
+    id: string;
+    ownerId: string;
+    code: string;
+    url: string;
+    paused: boolean;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type BookingPageResponse = {
+    page: BookingPage;
+};
+
+export type BookingQuestion = {
+    id: string;
+    label: string;
+    required: boolean;
+};
+
+export type BookmarkKind = 'link' | 'folder' | 'file' | 'page';
+
+export type BookmarkRequest = {
+    title: string;
+    url: string;
+    kind?: BookmarkKind;
+    parentId?: string;
+    fileId?: string;
+    mime?: string;
+    pageId?: string;
+};
+
+export type BookmarkResponse = {
+    bookmark: ChannelBookmark;
+};
+
+export type BulkConversationsRequest = {
+    ids: Array<string>;
+    action: 'close' | 'open' | 'snooze' | 'assign' | 'unassign' | 'read' | 'tag';
+    snoozeUntil?: number;
+    assignee?: InboxAssignee;
+    tag?: string;
+};
+
+export type BulkConversationsResponse = {
+    changed: Array<string>;
+    skipped: number;
+};
+
+export type ButtonAction = {
+    kind: 'set_property';
+    propertyId: string;
+    value: PropertyValue;
+} | {
+    kind: 'add_row';
+    databaseId?: string;
+    values?: {
+        [key: string]: PropertyValue;
+    };
+} | {
+    kind: 'open_url';
+    url: string;
+};
+
+export type Calculation = 'count_all' | 'count_values' | 'count_unique' | 'count_empty' | 'count_not_empty' | 'percent_empty' | 'percent_not_empty' | 'sum' | 'average' | 'median' | 'min' | 'max' | 'range' | 'earliest' | 'latest' | 'date_range' | 'checked' | 'unchecked' | 'percent_checked' | 'percent_unchecked';
+
+export type CalDavPasswordResponse = {
+    server: string;
+    username: string;
+    password: string;
+    appPassword: AppPassword;
+};
+
+export type CalendarEvent = {
+    id: string;
+    title: string;
+    description?: string;
+    location?: string;
+    start: number;
+    end: number;
+    allDay: boolean;
+    timeZone: string;
+    recurrence?: Recurrence;
+    organizerId: string;
+    attendees: Array<Attendee>;
+    huddle: boolean;
+    channelId?: string;
+    visibility: 'attendees' | 'workspace';
+    color?: string;
+    myResponse?: RsvpStatus;
+    myOccurrenceResponses?: Array<{
+        at: number;
+        response: RsvpStatus;
+        following?: boolean;
+    }>;
+    myOccurrenceReminders?: Array<{
+        at: number;
+        minutes: number | null;
+    }>;
+    reminderMinutes?: number;
+    reminderEmail?: boolean;
+    cancelled: boolean;
+    createdAt: number;
+    updatedAt: number;
+    icalUid?: string;
+    externalOrganizer?: {
+        email: EmailAddress;
+        name?: string;
+    };
+    conferenceUrl?: string;
+    source?: 'google';
+    calendarId?: string;
+    transparent?: boolean;
+    bookingPageId?: string;
+};
+
+export type CalendarFeedResponse = {
+    url: string;
+    webcalUrl: string;
+};
+
+export type CalendarImportPhase = 'waiting' | 'listing' | 'importing' | 'syncing' | 'error';
+
+export type CalendarImportStatus = {
+    phase: CalendarImportPhase;
+    calendars: number;
+    events: number;
+    imported: number;
+    lastError?: string;
+    lastSyncAt?: number;
+};
+
+export type CalendarInfo = {
+    id: string;
+    name: string;
+    color?: string;
+    source?: 'google';
+    description?: string;
+    timeZone?: string;
+    hidden?: boolean;
+};
+
+export type CalendarMeetingPolicy = 'member' | 'bundle';
+
+export type CalendarMeetingsSettingsResponse = {
+    policy: CalendarMeetingPolicy;
+    runId?: string;
+};
+
+export type CalendarRange = 'month' | 'week' | 'day';
+
+export type CalendarResponse = {
+    calendar: CalendarInfo;
+};
+
+export type CalendarSettings = {
+    bundleMeetingDefault: boolean;
+    meetPrompt: MeetPromptState;
+    meetingPolicy: CalendarMeetingPolicy;
+};
+
+export type CalendarSettingsResponse = {
+    settings: CalendarSettings;
+};
+
+export type CallOutcome = 'connected' | 'no_answer' | 'busy' | 'voicemail' | 'wrong_number';
+
+export type CanvasMembersAccess = 'edit' | 'comment' | 'view';
+
+export type CanvasOthersAccess = 'view' | 'none';
+
+export type Capabilities = {
+    dm: DmPolicy;
+    seeDirectory: DirectoryPolicy;
+    createChannels: boolean;
+    invite: boolean;
+    search: boolean;
+    downloadFiles: boolean;
+    joinHuddles: boolean;
+    mentionBroadcast: boolean;
+    seeEmails: boolean;
+    createStickers?: boolean;
+};
+
+export type CaptionResponse = {
+    caption?: HuddleCaption;
+};
+
+export type CaptionSource = 'device' | 'server';
+
+export type CaptionWord = {
+    text: string;
+    start: number;
+    end: number;
+};
+
+export type CatalogFeed = {
+    url: string;
+    every: FeedEvery;
+    status: 'idle' | 'running' | 'failed';
+    lastAt?: number;
+    nextAt?: number;
+    created: number;
+    updated: number;
+    skipped: number;
+    error?: FeedError;
+    setBy: string;
+};
+
+export type CatalogFeedRequest = {
+    url: string;
+    every: FeedEvery;
+};
+
+export type CatalogFeedResponse = {
+    feed?: CatalogFeed;
+    canManage: boolean;
+};
+
+export type CatalogResponse = {
+    databaseId?: string;
+    props?: ProductProps;
+    products: Array<Product>;
+};
+
+export type CellWrite = {
+    rowId?: string;
+    summaryRowId?: string;
+    propertyId: string;
+    value?: PropertyValue;
+    expression?: string;
+    text?: string;
+};
+
+export type ChangeRoleRequest = {
+    role: Role;
+    access?: AccessPolicy;
+};
+
+export type Channel = {
+    id: string;
+    workspaceId: string;
+    kind: ChannelKind;
+    name: string;
+    topic?: string;
+    purpose?: string;
+    createdBy: string;
+    createdAt: number;
+    archived: boolean;
+    memberCount: number;
+    lastMessageSeq: number;
+    lastMessageAt?: number;
+    dmUserIds?: Array<string>;
+    external?: boolean;
+    canvas?: ChannelCanvas;
+    meeting?: ChannelMeeting;
+    icon?: ChannelIcon;
+};
+
+export type ChannelBookmark = {
+    id: string;
+    channelId: string;
+    title: string;
+    url: string;
+    createdBy: string;
+    createdAt: number;
+    kind?: BookmarkKind;
+    parentId?: string;
+    rank?: string;
+    fileId?: string;
+    mime?: string;
+    pageId?: string;
+};
+
+export type ChannelCanvas = {
+    pageId: string;
+    members: CanvasMembersAccess;
+    others: CanvasOthersAccess;
+    createdBy: string;
+    createdAt: number;
+};
+
+export type ChannelCanvasResponse = {
+    channel: Channel;
+    page: PageNode;
+};
+
+export type ChannelIcon = {
+    kind: 'emoji';
+    emoji: string;
+} | {
+    kind: 'image';
+    url: string;
+};
+
+export type ChannelKind = 'public' | 'private' | 'dm' | 'group_dm';
+
+export type ChannelMeeting = {
+    code: string;
+    title: string;
+    at?: number;
+};
+
+export type ChannelMember = {
+    userId: string;
+    joinedAt: number;
+};
+
+export type ChannelMembership = {
+    channelId: string;
+    userId: string;
+    lastReadSeq: number;
+    mentionCount: number;
+    notify: NotifyLevel;
+    muted: boolean;
+    starred: boolean;
+    closedAt?: number;
+    joinedAt: number;
+};
+
+export type ChannelResponse = {
+    channel: Channel;
 };
 
 export type ChatDeleteRequest = {
@@ -674,6 +2087,15 @@ export type ChatPostMessageRequest = {
      * Reply in this message's thread.
      */
     thread_ts?: string;
+    /**
+     * Bundle extension: files to attach, at most 10, as an array or a JSON string. Each is `{"filename": "q3.pdf", "content_base64": "…"}` (up to 10 MB) or `{"url": "https://…"}`, a public https link Bundle downloads (up to 25 MB; private and internal addresses are refused); 25 MB in all. Executables and scripts (.exe, .js, .bat…) aren't accepted. Needs `files:write`. With files, `text` may be left out.
+     */
+    files?: Array<{
+        filename?: string;
+        content_base64?: string;
+        url?: string;
+        mime_type?: string;
+    }>;
 };
 
 export type ChatPostMessageResponse = {
@@ -686,6 +2108,10 @@ export type ChatPostMessageResponse = {
     message: {
         [key: string]: unknown;
     };
+};
+
+export type ChatResponse = {
+    messages: Array<MeetingChatMessage>;
 };
 
 export type ChatScheduleMessageRequest = {
@@ -755,6 +2181,276 @@ export type ChatUpdateResponse = {
     message: {
         [key: string]: unknown;
     };
+};
+
+export type ClassifyStep = {
+    type: 'classify';
+    id: StepId;
+    condition?: WorkflowCondition;
+    agentId: string;
+    maxCredits?: number;
+    input: string;
+    labels: Array<string>;
+    otherLabel?: string;
+    output: VariableKey;
+};
+
+export type ClientDiagnosticRequest = {
+    platform: DevicePlatform;
+    appVersion?: string;
+    workspaceId?: string;
+    context: string;
+    detail: string;
+};
+
+export type ClockTime = string;
+
+export type ClosingDeal = {
+    dealId: string;
+    pipelineId: string;
+    title: string;
+    date: string;
+    value: number;
+    ownerIds: Array<string>;
+};
+
+export type ClosingDealsResponse = {
+    deals: Array<ClosingDeal>;
+};
+
+export type CollectStep = {
+    type: 'collect';
+    id: StepId;
+    condition?: WorkflowCondition;
+    agentId: string;
+    maxCredits?: number;
+    input: string;
+    fields: Array<AiCollectField>;
+};
+
+export type Comment = {
+    id: string;
+    threadId: string;
+    authorId: string;
+    text: string;
+    blocks: Array<Block>;
+    files: Array<FileRef>;
+    reactions: Array<Reaction>;
+    createdAt: number;
+    editedAt?: number;
+    deleted?: boolean;
+    clientId?: string;
+    sentWith?: SentWith;
+};
+
+export type CommentAnchor = {
+    kind: 'page';
+} | {
+    kind: 'block';
+    blockId: string;
+} | {
+    kind: 'text';
+    blockId: string;
+    quote: string;
+    from?: number;
+    to?: number;
+};
+
+export type CommentResponse = {
+    thread: CommentThread;
+    comment: Comment;
+};
+
+export type CommentStatus = 'open' | 'resolved' | 'all';
+
+export type CommentThread = {
+    id: string;
+    pageId: string;
+    anchor: CommentAnchor;
+    createdBy: string;
+    createdAt: number;
+    lastActivityAt: number;
+    resolvedAt?: number;
+    resolvedBy?: string;
+    comments: Array<Comment>;
+};
+
+export type CommentThreadResponse = {
+    thread: CommentThread;
+};
+
+export type CompanyDealStats = {
+    openDeals: number;
+    openValue: number;
+};
+
+export type CompanyStatsResponse = {
+    companies: {
+        [key: string]: CompanyDealStats;
+    };
+};
+
+export type ConditionOp = 'is' | 'is_not' | 'contains' | 'is_empty' | 'is_not_empty' | 'greater_than' | 'less_than';
+
+export type ConnectorCategory = 'engineering' | 'docs' | 'design' | 'sales' | 'other';
+
+export type ConnectorDirectoryEntry = {
+    id: string;
+    name: string;
+    description: string;
+    logoUrl: string;
+    url: string;
+    auth: AgentConnectorAuth;
+    category: ConnectorCategory;
+};
+
+export type ConnectorDirectoryResponse = {
+    entries: Array<ConnectorDirectoryEntry>;
+    usage?: Array<ConnectorUsage>;
+};
+
+export type ConnectorUsage = {
+    directoryId: string;
+    agents: number;
+};
+
+export type ContactKind = 'email' | 'client' | 'team';
+
+export type ContactResponse = {
+    contact: MailContact;
+};
+
+export type ContactRole = {
+    dealId: string;
+    title: string;
+    role: DealRole;
+};
+
+export type ContactRolesResponse = {
+    roles: Array<ContactRole>;
+};
+
+export type ContactStatsResponse = {
+    contacts: {
+        [key: string]: CompanyDealStats;
+    };
+};
+
+export type ConversationDeal = {
+    id: string;
+    pipelineId: string;
+    title: string;
+};
+
+export type ConversationDelivery = 'queued' | 'sent' | 'delivered' | 'read' | 'failed';
+
+export type ConversationDetail = {
+    id: string;
+    channel: InboxChannelRef;
+    status: ConversationStatus;
+    snoozeUntil?: number;
+    name?: string;
+    claimedEmail?: string;
+    claimedPhone?: string;
+    contactId?: string;
+    suggestedContactId?: string;
+    deal?: ConversationDeal;
+    assignee?: InboxAssignee;
+    tags: Array<string>;
+    preview: string;
+    lastAt: number;
+    waitingSince?: number;
+    replyUntil?: number;
+    unread: boolean;
+    seq: number;
+    mentioned: boolean;
+    blocked: boolean;
+    createdAt: number;
+    participants: Array<string>;
+    readSeq: number;
+    manage: boolean;
+    survey?: ConversationSurvey;
+    pausedUntil?: number;
+    replyHold?: ReplyHold;
+    channelOn?: boolean;
+};
+
+export type ConversationEvent = 'assigned' | 'unassigned' | 'opened' | 'closed' | 'snoozed' | 'woken' | 'deal_linked' | 'deal_unlinked' | 'contact_linked' | 'contact_unlinked' | 'blocked' | 'unblocked' | 'rated' | 'ai_handoff';
+
+export type ConversationHandoff = {
+    reason: InboxHandoffReason;
+    wants?: string;
+    tried?: Array<string>;
+    lastWords?: string;
+    told: boolean;
+    notToldWhy?: InboxHandoffNotTold;
+    takenBy?: string;
+    takenAt?: number;
+    returned?: boolean;
+};
+
+export type ConversationHit = {
+    conversation: InboxConversation;
+    seq?: number;
+    kind?: ConversationItemKind;
+    text?: string;
+    at?: number;
+};
+
+export type ConversationItem = {
+    seq: number;
+    kind: ConversationItemKind;
+    text: string;
+    authorId?: string;
+    mentions?: Array<string>;
+    event?: ConversationEvent;
+    assignee?: InboxAssignee;
+    erased?: boolean;
+    delivery?: ConversationDelivery;
+    deliveryProblem?: DeliveryProblem;
+    files?: Array<FileRef>;
+    voice?: boolean;
+    location?: ConversationLocation;
+    missing?: Array<ConversationMissingMedia>;
+    reactions?: Array<ConversationReaction>;
+    handoff?: ConversationHandoff;
+    at: number;
+};
+
+export type ConversationItemKind = 'in' | 'out' | 'note' | 'event';
+
+export type ConversationItemResponse = {
+    item: ConversationItem;
+};
+
+export type ConversationLocation = {
+    lat: number;
+    lng: number;
+    name?: string;
+    address?: string;
+};
+
+export type ConversationMissingMedia = {
+    id: string;
+    kind: MissingMediaKind;
+    name?: string;
+    retry: boolean;
+};
+
+export type ConversationParticipantsRequest = {
+    add?: Array<string>;
+    remove?: Array<string>;
+};
+
+export type ConversationReaction = {
+    emoji: string;
+    count: number;
+    userIds: Array<string>;
+    customer: boolean;
+};
+
+export type ConversationResponse = {
+    conversation: ConversationDetail;
 };
 
 export type ConversationsHistoryRequest = {
@@ -970,6 +2666,1526 @@ export type ConversationsRepliesResponse = {
     };
 };
 
+export type ConversationStatus = 'open' | 'snoozed' | 'closed';
+
+export type ConversationStatusRequest = {
+    status: ConversationStatus;
+    snoozeUntil?: number;
+};
+
+export type ConversationSurvey = {
+    score: number;
+    comment?: string;
+    at: number;
+};
+
+export type CopyDriveItemRequest = {
+    name?: string;
+    parentId?: string | null;
+};
+
+export type CreateActivityRequest = {
+    kind: ActivityKind;
+    title: string;
+    body?: string;
+    dealId?: string;
+    contactId?: string;
+    ownerId?: string;
+    dueAt?: number;
+    durationMin?: number;
+    outcome?: CallOutcome;
+    done?: boolean;
+};
+
+export type CreateAgentConnectorRequest = {
+    name: string;
+    url?: string;
+    note?: string;
+    directoryId?: string;
+};
+
+export type CreateAgentRequest = {
+    displayName: string;
+    description?: string;
+    runtime: 'hosted' | 'external';
+    model?: string;
+    channelIds?: Array<string>;
+    access?: AccessPolicy;
+    internet?: boolean;
+    pages?: boolean;
+    avatar?: MemberAvatar;
+    avatarFileId?: string;
+    instructions?: string;
+    dmOpen?: boolean;
+    connectorRequests?: Array<CreateAgentConnectorRequest>;
+};
+
+export type CreateAgentResponse = {
+    member: Member;
+    token?: string;
+};
+
+export type CreateAiCreditsCheckoutRequest = {
+    pack: AiCreditPack;
+};
+
+export type CreateAppLevelTokenRequest = {
+    name: string;
+};
+
+export type CreateAppLevelTokenResponse = {
+    token: AppLevelToken;
+    secret: string;
+};
+
+export type CreateAppPasswordRequest = {
+    label?: string;
+    purpose?: 'mail' | 'calendar';
+};
+
+export type CreateAppRequest = {
+    name: string;
+    description?: string;
+    scopes: Array<AppScope>;
+    redirectUrls?: Array<string>;
+    interactivityUrl?: string;
+    optionsUrl?: string;
+    eventsUrl?: string;
+    events?: Array<AppEventType>;
+    commands?: Array<AppCommand>;
+    workflowSteps?: Array<AppWorkflowStep>;
+    socketMode?: boolean;
+    userScopes?: Array<UserScope>;
+    tokenRotation?: boolean;
+};
+
+export type CreateAppResponse = {
+    app: App;
+    botToken: string;
+    clientSecret: string;
+    signingSecret: string;
+};
+
+export type CreateBillingCheckoutRequest = {
+    plan?: PaidPlan;
+    interval: BillingInterval;
+    storageAddons?: number;
+};
+
+export type CreateBookingPageRequest = {
+    title: string;
+    description?: string;
+    durationMinutes: number;
+    timeZone: string;
+    weekly: WeeklyHours;
+    dateHours?: Array<DateHours>;
+    maxDaysAhead: number | null;
+    minNoticeMinutes?: number;
+    bufferMinutes?: number;
+    maxPerDay?: number | null;
+    guestsCanInvite?: boolean;
+    checkCalendars?: boolean;
+    location: BookingLocation;
+    questions?: Array<BookingQuestion>;
+    verifyEmail?: boolean;
+    reminders?: Array<number>;
+    color?: string;
+};
+
+export type CreateCalendarRequest = {
+    name: string;
+    description?: string;
+    color?: string;
+    timeZone?: string;
+};
+
+export type CreateChannelCanvasRequest = {
+    template?: PageTemplate;
+    title?: string;
+    locale?: Locale;
+    startEmpty?: boolean;
+};
+
+export type CreateChannelRequest = {
+    kind: ChannelKind;
+    name?: string;
+    topic?: string;
+    memberIds?: Array<string>;
+    id?: string;
+    purpose?: string;
+    iconEmoji?: string;
+    iconFileId?: string;
+};
+
+export type CreateCommentRequest = {
+    threadId?: string;
+    anchor?: CommentAnchor;
+    text: string;
+    fileIds?: Array<string>;
+    clientId?: string;
+};
+
+export type CreateContactRequest = {
+    email: EmailAddress;
+    name?: string;
+    org?: string;
+    kind: ContactKind;
+};
+
+export type CreateDealRequest = {
+    pipelineId: string;
+    title: string;
+    stageId?: string;
+    value?: number;
+    ownerId?: string;
+    contactIds?: Array<string>;
+    companyId?: string;
+    closeDate?: string;
+};
+
+export type CreateDriveItemRequest = {
+    kind: DriveItemKind;
+    name: string;
+    parentId?: string | null;
+    fileId?: string;
+    pageId?: string;
+    targetId?: string;
+    clientId?: string;
+};
+
+export type CreateEventRequest = {
+    title: string;
+    description?: string;
+    location?: string;
+    start: number;
+    end: number;
+    allDay?: boolean;
+    timeZone: string;
+    recurrence?: Recurrence;
+    attendees?: Array<{
+        userId?: string;
+        email?: EmailAddress;
+        name?: string;
+        optional?: boolean;
+    }>;
+    huddle?: boolean;
+    channelId?: string;
+    visibility?: 'attendees' | 'workspace';
+    color?: string;
+    transparent?: boolean;
+    calendarId?: string;
+    reminderMinutes?: number;
+    reminderEmail?: boolean;
+    fromMailboxId?: string;
+};
+
+export type CreateFileLinkRequest = {
+    expiresAt?: number | null;
+};
+
+export type CreateImportRequest = {
+    source: ImportSource;
+    fileId?: string;
+    token?: string;
+    repairLinks?: boolean;
+    guildId?: string;
+};
+
+export type CreateInboxChannelRequest = {
+    kind: InboxChannelKind;
+    name: string;
+    origins?: Array<string>;
+    teamId?: string;
+};
+
+export type CreateInboxDigestRequest = {
+    name: string;
+    every: InboxDigestEvery;
+    weekday?: number;
+    minute: number;
+    target: InboxDigestTarget;
+};
+
+export type CreateInboxDraftRequest = {
+    conversationId: string;
+    text: string;
+};
+
+export type CreateInboxTaskRequest = {
+    conversationId: string;
+    kind: InboxTaskKind;
+    title: string;
+    ownerId?: string;
+    dueAt?: number;
+    key: string;
+};
+
+export type CreateInvitesRequest = {
+    emails?: Array<string>;
+    role?: InviteRole;
+    channelIds?: Array<string>;
+};
+
+export type CreateInvitesResponse = {
+    invites: Array<Invite>;
+};
+
+export type CreateLeadSourceRequest = {
+    name: string;
+    pipelineId: string;
+    stageId: string;
+    owner?: LeadOwner;
+    updateExisting?: boolean;
+    mapping?: LeadMapping;
+    retentionDays?: LeadRetention;
+};
+
+export type CreateMailboxRequest = {
+    domainId: string;
+    localPart: string;
+    displayName: string;
+    kind: 'personal' | 'shared';
+    memberIds: Array<string>;
+};
+
+export type CreateMailDocRequest = {
+    parentId?: string;
+    visibility?: PageVisibility;
+    title?: string;
+    messageId?: string;
+};
+
+export type CreateMailDocResponse = {
+    link: MailLink;
+    page: PageNode;
+};
+
+export type CreateMailGroupRequest = {
+    address: EmailAddress;
+    name?: string;
+    whoCanPost?: MailGroupPostPolicy;
+    members?: Array<MailGroupMemberInput>;
+};
+
+export type CreateMailSplitRequest = {
+    name: string;
+    query: string;
+};
+
+export type CreateMailSyncRequest = {
+    host: string;
+    port: number;
+    security: ImapSecurity;
+    username: string;
+    password: string;
+    kind: 'imap';
+    mailboxId: string;
+    folders?: Array<string>;
+} | {
+    kind: 'google';
+    adminEmail: EmailAddress;
+    serviceAccountKey?: string;
+};
+
+export type CreateMailTaskRequest = {
+    databaseId: string;
+    title: string;
+    assigneeId?: string;
+    due?: string;
+    markDone?: boolean;
+    messageId?: string;
+};
+
+export type CreateMailTaskResponse = {
+    link: MailLink;
+    row: Row;
+};
+
+export type CreateMeetingRequest = {
+    title: string;
+    channelId?: string;
+    scheduledAt?: number;
+    expiresAt?: number;
+    policy?: MeetingPolicy;
+    invitees?: Array<string>;
+};
+
+export type CreateOutgoingWebhookRequest = {
+    name: string;
+    channelIds: Array<string>;
+    triggerWords: Array<string>;
+    url: string;
+};
+
+export type CreatePageRequest = {
+    kind: 'page' | 'database';
+    parentId?: string;
+    visibility?: PageVisibility;
+    title?: string;
+    icon?: string;
+    template?: PageTemplate;
+    afterId?: string;
+    clientId?: string;
+    locale?: Locale;
+    markdown?: string;
+    startEmpty?: boolean;
+};
+
+export type CreatePageResponse = {
+    page: PageNode;
+    pages: Array<PageNode>;
+    databases: Array<Database>;
+    views: Array<DbView>;
+};
+
+export type CreatePipelineRequest = {
+    title: string;
+    icon?: string;
+    locale?: 'en' | 'pt-BR';
+    samples?: boolean;
+    from?: {
+        builtin: 'b2b' | 'clinic';
+    } | {
+        templateId: string;
+    } | {
+        file: CrmPipelineTemplate;
+    };
+};
+
+export type CreateProjectRequest = {
+    title: string;
+    icon?: string;
+    description?: string;
+    access: ProjectAccess;
+    memberIds?: Array<string>;
+    boards?: boolean;
+    locale?: Locale;
+};
+
+export type CreateProposalRequest = {
+    dealId: string;
+    title?: string;
+    templateId?: string;
+};
+
+export type CreateProposalResponse = {
+    proposal: Proposal;
+    page: PageNode;
+};
+
+export type CreateRowRequest = {
+    values?: {
+        [key: string]: PropertyValue;
+    };
+    afterId?: string;
+    clientId?: string;
+    templateId?: string;
+};
+
+export type CreateRowTemplateRequest = {
+    name: string;
+    icon?: string;
+    values?: {
+        [key: string]: PropertyValue;
+    };
+    fromRowId?: string;
+    isDefault?: boolean;
+    clientId?: string;
+};
+
+export type CreateSavedReplyRequest = {
+    scope: SavedReplyScope;
+    title: string;
+    shortcut?: string;
+    text: string;
+};
+
+export type CreateScheduledReplyRequest = {
+    conversationId: string;
+    text: string;
+    at: number;
+    key: string;
+};
+
+export type CreateScheduledRequest = {
+    channelId: string;
+    text: string;
+    fileIds?: Array<string>;
+    sendAt: number;
+    threadRootId?: string;
+    alsoSendToChannel?: boolean;
+};
+
+export type CreateSequenceRequest = {
+    title: string;
+    steps?: Array<SequenceStep>;
+    settings: SequenceSettings;
+};
+
+export type CreateSidebarFolderRequest = {
+    id?: string;
+    name: string;
+    emoji?: string;
+    icon?: string;
+    rank?: SidebarRank;
+};
+
+export type CreateSignRequestRequest = {
+    title?: string;
+    locale?: SignLocale;
+};
+
+export type CreateStickerPackRequest = {
+    name: string;
+    scope: StickerPackScope;
+    clientId?: string;
+};
+
+export type CreateStickerRequest = {
+    fileId: string;
+    name: string;
+    keywords?: Array<string>;
+    animated?: boolean;
+    clientId?: string;
+};
+
+export type CreateSummaryRowRequest = {
+    index?: number;
+    cells?: {
+        [key: string]: {
+            expression?: string;
+            text?: string;
+        };
+    };
+};
+
+export type CreateToolPlacementRequest = {
+    appId: string;
+    container: ToolContainer;
+    settings?: {
+        [key: string]: string | number | boolean;
+    };
+};
+
+export type CreateUploadRequest = {
+    name: string;
+    size: number;
+    mime?: string;
+    channelId?: string;
+    pageId?: string;
+    purpose?: 'sticker' | 'avatar' | 'workspace_icon' | 'import' | 'mail' | 'huddle' | 'drive' | 'inbox' | 'channel_icon';
+    width?: number;
+    height?: number;
+    sha256?: string;
+    clientId?: string;
+};
+
+export type CreateUploadResponse = {
+    file: FileRef;
+    status: UploadStatus;
+    upload: UploadPlan;
+};
+
+export type CreateUserGroupRequest = {
+    name: string;
+    handle: string;
+    description?: string;
+    memberIds?: Array<string>;
+    channelIds?: Array<string>;
+};
+
+export type CreateViewRequest = {
+    name: string;
+    layout: ViewLayout;
+    filter?: ViewFilter;
+    sorts: Array<ViewSort>;
+    groupByPropertyId?: string;
+    groupTimeBy?: 'hour' | 'part_of_day';
+    hiddenGroups?: Array<string>;
+    datePropertyId?: string;
+    calendarRange?: CalendarRange;
+    timePropertyId?: string;
+    visiblePropertyIds: Array<string>;
+    columnWidths?: {
+        [key: string]: number;
+    };
+    calculations?: {
+        [key: string]: Calculation;
+    };
+    showRowNumbers?: boolean;
+    showCommentCount?: boolean;
+    sheet?: SheetSettings;
+    clientId?: string;
+};
+
+export type CreateWebhookRequest = {
+    channelId: string;
+    name: string;
+};
+
+export type CreateWorkflowRequest = {
+    definition: WorkflowDefinition;
+    managers?: Array<string>;
+};
+
+export type CreateWorkspaceExportRequest = {
+    full?: boolean;
+};
+
+export type CreateWorkspaceRequest = {
+    name: string;
+    lifetimeCode?: string;
+};
+
+export type CreateWorkspaceResponse = {
+    workspace: Workspace;
+    generalChannelId: string;
+};
+
+export type CrmActivity = {
+    id: string;
+    kind: ActivityKind;
+    title: string;
+    body?: string;
+    dealId?: string;
+    contactId?: string;
+    ownerId?: string;
+    dueAt?: number;
+    durationMin?: number;
+    outcome?: CallOutcome;
+    doneAt?: number;
+    eventId?: string;
+    viaAgent?: {
+        id: string;
+        name: string;
+    };
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type CrmCompanyProps = {
+    name?: string;
+    website?: string;
+    industry?: string;
+    size?: string;
+    owner?: string;
+    people?: string;
+    deals?: string;
+};
+
+export type CrmContactRequest = {
+    phone?: string | null;
+    title?: string | null;
+    companyId?: string | null;
+    ownerId?: string | null;
+    tags?: Array<string>;
+    blocked?: boolean;
+    personal?: boolean;
+    alwaysHuman?: boolean;
+    optedOut?: boolean;
+};
+
+export type CrmDatabase = {
+    pageId: string;
+    role: CrmRole;
+    title: string;
+    icon?: string;
+    props?: CrmDealProps;
+    settings?: CrmPipelineSettings;
+    companyProps?: CrmCompanyProps;
+    archivedAt?: number;
+    visibility?: SetPipelineVisibilityRequest;
+    manager?: boolean;
+    createdAt: number;
+};
+
+export type CrmDeal = {
+    id: string;
+    pipelineId: string;
+    title: string;
+    stageId?: string;
+    stage?: string;
+    outcome: 'open' | 'won' | 'lost';
+    value: number;
+    currency?: string;
+    ownerIds: Array<string>;
+    contactIds: Array<string>;
+    companyIds: Array<string>;
+    closeDate?: string;
+    score?: DealScore;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type CrmDealProps = {
+    stage?: string;
+    value?: string;
+    owner?: string;
+    contacts?: string;
+    company?: string;
+    closeDate?: string;
+    lostReason?: string;
+    classification?: string;
+    tags?: string;
+    wonOption?: string;
+    lostOption?: string;
+};
+
+export type CrmFieldFlags = {
+    requiredIn?: Array<string>;
+    showWhen?: {
+        propertyId: string;
+        optionIds: Array<string>;
+    };
+    aiReadable?: boolean;
+};
+
+export type CrmImportCheckResponse = {
+    counts: CrmImportCounts;
+    problems: Array<CrmImportProblem>;
+};
+
+export type CrmImportCounts = {
+    total: number;
+    create: number;
+    update: number;
+    problems: number;
+};
+
+export type CrmImportJob = {
+    id: string;
+    target: CrmImportTarget;
+    databaseId?: string;
+    status: CrmImportStatus;
+    counts: CrmImportCounts;
+    processed: number;
+    toWrite: number;
+    created: number;
+    updated: number;
+    skippedLines: Array<number>;
+    createdBy: string;
+    createdAt: number;
+    finishedAt?: number;
+    error?: string;
+};
+
+export type CrmImportJobResponse = {
+    job: CrmImportJob;
+};
+
+export type CrmImportProblem = {
+    line: number;
+    column?: string;
+    code: CrmImportProblemCode;
+    value?: string;
+};
+
+export type CrmImportProblemCode = 'missing_name' | 'missing_email' | 'bad_email' | 'bad_number' | 'bad_date' | 'unknown_stage' | 'unknown_option' | 'unknown_owner' | 'duplicate' | 'too_long' | 'missing_required';
+
+export type CrmImportRequest = {
+    target: CrmImportTarget;
+    pipelineId?: string;
+    columns: Array<string>;
+    rows: Array<Array<string>>;
+    mapping: Array<string | null>;
+    dayFirst?: boolean;
+    skipProblems?: boolean;
+};
+
+export type CrmImportStatus = 'running' | 'done' | 'failed';
+
+export type CrmImportTarget = 'deals' | 'companies' | 'people';
+
+export type CrmOverviewResponse = {
+    availability: SalesAvailability;
+    pipelines: Array<CrmDatabase>;
+    archived?: Array<CrmDatabase>;
+    companies?: CrmDatabase;
+    settings?: CrmWorkspaceSettings;
+};
+
+export type CrmPipelineSettings = {
+    stages: {
+        [key: string]: CrmStageSettings;
+    };
+    fields?: {
+        [key: string]: CrmFieldFlags;
+    };
+    vocabulary?: CrmVocabulary;
+};
+
+export type CrmPipelineTemplate = {
+    kind: 'bundle.pipeline';
+    version: number;
+    title: string;
+    icon?: string;
+    properties: Array<PropertyDef>;
+    views: Array<{
+        name: string;
+        layout: ViewLayout;
+        filter?: ViewFilter;
+        sorts: Array<ViewSort>;
+        groupByPropertyId?: string;
+        groupTimeBy?: 'hour' | 'part_of_day';
+        hiddenGroups?: Array<string>;
+        datePropertyId?: string;
+        calendarRange?: CalendarRange;
+        timePropertyId?: string;
+        visiblePropertyIds: Array<string>;
+        columnWidths?: {
+            [key: string]: number;
+        };
+        calculations?: {
+            [key: string]: Calculation;
+        };
+        showRowNumbers?: boolean;
+        showCommentCount?: boolean;
+        sheet?: SheetSettings;
+    }>;
+    props: CrmDealProps;
+    settings: CrmPipelineSettings;
+};
+
+export type CrmPlaybookStep = {
+    id: string;
+    kind: 'call' | 'meeting' | 'email' | 'task';
+    title: string;
+    offsetDays: number;
+    owner?: 'deal' | 'person';
+    ownerId?: string;
+    businessDays?: boolean;
+};
+
+export type CrmRole = 'deals' | 'companies';
+
+export type CrmSequence = {
+    id: string;
+    title: string;
+    status: SequenceStatus;
+    hold?: SequenceHold;
+    senderId: string;
+    steps: number;
+    counts: SequenceCounts;
+    emailed: number;
+    updatedAt: number;
+    stepList: Array<SequenceStep>;
+    settings: SequenceSettings;
+    stats: Array<SequenceStepStats>;
+    canEdit: boolean;
+    canManage: boolean;
+    createdAt: number;
+};
+
+export type CrmSettingsRequest = {
+    on?: boolean;
+    weighted?: boolean;
+    lostReasonRequired?: boolean;
+    landing?: SalesLanding;
+    contactLinks?: Array<'email' | 'call' | 'whatsapp' | 'sms'>;
+    currency?: string | null;
+};
+
+export type CrmStageSettings = {
+    probability?: number;
+    rotDays?: number;
+    required?: Array<string>;
+    playbook?: Array<CrmPlaybookStep>;
+};
+
+export type CrmTag = {
+    name: string;
+    count: number;
+    deals?: number;
+    color?: OptionColor;
+};
+
+export type CrmTagsResponse = {
+    tags: Array<CrmTag>;
+};
+
+export type CrmTemplateResponse = {
+    template: CrmTemplateSummary;
+};
+
+export type CrmTemplatesResponse = {
+    templates: Array<CrmTemplateSummary>;
+};
+
+export type CrmTemplateSummary = {
+    id: string;
+    title: string;
+    icon?: string;
+    stages: number;
+    createdBy: string;
+    createdAt: number;
+};
+
+export type CrmVocabulary = {
+    deal?: string;
+    deals?: string;
+    pipeline?: string;
+    stage?: string;
+};
+
+export type CrmWorkspaceSettings = {
+    weighted: boolean;
+    lostReasonRequired: boolean;
+    landing?: SalesLanding;
+    contactLinks?: Array<'email' | 'call' | 'whatsapp' | 'sms'>;
+    currency?: string;
+};
+
+export type CurrencyCode = string;
+
+export type CurrentViewsResponse = {
+    views?: ViewStack;
+};
+
+export type DailyDigest = {
+    id: string;
+    at: number;
+    since: number;
+    summary: string;
+    sections: Array<DigestSection>;
+    ai: boolean;
+    welcomeBack?: boolean;
+    readAt?: number;
+    feedback?: 'up' | 'down';
+};
+
+export type Database = {
+    id: string;
+    title: string;
+    icon?: string;
+    properties: Array<PropertyDef>;
+    updatedAt: number;
+    rowTemplates?: Array<RowTemplate>;
+    defaultRowTemplateId?: string;
+    summaryRows?: Array<SummaryRow>;
+};
+
+export type DatabaseResponse = {
+    database: Database;
+};
+
+export type DataExport = {
+    id: string;
+    scope: DataExportScope;
+    workspaceId?: string;
+    full?: boolean;
+    createdAt: number;
+    size: number;
+    url: string;
+    urlExpiresAt: number;
+};
+
+export type DataExportResponse = {
+    export?: DataExport;
+    nextAllowedAt?: number;
+};
+
+export type DataExportScope = 'account' | 'workspace';
+
+export type DateFormat = 'short' | 'long' | 'relative' | 'iso';
+
+export type DateHours = {
+    date: string;
+    ranges: Array<TimeRange>;
+};
+
+export type DateValue = {
+    start: string;
+    end?: string;
+};
+
+export type DbView = {
+    id: string;
+    databaseId: string;
+    name: string;
+    layout: ViewLayout;
+    rank: string;
+    filter?: ViewFilter;
+    sorts: Array<ViewSort>;
+    groupByPropertyId?: string;
+    groupTimeBy?: 'hour' | 'part_of_day';
+    hiddenGroups?: Array<string>;
+    datePropertyId?: string;
+    calendarRange?: CalendarRange;
+    timePropertyId?: string;
+    visiblePropertyIds: Array<string>;
+    columnWidths?: {
+        [key: string]: number;
+    };
+    calculations?: {
+        [key: string]: Calculation;
+    };
+    showRowNumbers?: boolean;
+    showCommentCount?: boolean;
+    sheet?: SheetSettings;
+};
+
+export type DealCardInfo = {
+    files: number;
+    lastContactAt?: number;
+    closedAt?: number;
+    score?: DealScore;
+};
+
+export type DealResponse = {
+    deal: CrmDeal;
+};
+
+export type DealRole = 'decisionMaker' | 'budgetHolder' | 'champion' | 'influencer' | 'endUser' | 'blocker';
+
+export type DealRolesResponse = {
+    roles: {
+        [key: string]: DealRole;
+    };
+};
+
+export type DealScore = {
+    pct: number;
+    band: DealScoreBand;
+    factors: Array<DealScoreFactor>;
+    more: number;
+    clamped?: boolean;
+};
+
+export type DealScoreBand = 'hot' | 'warm' | 'cold';
+
+export type DealScoreFactor = {
+    kind: DealScoreFactorKind;
+    points: number;
+    count?: number;
+    days?: number;
+    rotDays?: number;
+    conversationId?: string;
+};
+
+export type DealScoreFactorKind = 'messages' | 'overdue' | 'fields' | 'on_time' | 'rotting';
+
+export type DeclineHuddleRequest = {
+    callerId: string;
+};
+
+export type DeleteAccountRequest = {
+    confirmEmail: string;
+    currentPassword?: string;
+    emailCode?: string;
+    deleteWorkspaces?: Array<string>;
+};
+
+export type DeleteAccountResponse = {
+    deleted: boolean;
+    workspaces: number;
+    deletedWorkspaces?: Array<string>;
+};
+
+export type DeletedAgent = {
+    member: Member;
+    deletedAt: number;
+    deletedBy: string;
+    restoreUntil: number;
+};
+
+export type DeletedAgentsResponse = {
+    agents: Array<DeletedAgent>;
+};
+
+export type DeleteWorkspaceRequest = {
+    confirmName: string;
+    currentPassword?: string;
+    emailCode?: string;
+};
+
+export type DeleteWorkspaceResponse = {
+    deleted: boolean;
+    workspaceId: string;
+    purging: boolean;
+};
+
+export type DeliveryProblem = 'late' | 'refused' | 'stopped' | 'unsure';
+
+export type DesktopColumns = {
+    column?: number;
+    sideTabs?: number;
+};
+
+export type DeviceNotifyKind = 'dm' | 'group' | 'mention' | 'broadcast' | 'thread' | 'channel' | 'huddle' | 'eventReminder' | 'eventInvite' | 'later' | 'memberJoined' | 'docComment' | 'dealAssigned' | 'activityDue' | 'dealWon' | 'dealMention' | 'dealNew' | 'inboxMessage' | 'inboxAssigned' | 'inboxMention' | 'inboxNew' | 'mail';
+
+export type DevicePlatform = 'ios' | 'android' | 'web' | 'desktop';
+
+export type DeviceResponse = {
+    device: NotifyDevice;
+};
+
+export type DigestAssignRequest = {
+    userId: string | null;
+    note?: string;
+};
+
+export type DigestDays = 'workdays' | 'every' | 'custom';
+
+export type DigestFeedbackRequest = {
+    feedback: 'up' | 'down';
+};
+
+export type DigestInclude = 'mail' | 'dms' | 'channels' | 'calendar' | 'tasks' | 'crm';
+
+export type DigestItem = {
+    id: string;
+    source: DigestSource;
+    ref: DigestRef;
+    who?: string;
+    whoId?: string;
+    where?: string;
+    line: string;
+    at: number;
+    related?: Array<string>;
+    done?: boolean;
+    assignedTo?: string;
+};
+
+export type DigestItemDoneRequest = {
+    done: boolean;
+};
+
+export type DigestPrefs = {
+    on: boolean;
+    minute: number;
+    days: DigestDays;
+    dayMask: number;
+    push: boolean;
+    email: boolean;
+    team: DigestTeam;
+    teamGroupId?: string;
+    wait: DigestWait;
+    include: Array<DigestInclude>;
+    skipChannelIds: Array<string>;
+    skipWhenPaused: boolean;
+    pausedUntil?: number | null;
+};
+
+export type DigestPrefsResponse = {
+    prefs: DigestPrefs;
+    nextAt?: number;
+};
+
+export type DigestPreviewResponse = {
+    status: 'started' | 'unavailable';
+};
+
+export type DigestRef = {
+    kind: 'mailThread' | 'message' | 'event' | 'task' | 'later';
+    id: string;
+    parentId?: string;
+    at?: number;
+};
+
+export type DigestResponse = {
+    digest?: DailyDigest;
+    soFar: DigestSoFar;
+    prefs: DigestPrefs;
+    timeZone: string;
+    nextAt?: number;
+    pausedUntil?: number;
+    unavailable: boolean;
+};
+
+export type DigestSection = {
+    kind: DigestSectionKind;
+    items: Array<DigestItem>;
+    more: number;
+};
+
+export type DigestSectionKind = 'reply' | 'handled' | 'unanswered' | 'fyi' | 'tomorrow';
+
+export type DigestSoFar = {
+    reply: number;
+    replyItems: Array<DigestItem>;
+    nextEvent?: DigestItem;
+};
+
+export type DigestSource = 'mail' | 'dm' | 'channel' | 'thread' | 'calendar' | 'task' | 'reminder';
+
+export type DigestTeam = 'mine' | 'group' | 'workspace';
+
+export type DigestWait = '4h' | '1d' | '2d';
+
+export type DirectoryPolicy = 'all' | 'shared_channels';
+
+export type DiscordChannelType = 'text' | 'announcement' | 'forum' | 'media' | 'voice' | 'stage';
+
+export type DiscordClaimPreview = {
+    sourceUserId: string;
+    name?: string;
+    messages: number;
+    channels: number;
+    state: 'free' | 'mine' | 'matched' | 'claimed';
+    currentUserId?: string;
+};
+
+export type DiscordClaimsResponse = {
+    claims: Array<{
+        sourceUserId: string;
+        name?: string;
+        messages: number;
+    }>;
+    available: boolean;
+};
+
+export type DiscordConnectResponse = {
+    url: string;
+};
+
+export type DiscordImportChannel = {
+    discordId: string;
+    name: string;
+    discordName: string;
+    type: DiscordChannelType;
+    category?: {
+        id: string;
+        name: string;
+    };
+    position: number;
+    private: boolean;
+    topic?: string;
+    memberDiscordIds: Array<string>;
+    messageCount?: number;
+    threadCount: number;
+    threadMessageCount: number;
+    fileBytes?: number;
+    privateThreadCount: number;
+    existingChannelId?: string;
+    postCount?: number;
+    lastAt?: number;
+    hiddenFromBot?: boolean;
+    suggestedSkip?: {
+        reason: 'empty' | 'inactive' | 'botsOnly';
+    };
+};
+
+export type DiscordImportOptions = {
+    people: {
+        [key: string]: {
+            action: DiscordPersonAction;
+            userId?: string;
+        };
+    };
+    channels: Array<{
+        discordId: string;
+        include: boolean;
+        name?: string;
+        everyone?: boolean;
+    }>;
+    roles?: {
+        [key: string]: {
+            action: DiscordRoleAction;
+            handle?: string;
+        };
+    };
+    files?: boolean;
+    threads?: boolean;
+    privateThreads?: boolean;
+    pins?: boolean;
+    folders?: boolean;
+    events?: boolean;
+    sync?: boolean;
+};
+
+export type DiscordImportPreview = {
+    guildId: string;
+    guildName: string;
+    iconUrl?: string;
+    channels: Array<DiscordImportChannel>;
+    roles: Array<DiscordImportRole>;
+    users: Array<DiscordImportUser>;
+    messageCount: number;
+    overCap: boolean;
+    maxMessages: number;
+    customEmojiCount?: number;
+    warnings: Array<string>;
+    fromExport?: boolean;
+    unreadFiles?: Array<{
+        name: string;
+        reason: string;
+    }>;
+};
+
+export type DiscordImportRole = {
+    discordId: string;
+    name: string;
+    handle: string;
+    memberCount: number;
+    admin: boolean;
+    permission?: 'administrator' | 'manageServer';
+    managed: boolean;
+    suggested: DiscordRoleAction;
+};
+
+export type DiscordImportUser = {
+    discordId: string;
+    name: string;
+    username: string;
+    avatarUrl?: string;
+    bot: boolean;
+    webhook?: boolean;
+    inServer: boolean;
+    roleDiscordIds: Array<string>;
+    owner?: boolean;
+    messageCount?: number;
+    likelyUserId?: string;
+};
+
+export type DiscordPersonAction = 'member' | 'name';
+
+export type DiscordRoleAction = 'admin' | 'group' | 'skip';
+
+export type DiscordSyncSettings = {
+    available: boolean;
+    enabled: boolean;
+    hasToken: boolean;
+    label?: string;
+    status: SlackSyncStatus;
+    lastStartedAt?: number;
+    lastFinishedAt?: number;
+    lastMessages?: number;
+    lastError?: string;
+    guildId?: string;
+};
+
+export type DmPolicy = 'anyone' | 'shared_channels' | 'sponsor_only' | 'none';
+
+export type DndSchedule = {
+    days: Array<number>;
+    start: number;
+    end: number;
+    timeZone: string;
+};
+
+export type DnsProviderInfo = {
+    id: string;
+    name: string;
+    manageUrl?: string;
+    zoneImport?: boolean;
+};
+
+export type DnsRecord = {
+    type: DnsRecordType;
+    name: string;
+    value: string;
+    priority?: number;
+    weight?: number;
+    port?: number;
+    purpose: DnsRecordPurpose;
+    required: boolean;
+    status: 'ok' | 'missing' | 'mismatch' | 'unchecked';
+    found?: string;
+    verification?: {
+        state: 'pending' | 'failed' | 'restarted';
+        restartedAt?: number;
+    };
+};
+
+export type DnsRecordPurpose = 'verify' | 'mx' | 'spf' | 'dkim' | 'returnPath' | 'dmarc' | 'mtaSts' | 'bimi' | 'mailFrom' | 'clientSetup';
+
+export type DnsRecordType = 'MX' | 'TXT' | 'CNAME' | 'SRV';
+
+export type Draft = {
+    id: string;
+    channelId: string;
+    threadRootId?: string;
+    text: string;
+    updatedAt: number;
+};
+
+export type DriveAnyoneBlocked = 'off' | 'admins';
+
+export type DriveAttachment = {
+    file: FileRef;
+    uploaderId: string;
+    sharedAt: number;
+    source: DriveSource;
+};
+
+export type DriveChange = {
+    itemId: string;
+    item?: DriveItem;
+    removed?: boolean;
+};
+
+export type DriveChangesResponse = {
+    changes: Array<DriveChange>;
+    cursor: string;
+    hasMore: boolean;
+};
+
+export type DriveEntry = {
+    item?: DriveItem;
+    attachment?: DriveAttachment;
+};
+
+export type DriveItem = {
+    id: string;
+    kind: DriveItemKind;
+    name: string;
+    parentId?: string;
+    ownerId: string;
+    file?: FileRef;
+    pageId?: string;
+    targetId?: string;
+    targetKind?: DriveItemKind;
+    size: number;
+    mime?: string;
+    createdAt: number;
+    modifiedAt: number;
+    modifiedBy: string;
+    version: number;
+    trashedAt?: number;
+    role: DriveRole;
+    starred: boolean;
+    shared: boolean;
+    viewedAt?: number;
+};
+
+export type DriveItemKind = 'folder' | 'file' | 'page' | 'database' | 'shortcut';
+
+export type DriveItemResponse = {
+    item: DriveItem;
+};
+
+export type DriveLink = {
+    scope: DriveLinkScope;
+    role: DriveRole;
+    url?: string;
+};
+
+export type DriveLinkScope = 'restricted' | 'workspace' | 'anyone';
+
+export type DrivePrincipalKind = 'user' | 'group' | 'channel' | 'workspace';
+
+export type DriveRole = 'viewer' | 'commenter' | 'editor' | 'owner';
+
+export type DriveShare = {
+    principal: DrivePrincipalKind;
+    principalId?: string;
+    role: DriveRole;
+    inheritedFrom?: string;
+};
+
+export type DriveSharingResponse = {
+    ownerId: string;
+    shares: Array<DriveShare>;
+    link: DriveLink;
+    canManage: boolean;
+    canLinkAnyone: boolean;
+    anyoneBlocked?: DriveAnyoneBlocked;
+};
+
+export type DriveSort = 'name' | 'modified' | 'viewed' | 'size' | 'shared';
+
+export type DriveSource = {
+    kind: 'channel' | 'dm' | 'mail' | 'page' | 'row';
+    id: string;
+    title?: string;
+    messageId?: string;
+};
+
+export type DriveStorageResponse = {
+    quota: number;
+    used: number;
+    mine: {
+        files: number;
+        attachments: number;
+        versions: number;
+        trash: number;
+    };
+};
+
+export type DriveTypeFilter = 'folder' | 'document' | 'spreadsheet' | 'presentation' | 'pdf' | 'image' | 'video' | 'audio' | 'archive' | 'page' | 'html' | 'other';
+
+export type DriveVersion = {
+    id: string;
+    file: FileRef;
+    size: number;
+    authorId: string;
+    device?: string;
+    createdAt: number;
+    keepForever: boolean;
+    current: boolean;
+};
+
+export type DriveVersionsResponse = {
+    versions: Array<DriveVersion>;
+};
+
+export type DriveView = 'my' | 'shared' | 'recent' | 'starred' | 'trash' | 'conversations';
+
+export type DuplicateAgentRequest = {
+    displayName: string;
+    channels?: boolean;
+};
+
+export type DuplicatePageRequest = {
+    title?: string;
+    includeRows?: boolean;
+    parentId?: string | null;
+    visibility?: PageVisibility;
+    locale?: Locale;
+    clientId?: string;
+};
+
+export type EditMeetingMessageRequest = {
+    text: string;
+};
+
+export type EditMessageRequest = {
+    text: string;
+};
+
+export type EditPageBlocksRequest = {
+    ops: Array<PlainBlockEdit>;
+};
+
+export type EmailAddress = string;
+
+export type EmailDomainsResponse = {
+    domains: Array<string>;
+};
+
+export type EmbedPreview = {
+    title?: string;
+    description?: string;
+    siteName?: string;
+    imageUrl?: string;
+};
+
+export type EnrolmentState = 'active' | 'finished' | 'replied' | 'stopped';
+
+export type EnrolRequest = {
+    people: Array<SequencePerson>;
+};
+
+export type EnrolResponse = {
+    enrolled: number;
+    skipped: Array<{
+        contactId: string;
+        reason: SequenceReason;
+    }>;
+};
+
+export type EphemeralMessage = {
+    id: string;
+    channelId: string;
+    threadRootId?: string;
+    app: AppAuthor;
+    text: string;
+    appBlocks?: KitBlocks;
+    createdAt: number;
+};
+
 /**
  * Every Web API method answers `ok: false` with an error code on failure. The SDKs throw it as `BundleApiError`.
  */
@@ -988,6 +4204,115 @@ export type ErrorResponse = {
      * With `missing_scope`: the scopes the token has.
      */
     provided?: string;
+};
+
+export type EventEnvelope = {
+    seq: number;
+    ts: number;
+    event: PersistentEvent;
+};
+
+export type EventOccurrence = {
+    eventId: string;
+    start: number;
+    end: number;
+    at?: number;
+    title?: string;
+    location?: string;
+    description?: string;
+    myResponse?: RsvpStatus;
+};
+
+export type EventResponse = {
+    event: CalendarEvent;
+    split?: CalendarEvent;
+};
+
+export type EventsResponse = {
+    events: Array<EventEnvelope>;
+    seq: number;
+    resync: boolean;
+    hasMore: boolean;
+};
+
+export type ExternalOptionsRequest = {
+    messageId?: string;
+    viewId?: string;
+    homeAppId?: string;
+    blockId: string;
+    actionId: string;
+    value: string;
+};
+
+export type ExternalOptionsResponse = {
+    options: Array<KitOption>;
+    optionGroups?: Array<KitOptionGroup>;
+};
+
+export type FeatureAdminAccess = 'none' | 'read' | 'full';
+
+export type FeedbackKind = 'bug' | 'idea' | 'question';
+
+export type FeedError = 'blocked' | 'unreachable' | 'too_large' | 'timeout' | 'not_a_feed' | 'no_products' | 'access' | 'failed';
+
+export type FeedEvery = 'hour' | 'day' | 'week';
+
+export type FileAccessReason = 'pending' | 'not_in_channel' | 'no_download_permission' | 'preview_blocked' | 'access_expired';
+
+export type FileAudience = {
+    kind: 'channel' | 'dm' | 'page' | 'private' | 'workspace';
+    channelId?: string;
+    channelName?: string;
+    channelKind?: ChannelKind;
+    memberCount?: number;
+    guestCount?: number;
+    guestsWithoutDownload?: number;
+    userIds?: Array<string>;
+    pageId?: string;
+    pageTitle?: string;
+};
+
+export type FileInfoResponse = {
+    file: FileRef;
+    status: UploadStatus;
+    uploaderId: string;
+    createdAt: number;
+    messageId?: string;
+    threadRootId?: string;
+    sharedAt?: number;
+    audience: FileAudience;
+    permissions: FilePermissions;
+};
+
+export type FileLink = {
+    token: string;
+    url: string;
+    createdBy: string;
+    createdAt: number;
+    expiresAt?: number;
+};
+
+export type FilePermissions = {
+    canView: boolean;
+    canPreview: boolean;
+    canDownload: boolean;
+    canJoin: boolean;
+    reasons: Array<FileAccessReason>;
+};
+
+export type FileRef = {
+    id: string;
+    name: string;
+    mime: string;
+    size: number;
+    url: string;
+    thumbUrl?: string;
+    width?: number;
+    height?: number;
+};
+
+export type FileResponse = {
+    file: FileRef;
 };
 
 export type FilesCompleteUploadExternalRequest = {
@@ -1050,6 +4375,100 @@ export type FilesGetUploadUrlExternalResponse = {
     file_id: string;
 };
 
+export type FileSharing = {
+    fileId: string;
+    link?: FileLink;
+    canShare: boolean;
+    canManageLink: boolean;
+    settings: SharingSettings;
+};
+
+export type FileSharingResponse = {
+    sharing: FileSharing;
+};
+
+export type FileTokenResponse = {
+    token: string;
+    expiresAt: number;
+    key?: string;
+    user?: string;
+};
+
+export type FilterCondition = {
+    propertyId: string;
+    operator: FilterOperator;
+    value?: string | number | boolean | Array<string>;
+};
+
+export type FilterOperator = 'eq' | 'neq' | 'contains' | 'not_contains' | 'starts_with' | 'ends_with' | 'is_empty' | 'is_not_empty' | 'gt' | 'gte' | 'lt' | 'lte' | 'before' | 'after' | 'on_or_before' | 'on_or_after' | 'past_week' | 'next_week' | 'has_any' | 'has_all' | 'has_none' | 'is_me' | 'between';
+
+export type FindContactsResponse = {
+    contacts: Array<MailContact>;
+};
+
+export type FixSignPersonRequest = {
+    name: string;
+    email: EmailAddress;
+};
+
+export type FormField = {
+    id: VariableKey;
+    label: string;
+    kind: FormFieldKind;
+    required: boolean;
+    options?: Array<string>;
+};
+
+export type FormFieldKind = 'text' | 'paragraph' | 'number' | 'select' | 'user' | 'channel' | 'date';
+
+export type FormulaDef = {
+    expression: string;
+    format?: 'number' | 'percent' | 'currency' | 'date';
+    resultKind?: FormulaResultKind;
+};
+
+export type FormulaErrorCode = '#ERROR!' | '#DIV/0!' | '#VALUE!' | '#REF!' | '#NAME?' | '#N/A' | '#NUM!';
+
+export type FormulaPreviewRequest = {
+    propertyId?: string;
+    expression: string;
+    rowId?: string;
+    format?: 'number' | 'percent' | 'currency' | 'date';
+};
+
+export type FormulaPreviewResponse = {
+    result?: FormulaResult;
+    resultKind?: FormulaResultKind;
+    expression: string;
+    display: string;
+    error?: string;
+};
+
+export type FormulaResult = {
+    kind: 'number';
+    number: number;
+} | {
+    kind: 'text';
+    text: string;
+} | {
+    kind: 'boolean';
+    value: boolean;
+} | {
+    kind: 'date';
+    date: DateValue;
+} | {
+    kind: 'error';
+    error: FormulaErrorCode;
+    message?: string;
+};
+
+export type FormulaResultKind = 'number' | 'text' | 'boolean' | 'date';
+
+export type FrequentEmojiResponse = {
+    emoji: Array<string>;
+    skinTone?: SkinTone;
+};
+
 export type FunctionsCompleteErrorRequest = {
     /**
      * From the `function_executed` event.
@@ -1082,6 +4501,881 @@ export type FunctionsCompleteSuccessResponse = {
     ok: boolean;
 };
 
+export type GeneralAccess = 'full' | 'edit' | 'comment' | 'view' | 'none';
+
+export type GetDatabaseResponse = {
+    database: Database;
+    views: Array<DbView>;
+    linked?: Array<LinkedBoard>;
+};
+
+export type GetPageResponse = {
+    page: PageNode;
+    breadcrumbs: Array<PageNode>;
+    database?: Database;
+    views?: Array<DbView>;
+    row?: Row;
+    template?: TemplateRef;
+};
+
+export type GifConfigResponse = {
+    available: boolean;
+    provider?: 'klipy';
+    apiKey?: string;
+    contentFilter: GifContentFilter;
+    customerId?: string;
+};
+
+export type GifContentFilter = 'off' | 'low' | 'medium' | 'high';
+
+export type GifProvider = 'klipy';
+
+export type GifRef = {
+    provider: GifProvider;
+    id: string;
+    title: string;
+    url: string;
+    mime: string;
+    width: number;
+    height: number;
+    stillUrl?: string;
+};
+
+export type GoogleDriveImportOptions = {
+    people: Array<string>;
+    sharedDrives: Array<string>;
+};
+
+export type GoogleDrivePerson = {
+    email: string;
+    name: string;
+    photoUrl?: string;
+    memberId?: string;
+    bytes?: number;
+    error?: string;
+};
+
+export type GoogleDrivePreview = {
+    connectionId: string;
+    adminEmail: string;
+    people: Array<GoogleDrivePerson>;
+    sharedDrives: Array<GoogleDriveSharedDrive>;
+    storageLeft: number;
+    previousJobId?: string;
+};
+
+export type GoogleDriveProblem = {
+    unit: string;
+    name: string;
+    path: string;
+    reason: 'tooBig' | 'notCopyable' | 'exportFailed' | 'refused' | 'gone' | 'shortcutTarget' | 'folderMissing' | 'storageFull' | 'failed';
+    link?: string;
+    at: number;
+};
+
+export type GoogleDriveSharedDrive = {
+    id: string;
+    name: string;
+    members: number;
+    readAs?: string;
+    error?: string;
+};
+
+export type GoogleDriveUnit = {
+    key: string;
+    kind: 'person' | 'sharedDrive';
+    label: string;
+    status: GoogleDriveUnitStatus;
+    done: number;
+    total?: number;
+    bytes: number;
+    skipped: number;
+    error?: string;
+    rootItemId?: string;
+};
+
+export type GoogleDriveUnitStatus = 'waiting' | 'listing' | 'copying' | 'done' | 'attention';
+
+export type HandleAvailabilityResponse = {
+    handle: string;
+    available: boolean;
+    problem?: HandleProblem;
+    suggestions: Array<string>;
+};
+
+export type HandleProblem = 'tooShort' | 'tooLong' | 'characters' | 'edges' | 'reserved' | 'taken';
+
+export type HideHuddleRequest = {
+    hidden: boolean;
+};
+
+export type HideUnfurlRequest = {
+    url: string;
+};
+
+export type HomeActionRequest = {
+    actionId: string;
+    blockId: string;
+    value?: string;
+    selected?: KitStateValue;
+    values: KitStateValues;
+};
+
+export type HtmlHeightHints = {
+    narrow?: number;
+    wide?: number;
+};
+
+export type HtmlPreviewsPolicy = {
+    allowed: boolean;
+    scripts: boolean;
+    pageNetwork?: boolean;
+};
+
+export type HtmlVersion = {
+    version: number;
+    fileId: string;
+    messageId: string;
+    channelId: string;
+    title: string;
+    createdAt: number;
+};
+
+export type HtmlVersionsResponse = {
+    htmlId: string;
+    versions: Array<HtmlVersion>;
+};
+
+export type HtmlViewRequest = {
+    measured?: {
+        narrow?: number;
+        wide?: number;
+    };
+};
+
+export type HtmlViewResponse = {
+    url: string;
+    expiresAt: number;
+    heightHints?: HtmlHeightHints;
+    scripts: boolean;
+};
+
+export type Huddle = {
+    id: string;
+    channelId: string;
+    startedBy: string;
+    startedAt: number;
+    participants: Array<HuddleParticipant>;
+    meeting?: HuddleMeeting;
+    lobby?: Array<LobbyEntry>;
+    recording?: {
+        userId: string;
+        startedAt: number;
+    };
+    videoOff?: boolean;
+    theme?: HuddleTheme;
+    autoTranscript?: AutoTranscript;
+    transcriptGaps?: Array<{
+        userId: string;
+        name: string;
+        reason: 'ai_credits';
+        at: number;
+    }>;
+    transcript?: boolean;
+    version: number;
+};
+
+export type HuddleCaption = {
+    id: string;
+    huddleId: string;
+    channelId: string;
+    userId: string;
+    name: string;
+    text: string;
+    ts: number;
+    startedAt?: number;
+    words?: Array<CaptionWord>;
+    source?: CaptionSource;
+};
+
+export type HuddleConversation = {
+    channelId: string;
+    rootId?: string;
+    code?: MeetingCode;
+    title: string;
+};
+
+export type HuddleConversationResponse = {
+    conversation: HuddleConversation;
+    channel: Channel;
+};
+
+export type HuddleInvitee = {
+    userId: string;
+    name: string;
+    email?: string;
+    origin: HuddleInviteeOrigin;
+};
+
+export type HuddleInviteeAccess = {
+    userId: string;
+    name: string;
+    email?: string;
+    sharedAt?: number;
+    inactive?: boolean;
+};
+
+export type HuddleInviteeOrigin = 'invited' | 'google' | 'unrecorded';
+
+export type HuddleInviteesResponse = {
+    offered: Array<HuddleInvitee>;
+    access: Array<HuddleInviteeAccess>;
+};
+
+export type HuddleLinkSettings = {
+    links: boolean;
+    outside: 'link' | 'ask' | 'none';
+    defaultPolicy: MeetingPolicy;
+    transcribe?: boolean;
+    retentionDays?: number;
+    transcribeSeen?: boolean;
+};
+
+export type HuddleMedia = {
+    kind: 'sfu';
+    path: string;
+} | {
+    kind: 'unavailable';
+};
+
+export type HuddleMeeting = {
+    code: string;
+    title: string;
+    hostId: string;
+    policy: MeetingPolicy;
+    locked: boolean;
+};
+
+export type HuddleNotes = {
+    summary: Array<string>;
+    actionItems: Array<string>;
+    decisions: Array<string>;
+    locale: Locale;
+    model: string;
+    generatedAt: number;
+};
+
+export type HuddleParticipant = {
+    userId: string;
+    accountId?: string;
+    kind?: 'member' | 'guest';
+    name?: string;
+    joinedAt: number;
+    muted: boolean;
+    video: boolean;
+    screen: boolean;
+    reconnecting?: boolean;
+    handRaisedAt?: number;
+    reaction?: {
+        emoji: string;
+        at: number;
+    };
+    effect?: {
+        emoji: string;
+        at: number;
+    };
+    captions?: boolean;
+    transcription?: TranscriptionState;
+    transcriptNotice?: boolean;
+    tracks: HuddleTracks;
+};
+
+export type HuddleRecap = {
+    huddleId: string;
+    startedAt: number;
+    endedAt?: number;
+    participantIds: Array<string>;
+    missed?: Array<{
+        userId: string;
+        callerId: string;
+    }>;
+    transcript: Array<HuddleTranscriptLine>;
+    notes?: HuddleNotes;
+    notesPending?: boolean;
+    docId?: string;
+    transcriptLog?: Array<TranscriptLogEntry>;
+    transcriptExpired?: boolean;
+    recordingMs?: number;
+};
+
+export type HuddleRecord = {
+    huddleId: string;
+    channelId: string;
+    title?: string;
+    code?: MeetingCode;
+    startedBy: string;
+    startedAt: number;
+    endedAt: number;
+    participantIds: Array<string>;
+    guests: Array<string>;
+    messageId?: string;
+    transcript: boolean;
+    chat: boolean;
+    conversation?: HuddleConversation;
+    notes: boolean;
+    canDelete?: boolean;
+    docId?: string;
+    transcriptLog?: Array<TranscriptLogEntry>;
+};
+
+export type HuddleRecordingFile = {
+    file: FileRef;
+    userId: string;
+    createdAt: number;
+    durationMs?: number;
+};
+
+export type HuddleRecordResponse = {
+    record: HuddleRecord;
+    transcript: Array<HuddleTranscriptLine>;
+    chatMessages: Array<MeetingChatMessage>;
+    notes?: HuddleNotes;
+    notesPending?: boolean;
+    recordings?: Array<HuddleRecordingFile>;
+    canShare?: boolean;
+};
+
+export type HuddleResponse = {
+    huddle: Huddle;
+};
+
+export type HuddlesOverviewResponse = {
+    live: Array<Huddle>;
+    links: Array<Meeting>;
+    recent: Array<HuddleRecord>;
+};
+
+export type HuddleTheme = 'none' | 'sunrise' | 'ocean' | 'forest' | 'galaxy' | 'party';
+
+export type HuddleTrackRef = {
+    sessionId: string;
+    trackName: string;
+};
+
+export type HuddleTracks = {
+    mic?: HuddleTrackRef;
+    camera?: HuddleTrackRef;
+    screen?: HuddleTrackRef;
+    screenAudio?: HuddleTrackRef;
+};
+
+export type HuddleTranscription = 'server' | 'client';
+
+export type HuddleTranscriptLine = {
+    userId: string;
+    name: string;
+    text: string;
+    ts: number;
+    startedAt?: number;
+    words?: Array<CaptionWord>;
+    source?: CaptionSource;
+};
+
+export type ImapFolder = {
+    path: string;
+    specialUse?: string;
+    messages?: number;
+};
+
+export type ImapSecurity = 'tls' | 'starttls' | 'none';
+
+export type ImportGooglePhoneRequest = {
+    accessToken?: string;
+};
+
+export type ImportGooglePhoneResponse = {
+    phoneImport: PhoneImport & ({
+        [key: string]: unknown;
+    } | null);
+};
+
+export type ImportJob = {
+    id: string;
+    source: ImportSource;
+    via: ImportVia;
+    status: ImportStatus;
+    label: string;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+    progress?: ImportProgress;
+    result?: ImportResult;
+    error?: {
+        code: string;
+        message: string;
+    };
+    slack?: SlackImportPreview;
+    notion?: NotionImportPreview;
+    googleDrive?: GoogleDrivePreview;
+    discord?: DiscordImportPreview;
+    driveUnits?: Array<GoogleDriveUnit>;
+    driveProblems?: Array<GoogleDriveProblem>;
+    options?: StartImportRequest;
+    repair?: boolean;
+    personal?: boolean;
+    rootPageIds?: Array<string>;
+    rootItemIds?: Array<string>;
+    timeline?: Array<ImportTimelineEntry>;
+    undo?: ImportUndo;
+};
+
+export type ImportPeopleResponse = {
+    people: Array<ImportPerson>;
+};
+
+export type ImportPerson = {
+    sourceUserId: string;
+    name: string;
+    iconUrl?: string;
+    messages: number;
+    userId: string | null;
+    claimed?: boolean;
+    setBy?: string;
+};
+
+export type ImportPhase = 'reading' | 'sorting' | 'channels' | 'messages' | 'files' | 'pages' | 'finishing' | 'listing';
+
+export type ImportProgress = {
+    phase: ImportPhase;
+    done: number;
+    total?: number;
+};
+
+export type ImportResponse = {
+    import: ImportJob;
+};
+
+export type ImportResult = {
+    channels: number;
+    messages: number;
+    pages: number;
+    databases: number;
+    rows: number;
+    files: number;
+    skipped: number;
+    folders?: number;
+    bytes?: number;
+    sharedDrives?: number;
+    linkedFiles?: Array<{
+        name: string;
+        count: number;
+    }>;
+};
+
+export type ImportSource = 'slack' | 'notion' | 'googleDrive' | 'discord';
+
+export type ImportStatus = 'scanning' | 'review' | 'importing' | 'done' | 'failed' | 'cancelled';
+
+export type ImportTimelineCode = 'started' | 'people' | 'invited' | 'guests' | 'deactivatedPeople' | 'conversations' | 'pages' | 'sorting' | 'sorted' | 'sortSkipped' | 'review' | 'importing' | 'channel' | 'history' | 'files' | 'channelDone' | 'page' | 'database' | 'rows' | 'canvas' | 'filesRepaired' | 'repairing' | 'renamed' | 'fileNotFound' | 'fileNoAccess' | 'fileTooBig' | 'canvasUnreadable' | 'fileFailed' | 'driveUnit' | 'driveUnitDone' | 'driveUnitAttention' | 'driveShortcuts' | 'botAdded' | 'roles' | 'hiddenChannels' | 'forumPosts' | 'groupsMade' | 'foldersMade' | 'eventsMade' | 'syncHandedOff' | 'admins' | 'threads' | 'pins' | 'botLeft' | 'rateLimited' | 'retrying' | 'done' | 'failed' | 'cancelled';
+
+export type ImportTimelineEntry = {
+    at: number;
+    code: ImportTimelineCode;
+    params?: {
+        [key: string]: number;
+    };
+};
+
+export type ImportTrashCounts = {
+    pages: number;
+    databases: number;
+    rows: number;
+    files: number;
+    folders?: number;
+    kept: number;
+    basis: 'map' | 'window';
+};
+
+export type ImportTrashResponse = {
+    trash: ImportTrashCounts;
+};
+
+export type ImportUndo = {
+    action: 'trash' | 'delete';
+    status: 'running' | 'done' | 'failed';
+    done: number;
+    total: number;
+    counts: ImportTrashCounts;
+    updatedAt: number;
+};
+
+export type ImportUndoResponse = {
+    undo: ImportUndo;
+};
+
+export type ImportVia = 'file' | 'token' | 'google';
+
+export type InboxAssignee = {
+    kind: InboxAssigneeKind;
+    id: string;
+};
+
+export type InboxAssigneeKind = 'user' | 'group';
+
+export type InboxBox = 'all' | 'mine' | 'unassigned' | 'mentions' | 'ai';
+
+export type InboxChannel = {
+    id: string;
+    kind: InboxChannelKind;
+    name: string;
+    live: boolean;
+    teamId?: string;
+    origins: Array<string>;
+    siteKey?: string;
+    routing: InboxRouting;
+    entry?: InboxEntry;
+    greeting?: string;
+    showNames: boolean;
+    survey: boolean;
+    pauses?: Array<InboxPause>;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type InboxChannelCount = {
+    channel: InboxChannelRef;
+    open: number;
+    live: boolean;
+};
+
+export type InboxChannelFigures = {
+    channel: InboxChannelRef;
+    figures: InboxFigures;
+};
+
+export type InboxChannelKind = 'webchat' | 'whatsapp' | 'instagram' | 'telegram' | 'email';
+
+export type InboxChannelOption = {
+    kind: InboxChannelKind;
+    ready: boolean;
+};
+
+export type InboxChannelRef = {
+    id: string;
+    kind: InboxChannelKind;
+    name: string;
+};
+
+export type InboxChannelResponse = {
+    channel: InboxChannel;
+};
+
+export type InboxChannelsResponse = {
+    channels: Array<InboxChannel>;
+    kinds: Array<InboxChannelOption>;
+};
+
+export type InboxContactHints = {
+    duplicateIds: Array<string>;
+    wonDeals?: number;
+};
+
+export type InboxContactSettings = {
+    fillName: boolean;
+    duplicates: boolean;
+    returning: boolean;
+};
+
+export type InboxContactSettingsResponse = {
+    settings: InboxContactSettings;
+};
+
+export type InboxConversation = {
+    id: string;
+    channel: InboxChannelRef;
+    status: ConversationStatus;
+    snoozeUntil?: number;
+    name?: string;
+    claimedEmail?: string;
+    claimedPhone?: string;
+    contactId?: string;
+    suggestedContactId?: string;
+    deal?: ConversationDeal;
+    assignee?: InboxAssignee;
+    tags: Array<string>;
+    preview: string;
+    lastAt: number;
+    waitingSince?: number;
+    replyUntil?: number;
+    unread: boolean;
+    seq: number;
+    mentioned: boolean;
+    blocked: boolean;
+    createdAt: number;
+};
+
+export type InboxCounts = {
+    open: number;
+    mine: number;
+    unassigned: number;
+    snoozed: number;
+    unread: number;
+    ai?: number;
+    truncated: boolean;
+};
+
+export type InboxCustomerWrites = 'every' | 'reopened';
+
+export type InboxDayFigures = {
+    day: string;
+    started: number;
+    closed: number;
+};
+
+export type InboxDigest = {
+    id: string;
+    name: string;
+    every: InboxDigestEvery;
+    weekday: number;
+    minute: number;
+    target: InboxDigestTarget;
+    on: boolean;
+    savedBy: string;
+    nextAt?: number;
+    sentAt?: number;
+    problem?: InboxDigestProblem;
+};
+
+export type InboxDigestEvery = 'day' | 'week';
+
+export type InboxDigestProblem = 'owner' | 'channel' | 'readers' | 'nobody' | 'late' | 'failed';
+
+export type InboxDigestResponse = {
+    report: InboxDigest;
+};
+
+export type InboxDigestsResponse = {
+    reports: Array<InboxDigest>;
+    timeZone: string;
+    manage: boolean;
+};
+
+export type InboxDigestTarget = {
+    kind: InboxDigestTargetKind;
+    channelId?: string;
+    userIds?: Array<string>;
+};
+
+export type InboxDigestTargetKind = 'channel' | 'email';
+
+export type InboxDraft = {
+    id: string;
+    conversationId: string;
+    text: string;
+    authorId: string;
+    expiresAt: number;
+};
+
+export type InboxDraftResponse = {
+    draft: InboxDraft;
+};
+
+export type InboxDuration = {
+    count: number;
+    median: number;
+    average: number;
+};
+
+export type InboxEntry = {
+    pipelineId: string;
+    stageId: string;
+    dealOnFirstMessage: boolean;
+};
+
+export type InboxFigures = {
+    started: number;
+    closed: number;
+    received: number;
+    sent: number;
+    firstReply?: InboxDuration;
+    resolution?: InboxDuration;
+};
+
+export type InboxHandoffNotTold = 'no_notice' | 'channel_off' | 'blocked';
+
+export type InboxHandoffReason = 'asked_person' | 'unsure' | 'limit' | 'workflow' | 'teammate';
+
+export type InboxMetricsResponse = {
+    period: ReportRange;
+    timeZone: string;
+    total: InboxFigures;
+    survey: InboxSurveyFigures;
+    days: Array<InboxDayFigures>;
+    people: Array<InboxPersonFigures>;
+    channels: Array<InboxChannelFigures>;
+    tags: Array<InboxTagFigures>;
+    ownOnly: boolean;
+    truncated: boolean;
+};
+
+export type InboxNotifyLevel = 'all' | 'muted';
+
+export type InboxNotifyOverride = {
+    channelId: string;
+    level: InboxNotifyLevel;
+};
+
+export type InboxNotifyPrefs = {
+    customerWrites: InboxCustomerWrites;
+    overrides: Array<InboxNotifyOverride>;
+};
+
+export type InboxNotifyPrefsResponse = {
+    prefs: InboxNotifyPrefs;
+};
+
+export type InboxNow = {
+    open: number;
+    waiting: number;
+    snoozed: number;
+    oldestWaiting?: number;
+};
+
+export type InboxOverview = {
+    on: boolean;
+    manage: boolean;
+    counts: InboxCounts;
+    channels: Array<InboxChannelCount>;
+};
+
+export type InboxPanel = 'deal' | 'tasks' | 'tags' | 'about' | 'following';
+
+export type InboxPause = {
+    kind: InboxPauseKind;
+    from?: number;
+    to?: number;
+    weekday?: number;
+    minute?: number;
+    minutes?: number;
+};
+
+export type InboxPauseKind = 'once' | 'weekly';
+
+export type InboxPersonFigures = {
+    userId: string;
+    sent: number;
+    closed: number;
+    firstReply?: InboxDuration;
+    resolution?: InboxDuration;
+    survey?: InboxSurveyFigures;
+};
+
+export type InboxRotate = 'key' | 'visitors';
+
+export type InboxRouting = {
+    mode: InboxRoutingMode;
+    userId?: string;
+    groupId?: string;
+    sticky: boolean;
+};
+
+export type InboxRoutingMode = 'none' | 'user' | 'group' | 'roundRobin' | 'balanced';
+
+export type InboxSettingsRequest = {
+    on: boolean;
+};
+
+export type InboxSplit = {
+    id: string;
+    name: string;
+    channelId?: string;
+    tag?: string;
+    assigneeId?: string;
+};
+
+export type InboxSummaryResponse = {
+    day: string;
+    timeZone: string;
+    total: InboxFigures;
+    previous: InboxFigures;
+    survey: InboxSurveyFigures;
+    now?: InboxNow;
+    channels: Array<InboxChannelFigures>;
+    truncated: boolean;
+};
+
+export type InboxSurveyFigures = {
+    asked: number;
+    answered: number;
+    average?: number;
+    scores: Array<number>;
+};
+
+export type InboxSurveyPerson = {
+    userId: string;
+    answered: number;
+    average: number;
+};
+
+export type InboxSurveySummary = {
+    asked: number;
+    answered: number;
+    average?: number;
+    scores: Array<number>;
+    people: Array<InboxSurveyPerson>;
+    truncated: boolean;
+};
+
+export type InboxTagFigures = {
+    name?: string;
+    figures: InboxFigures;
+};
+
+export type InboxTaskKind = 'task' | 'call' | 'meeting';
+
+export type InboxTaskResponse = {
+    task: CrmActivity;
+};
+
+export type InboxTasksResponse = {
+    tasks: Array<CrmActivity>;
+};
+
+export type InboxTeamResponse = {
+    total: InboxNow;
+    rows: Array<InboxTeamRow>;
+    truncated: boolean;
+};
+
+export type InboxTeamRow = {
+    userId?: string;
+    groupId?: string;
+    now: InboxNow;
+};
+
+export type InboxView = {
+    boxes: Array<InboxBox>;
+    hiddenBoxes: Array<InboxBox>;
+    panels: Array<InboxPanel>;
+    hiddenPanels: Array<InboxPanel>;
+    splits?: Array<InboxSplit>;
+};
+
+export type InboxViewResponse = {
+    view: InboxView;
+};
+
+export type InboxVisitorEmail = string;
+
+export type IncomingWebhook = {
+    id: string;
+    channelId: string;
+    name: string;
+    createdBy: string;
+    createdAt: number;
+    lastUsedAt?: number;
+};
+
 export type IncomingWebhookRequest = {
     /**
      * Required without `blocks`.
@@ -1099,6 +5393,2188 @@ export type IncomingWebhookRequest = {
     username?: string;
 };
 
+export type Inline = {
+    type: 'text';
+    text: string;
+    marks?: Array<Mark>;
+} | {
+    type: 'link';
+    url: string;
+    text?: string;
+} | {
+    type: 'mention_user';
+    userId: string;
+} | {
+    type: 'mention_channel';
+    channelId: string;
+} | {
+    type: 'mention_broadcast';
+    range: 'here' | 'channel' | 'everyone';
+} | {
+    type: 'mention_group';
+    groupId: string;
+} | {
+    type: 'emoji';
+    name: string;
+    unicode?: string;
+};
+
+export type Invite = {
+    id: string;
+    token: string;
+    url: string;
+    role: Role;
+    email?: string;
+    expiresAt: number;
+    emailed: boolean;
+};
+
+export type InviteGuestRequest = {
+    email: string;
+    name?: string;
+    organization: Organization;
+    channelIds: Array<string>;
+    pageIds?: Array<string>;
+    expiresAt?: number;
+    can?: {
+        dm?: DmPolicy;
+        seeDirectory?: DirectoryPolicy;
+        createChannels?: boolean;
+        invite?: boolean;
+        search?: boolean;
+        downloadFiles?: boolean;
+        joinHuddles?: boolean;
+        mentionBroadcast?: boolean;
+        seeEmails?: boolean;
+        createStickers?: boolean;
+    };
+};
+
+export type InviteGuestResponse = {
+    member: Member;
+    invite?: Invite;
+};
+
+export type InvitePageGuestRequest = {
+    email: string;
+    name?: string;
+    access: PageAccess;
+    organization?: Organization;
+    expiresAt?: number;
+};
+
+export type InvitePageGuestResponse = {
+    member: Member;
+    invite?: Invite;
+    sharing: PageSharing;
+};
+
+export type InviteResponse = {
+    invite: Invite;
+};
+
+export type InviteRole = 'member' | 'admin';
+
+export type JoinableWorkspace = {
+    id: string;
+    slug: string;
+    name: string;
+    iconUrl?: string;
+    domain: string;
+    memberCount: number;
+};
+
+export type JoinableWorkspacesResponse = {
+    workspaces: Array<JoinableWorkspace>;
+};
+
+export type JoinGroupChannelsResponse = {
+    channelIds: Array<string>;
+};
+
+export type JoinHuddleRequest = {
+    muted?: boolean;
+    video?: boolean;
+    deviceMode?: 'switch' | 'add';
+};
+
+export type JoinHuddleResponse = {
+    huddle: Huddle;
+    media: HuddleMedia;
+    joinId?: string;
+    transcription?: HuddleTranscription;
+    transcriptionModes?: Array<HuddleTranscription>;
+};
+
+export type JoinWorkspaceResponse = {
+    workspace: Workspace;
+    alreadyMember: boolean;
+};
+
+export type KitBlock = {
+    type: 'header';
+    block_id?: string;
+    text: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+} | {
+    type: 'section';
+    block_id?: string;
+    text?: KitText;
+    fields?: Array<KitText>;
+    accessory?: KitElement;
+} | {
+    type: 'divider';
+    block_id?: string;
+} | {
+    type: 'context';
+    block_id?: string;
+    elements: Array<KitContextElement>;
+} | {
+    type: 'image';
+    block_id?: string;
+    image_url: string;
+    alt_text: string;
+    title?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+} | {
+    type: 'actions';
+    block_id?: string;
+    elements: Array<KitElement>;
+} | {
+    type: 'input';
+    block_id?: string;
+    label: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    element: KitElement;
+    hint?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    optional?: boolean;
+    dispatch_action?: boolean;
+} | {
+    type: 'rich_text';
+    block_id?: string;
+    elements: Array<KitRichElement>;
+};
+
+export type KitBlocks = Array<KitBlock>;
+
+export type KitButton = {
+    type: 'button';
+    text: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    action_id: string;
+    value?: string;
+    url?: string;
+    style?: 'primary' | 'danger';
+    confirm?: KitConfirm;
+    accessibility_label?: string;
+};
+
+export type KitChannelsSelect = {
+    type: 'channels_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_channel?: string;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitCheckboxes = {
+    type: 'checkboxes';
+    action_id: string;
+    options: Array<KitOption>;
+    initial_options?: Array<KitOption>;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitConfirm = {
+    title: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    text: KitText;
+    confirm: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    deny: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    style?: 'primary' | 'danger';
+};
+
+export type KitContextElement = {
+    type: 'plain_text';
+    text: string;
+    emoji?: boolean;
+} | {
+    type: 'mrkdwn';
+    text: string;
+    verbatim?: boolean;
+} | {
+    type: 'image';
+    image_url: string;
+    alt_text: string;
+};
+
+export type KitConversationFilter = {
+    include?: Array<'im' | 'mpim' | 'private' | 'public'>;
+    exclude_bot_users?: boolean;
+    exclude_external_shared_channels?: boolean;
+};
+
+export type KitConversationsSelect = {
+    type: 'conversations_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_conversation?: string;
+    default_to_current_conversation?: boolean;
+    filter?: KitConversationFilter;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitDatepicker = {
+    type: 'datepicker';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_date?: string;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitElement = ({
+    type: 'button';
+} & KitButton) | ({
+    type: 'image';
+} & KitImageElement) | ({
+    type: 'plain_text_input';
+} & KitPlainTextInput) | ({
+    type: 'static_select';
+} & KitStaticSelect) | ({
+    type: 'multi_static_select';
+} & KitMultiStaticSelect) | ({
+    type: 'external_select';
+} & KitExternalSelect) | ({
+    type: 'multi_external_select';
+} & KitMultiExternalSelect) | ({
+    type: 'users_select';
+} & KitUsersSelect) | ({
+    type: 'multi_users_select';
+} & KitMultiUsersSelect) | ({
+    type: 'conversations_select';
+} & KitConversationsSelect) | ({
+    type: 'multi_conversations_select';
+} & KitMultiConversationsSelect) | ({
+    type: 'channels_select';
+} & KitChannelsSelect) | ({
+    type: 'multi_channels_select';
+} & KitMultiChannelsSelect) | ({
+    type: 'datepicker';
+} & KitDatepicker) | ({
+    type: 'timepicker';
+} & KitTimepicker) | ({
+    type: 'checkboxes';
+} & KitCheckboxes) | ({
+    type: 'radio_buttons';
+} & KitRadioButtons) | ({
+    type: 'overflow';
+} & KitOverflow);
+
+export type KitExternalSelect = {
+    type: 'external_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_option?: KitOption;
+    min_query_length?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitHomeView = {
+    type: 'home';
+    blocks: Array<KitBlock>;
+    private_metadata?: string;
+    callback_id?: string;
+    external_id?: string;
+};
+
+export type KitImageElement = {
+    type: 'image';
+    image_url: string;
+    alt_text: string;
+};
+
+export type KitMrkdwn = {
+    type: 'mrkdwn';
+    text: string;
+    verbatim?: boolean;
+};
+
+export type KitMultiChannelsSelect = {
+    type: 'multi_channels_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_channels?: Array<string>;
+    max_selected_items?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitMultiConversationsSelect = {
+    type: 'multi_conversations_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_conversations?: Array<string>;
+    default_to_current_conversation?: boolean;
+    filter?: KitConversationFilter;
+    max_selected_items?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitMultiExternalSelect = {
+    type: 'multi_external_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_options?: Array<KitOption>;
+    min_query_length?: number;
+    max_selected_items?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitMultiStaticSelect = {
+    type: 'multi_static_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    options?: Array<KitOption>;
+    option_groups?: Array<KitOptionGroup>;
+    initial_options?: Array<KitOption>;
+    max_selected_items?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitMultiUsersSelect = {
+    type: 'multi_users_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_users?: Array<string>;
+    max_selected_items?: number;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitOption = {
+    text: KitText;
+    value: string;
+    description?: KitText;
+};
+
+export type KitOptionGroup = {
+    label: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    options: Array<KitOption>;
+};
+
+export type KitOptionsResponse = {
+    options: Array<KitPickerOption>;
+    nextCursor?: string;
+};
+
+export type KitOverflow = {
+    type: 'overflow';
+    action_id: string;
+    options: Array<KitOption>;
+    confirm?: KitConfirm;
+};
+
+export type KitPickerOption = {
+    value: string;
+    label: string;
+    kind: 'user' | 'bot' | 'public' | 'private' | 'im' | 'mpim';
+};
+
+export type KitPlainText = {
+    type: 'plain_text';
+    text: string;
+    emoji?: boolean;
+};
+
+export type KitPlainTextInput = {
+    type: 'plain_text_input';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_value?: string;
+    multiline?: boolean;
+    min_length?: number;
+    max_length?: number;
+    focus_on_load?: boolean;
+};
+
+export type KitRadioButtons = {
+    type: 'radio_buttons';
+    action_id: string;
+    options: Array<KitOption>;
+    initial_option?: KitOption;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitRichElement = {
+    type: 'rich_text_section';
+    elements: Array<KitRichInline>;
+} | {
+    type: 'rich_text_list';
+    style: 'bullet' | 'ordered';
+    elements: Array<{
+        type: 'rich_text_section';
+        elements: Array<KitRichInline>;
+    }>;
+    indent?: number;
+    offset?: number;
+    border?: number;
+} | {
+    type: 'rich_text_preformatted';
+    elements: Array<KitRichInline>;
+    border?: number;
+} | {
+    type: 'rich_text_quote';
+    elements: Array<KitRichInline>;
+    border?: number;
+};
+
+export type KitRichInline = {
+    type: 'text';
+    text: string;
+    style?: KitRichStyle;
+} | {
+    type: 'link';
+    url: string;
+    text?: string;
+    style?: KitRichStyle;
+} | {
+    type: 'user';
+    user_id: string;
+    style?: KitRichStyle;
+} | {
+    type: 'channel';
+    channel_id: string;
+    style?: KitRichStyle;
+} | {
+    type: 'usergroup';
+    usergroup_id: string;
+    style?: KitRichStyle;
+} | {
+    type: 'emoji';
+    name: string;
+    unicode?: string;
+} | {
+    type: 'broadcast';
+    range: 'here' | 'channel' | 'everyone';
+};
+
+export type KitRichStyle = {
+    bold?: boolean;
+    italic?: boolean;
+    strike?: boolean;
+    code?: boolean;
+};
+
+export type KitStateValue = {
+    type: string;
+    value?: string;
+    selected_option?: KitOption;
+    selected_options?: Array<KitOption>;
+    selected_user?: string;
+    selected_users?: Array<string>;
+    selected_conversation?: string;
+    selected_conversations?: Array<string>;
+    selected_channel?: string;
+    selected_channels?: Array<string>;
+    selected_date?: string;
+    selected_time?: string;
+};
+
+export type KitStateValues = {
+    [key: string]: {
+        [key: string]: KitStateValue;
+    };
+};
+
+export type KitStaticSelect = {
+    type: 'static_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    options?: Array<KitOption>;
+    option_groups?: Array<KitOptionGroup>;
+    initial_option?: KitOption;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitText = ({
+    type: 'plain_text';
+} & KitPlainText) | ({
+    type: 'mrkdwn';
+} & KitMrkdwn);
+
+export type KitTimepicker = {
+    type: 'timepicker';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_time?: string;
+    timezone?: string;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitUsersSelect = {
+    type: 'users_select';
+    action_id: string;
+    placeholder?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    initial_user?: string;
+    confirm?: KitConfirm;
+    focus_on_load?: boolean;
+};
+
+export type KitView = {
+    type: 'modal';
+    title: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    blocks: Array<KitBlock>;
+    submit?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    close?: {
+        type: 'plain_text';
+        text: string;
+        emoji?: boolean;
+    };
+    private_metadata?: string;
+    callback_id?: string;
+    clear_on_close?: boolean;
+    notify_on_close?: boolean;
+    external_id?: string;
+    submit_disabled?: boolean;
+};
+
+export type LaterItem = {
+    id: string;
+    state: LaterState;
+    messageId?: string;
+    channelId?: string;
+    message?: Message;
+    text?: string;
+    remindAt?: number;
+    remindedAt?: number;
+    repeat?: ReminderRepeat;
+    fromUserId?: string;
+    forChannelId?: string;
+    savedAt: number;
+    completedAt?: number;
+    updatedAt: number;
+};
+
+export type LaterItemResponse = {
+    item: LaterItem;
+};
+
+export type LaterState = 'in_progress' | 'archived' | 'completed';
+
+export type LeadAcceptedResponse = {
+    ok: boolean;
+};
+
+export type LeadCapture = {
+    id: string;
+    at: number;
+    result: LeadResult;
+    reason?: LeadReason;
+    name?: string;
+    fields?: {
+        [key: string]: string;
+    };
+    source?: string;
+    dealId?: string;
+    contactId?: string;
+};
+
+export type LeadCapturesResponse = {
+    captures: Array<LeadCapture>;
+    week: number;
+};
+
+export type LeadMapping = {
+    [key: string]: LeadTarget;
+};
+
+export type LeadOwner = {
+    kind: 'none';
+} | {
+    kind: 'user';
+    userId: string;
+} | {
+    kind: 'group';
+    groupId: string;
+};
+
+export type LeadPreview = {
+    result: LeadResult;
+    reason?: LeadReason;
+    dealTitle?: string;
+    person?: string;
+    company?: string;
+    source?: string;
+};
+
+export type LeadReason = 'noContact' | 'noAccess' | 'requiredFields' | 'refused';
+
+export type LeadResult = 'created' | 'updated' | 'skipped' | 'failed';
+
+export type LeadRetention = number;
+
+export type LeadSource = {
+    id: string;
+    name: string;
+    live: boolean;
+    pipelineId: string;
+    stageId: string;
+    owner: LeadOwner;
+    updateExisting: boolean;
+    mapping: LeadMapping;
+    retentionDays: LeadRetention;
+    hasSecret: boolean;
+    actsAs: string;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type LeadSourceResponse = {
+    source: LeadSource;
+    url?: string;
+};
+
+export type LeadSourcesResponse = {
+    sources: Array<LeadSource>;
+};
+
+export type LeadTarget = 'person.name' | 'person.email' | 'person.phone' | 'person.title' | 'company.name' | 'deal.title' | 'deal.value' | 'deal.source' | 'deal.note' | null;
+
+export type LifecycleEmailPrefs = {
+    away: boolean;
+    nps: boolean;
+};
+
+export type LinkDealMeetingRequest = {
+    eventId: string;
+};
+
+export type LinkedBoard = {
+    databaseId: string;
+    title: string;
+    icon?: string;
+    direction: 'to' | 'from' | 'both';
+    archived?: boolean;
+    canRestore?: boolean;
+};
+
+export type LinkPreview = {
+    url: string;
+    status: 'ok' | 'no_access' | 'none';
+    kind: LinkPreviewKind;
+    icon?: string;
+    title?: string;
+    context?: string;
+    snippet?: string;
+    person?: LinkPreviewPerson;
+    at?: number;
+    end?: number;
+    allDay?: boolean;
+    count?: number;
+    inThread?: boolean;
+    private?: boolean;
+    member?: boolean;
+    rsvp?: RsvpStatus;
+    mime?: string;
+    size?: number;
+    fields?: Array<LinkPreviewField>;
+};
+
+export type LinkPreviewField = {
+    label: string;
+    labelKey?: 'stage' | 'value' | 'owner' | 'closeDate';
+    value: {
+        type: 'text';
+        text: string;
+    } | {
+        type: 'option';
+        text: string;
+        color: OptionColor;
+    } | {
+        type: 'people';
+        people: Array<LinkPreviewPerson>;
+    } | {
+        type: 'date';
+        at: number;
+        allDay: boolean;
+    } | {
+        type: 'money';
+        amount: number;
+        currency?: string;
+    };
+};
+
+export type LinkPreviewKind = 'page' | 'database' | 'row' | 'message' | 'channel' | 'event' | 'mail' | 'file' | 'deal';
+
+export type LinkPreviewPerson = {
+    id?: string;
+    name: string;
+};
+
+export type LinkPreviewsRequest = {
+    urls: Array<string>;
+};
+
+export type LinkPreviewsResponse = {
+    previews: Array<LinkPreview>;
+};
+
+export type LinkUnfurl = {
+    url: string;
+    title?: string;
+    description?: string;
+    siteName?: string;
+    imageUrl?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    video?: boolean;
+};
+
+export type ListAccountEmailsResponse = {
+    emails: Array<AccountEmail>;
+};
+
+export type ListActivitiesResponse = {
+    activities: Array<CrmActivity>;
+    counts?: ActivityCounts;
+    next?: number;
+    deals?: {
+        [key: string]: {
+            title: string;
+            pipelineId: string;
+        };
+    };
+};
+
+export type ListActivityResponse = {
+    items: Array<ActivityItem>;
+    unread?: number;
+    next?: string;
+    counts?: {
+        [key: string]: number;
+    };
+};
+
+export type ListAgentConnectorsResponse = {
+    connectors: Array<AgentConnector>;
+    skills: Array<AgentSkill>;
+    requests?: Array<AgentConnectorRequest>;
+};
+
+export type ListAppLevelTokensResponse = {
+    tokens: Array<AppLevelToken>;
+};
+
+export type ListAppPasswordsResponse = {
+    appPasswords: Array<AppPassword>;
+};
+
+export type ListAppsResponse = {
+    apps: Array<App>;
+};
+
+export type ListAppUserGrantsResponse = {
+    grants: Array<AppUserGrant>;
+};
+
+export type ListAuditLogResponse = {
+    entries: Array<AuditLogEntry>;
+    nextCursor?: string;
+};
+
+export type ListBlocksResponse = {
+    userIds: Array<string>;
+};
+
+export type ListBookingPagesResponse = {
+    pages: Array<BookingPage>;
+};
+
+export type ListBookmarksResponse = {
+    bookmarks: Array<ChannelBookmark>;
+};
+
+export type ListCalendarsResponse = {
+    calendars: Array<CalendarInfo>;
+    googleSync: boolean;
+    main?: MainCalendarInfo;
+};
+
+export type ListChannelMembersResponse = {
+    members: Array<ChannelMember>;
+    isDefault: boolean;
+};
+
+export type ListCommandsResponse = {
+    commands: Array<AvailableCommand>;
+};
+
+export type ListCommentsResponse = {
+    threads: Array<CommentThread>;
+    openCount: number;
+    resolvedCount: number;
+    canComment: boolean;
+    canModerate?: boolean;
+    muted?: boolean;
+};
+
+export type ListContactsResponse = {
+    contacts: Array<MailContact>;
+};
+
+export type ListConversationItemsResponse = {
+    items: Array<ConversationItem>;
+    more: boolean;
+};
+
+export type ListConversationsResponse = {
+    conversations: Array<InboxConversation>;
+    cursor?: string;
+};
+
+export type ListDealsResponse = {
+    deals: Array<CrmDeal>;
+    nextCursor?: string;
+};
+
+export type ListDevicesResponse = {
+    devices: Array<NotifyDevice>;
+};
+
+export type ListDraftsResponse = {
+    drafts: Array<Draft>;
+};
+
+export type ListDriveResponse = {
+    entries: Array<DriveEntry>;
+    path: Array<DriveItem>;
+    cursor?: string;
+};
+
+export type ListEnrolmentsResponse = {
+    enrolments: Array<SequenceEnrolment>;
+    cursor?: string;
+};
+
+export type ListEventsResponse = {
+    events: Array<CalendarEvent>;
+    occurrences: Array<EventOccurrence>;
+};
+
+export type ListImportsResponse = {
+    imports: Array<ImportJob>;
+};
+
+export type ListInvitesResponse = {
+    invites: Array<PendingInvite>;
+};
+
+export type ListLaterResponse = {
+    items: Array<LaterItem>;
+};
+
+export type ListMailboxesResponse = {
+    mailboxes: Array<Mailbox>;
+};
+
+export type ListMailDomainsResponse = {
+    domains: Array<MailDomain>;
+};
+
+export type ListMailDraftsResponse = {
+    drafts: Array<MailDraft>;
+};
+
+export type ListMailGroupsResponse = {
+    groups: Array<MailGroup>;
+};
+
+export type ListMailLabelsResponse = {
+    labels: Array<MailLabel>;
+};
+
+export type ListMailLinksResponse = {
+    links: Array<MailLink>;
+};
+
+export type ListMailProjectsResponse = {
+    projects: Array<MailProject>;
+};
+
+export type ListMailSearchHistoryResponse = {
+    entries: Array<MailSearchEntry>;
+};
+
+export type ListMailSplitsResponse = {
+    splits: Array<MailSplit>;
+    summaries: Array<MailSplitSummary>;
+};
+
+export type ListMailSyncResponse = {
+    connections: Array<MailSyncConnection>;
+    googleClientId?: string;
+};
+
+export type ListMailTaskDatabasesResponse = {
+    databases: Array<MailTaskDatabase>;
+};
+
+export type ListMailTemplatesResponse = {
+    templates: Array<MailTemplate>;
+};
+
+export type ListMailThreadsResponse = {
+    threads: Array<MailThread>;
+    tabs: Array<MailTabSummary>;
+    priority?: MailPrioritySummary;
+    splits?: Array<MailSplitSummary>;
+    tabDefs: Array<MailTabDef>;
+    nextCursor?: string;
+    total?: number;
+};
+
+export type ListMeetingsResponse = {
+    meetings: Array<Meeting>;
+};
+
+export type ListMembersResponse = {
+    members: Array<Member>;
+};
+
+export type ListOutgoingWebhooksResponse = {
+    webhooks: Array<OutgoingWebhook>;
+};
+
+export type ListPagesResponse = {
+    pages: Array<PageNode>;
+    favoritePageIds: Array<string>;
+};
+
+export type ListPendingGuestsResponse = {
+    guests: Array<PendingGuest>;
+};
+
+export type ListPinsResponse = {
+    messages: Array<Message>;
+};
+
+export type ListPipelinesResponse = {
+    pipelines: Array<CrmDatabase>;
+};
+
+export type ListProjectsResponse = {
+    projects: Array<ProjectSummary>;
+};
+
+export type ListProposalsResponse = {
+    proposals: Array<ProposalSummary>;
+};
+
+export type ListReportsResponse = {
+    reports: Array<MessageReport>;
+};
+
+export type ListRowsResponse = {
+    rows: Array<Row>;
+    nextCursor?: string;
+};
+
+export type ListScheduledResponse = {
+    messages: Array<ScheduledMessage>;
+};
+
+export type ListSequenceEventsResponse = {
+    events: Array<SequenceEvent>;
+    cursor?: string;
+};
+
+export type ListSequencesResponse = {
+    on: boolean;
+    sequences: Array<SequenceSummary>;
+};
+
+export type ListSessionsResponse = {
+    sessions: Array<AccountSession>;
+};
+
+export type ListSharedFilesResponse = {
+    items: Array<SharedFile>;
+    cursor?: string;
+};
+
+export type ListSignRequestsResponse = {
+    requests: Array<SignRequestRow>;
+    next?: string;
+    counts: {
+        all?: number;
+        action?: number;
+        waiting?: number;
+        completed?: number;
+        drafts?: number;
+        ended?: number;
+    };
+    usedThisMonth: number;
+    monthlyLimit: number;
+};
+
+export type ListTemplatesResponse = {
+    templates: Array<PageTemplateInfo>;
+    canCreateWorkspace: boolean;
+    canCreatePersonal: boolean;
+    canManageSettings: boolean;
+    settings: TemplateSettings;
+};
+
+export type ListToolPlacementsResponse = {
+    placements: Array<ToolPlacement>;
+};
+
+export type ListToolsResponse = {
+    tools: Array<Tool>;
+};
+
+export type ListUserGroupsResponse = {
+    groups: Array<UserGroup>;
+    policy: UserGroupPolicy;
+};
+
+export type ListWebhooksResponse = {
+    webhooks: Array<IncomingWebhook>;
+};
+
+export type ListWorkflowRunsResponse = {
+    runs: Array<WorkflowRun>;
+};
+
+export type ListWorkflowsResponse = {
+    workflows: Array<Workflow>;
+    canCreate: boolean;
+    creators: WorkflowCreators;
+};
+
+export type LobbyDecisionRequest = {
+    guestIds?: Array<string>;
+    all?: boolean;
+    admit: boolean;
+};
+
+export type LobbyEntry = {
+    guestId: string;
+    name: string;
+    requestedAt: number;
+};
+
+export type Locale = 'en' | 'pt-BR';
+
+export type MailAddress = {
+    address: EmailAddress;
+    name?: string;
+};
+
+export type MailAfterDone = 'older' | 'newer' | 'list';
+
+export type MailAssistAction = 'draft' | 'ask' | 'rewrite' | 'shorten' | 'lengthen' | 'formal' | 'friendly' | 'fix' | 'translate';
+
+export type MailAssistRequest = {
+    action?: MailAssistAction;
+    prompt?: string;
+    language?: string;
+    current?: string;
+    replyToMessageId?: string;
+};
+
+export type MailAssistResponse = {
+    text: string;
+};
+
+export type MailAttachment = {
+    id: string;
+    filename: string;
+    contentType: string;
+    size: number;
+    inline: boolean;
+};
+
+export type MailAuth = {
+    spf: AuthResult;
+    dkim: AuthResult;
+    dmarc: AuthResult;
+    spamScore?: number;
+};
+
+export type Mailbox = {
+    id: string;
+    address: EmailAddress;
+    displayName: string;
+    kind: 'personal' | 'shared';
+    memberIds: Array<string>;
+    domainId: string;
+    unread: number;
+    priorityUnread?: number;
+    signature?: string;
+    signatureOnNew?: boolean;
+    signatureOnReply?: boolean;
+    sentWith?: boolean;
+    aliases?: Array<EmailAddress>;
+    forwardTo?: Array<EmailAddress>;
+    keepCopy?: boolean;
+    googleMemberIds?: Array<string>;
+    googleReaders?: {
+        readers: number;
+        pending: number;
+        group?: EmailAddress;
+    };
+    sendAs?: Array<MailSendAs>;
+    replyFrom?: MailReplyFrom;
+    createdAt: number;
+};
+
+export type MailboxesFor = 'me' | 'everyone' | 'none';
+
+export type MailboxResponse = {
+    mailbox: Mailbox;
+};
+
+export type MailContact = {
+    id: string;
+    email: EmailAddress;
+    name?: string;
+    org?: string;
+    kind: ContactKind;
+    source: 'auto' | 'manual';
+    userId?: string;
+    messageCount: number;
+    lastAt?: number;
+    phone?: string;
+    title?: string;
+    companyId?: string;
+    ownerId?: string;
+    tags?: Array<string>;
+    blocked?: boolean;
+    personal?: boolean;
+    alwaysHuman?: boolean;
+    optedOut?: boolean;
+    anonymizedAt?: number;
+};
+
+export type MailContextConversation = {
+    channelId: string;
+    kind: 'dm' | 'group_dm';
+    memberIds: Array<string>;
+    lastMessageAt?: number;
+    last?: {
+        messageId: string;
+        authorId: string;
+        text: string;
+        at: number;
+    };
+};
+
+export type MailContextMeeting = {
+    eventId: string;
+    title: string;
+    start: number;
+    end: number;
+    allDay: boolean;
+    conferenceUrl?: string;
+    huddle: boolean;
+};
+
+export type MailContextMembership = 'member' | 'guest' | 'outside';
+
+export type MailContextPerson = {
+    address: EmailAddress;
+    name?: string;
+    membership: MailContextMembership;
+    userId?: string;
+    contactId?: string;
+};
+
+export type MailContextResponse = {
+    people: Array<MailContextPerson>;
+    counterpart?: EmailAddress;
+    contact?: MailContact;
+    company?: {
+        id: string;
+        name: string;
+    };
+    deals: Array<CrmDeal>;
+    lastMeeting?: MailContextMeeting;
+    nextMeeting?: MailContextMeeting;
+    conversations: Array<MailContextConversation>;
+    whatsapp?: MailContextWhatsApp;
+    threads?: Array<MailContextThread>;
+};
+
+export type MailContextThread = {
+    threadId: string;
+    subject: string;
+    lastAt: number;
+    snippet?: string;
+};
+
+export type MailContextWhatsApp = {
+    conversationId: string;
+    channelName: string;
+    last: {
+        text: string;
+        at: number;
+        fromMe: boolean;
+    };
+};
+
+export type MailDomain = {
+    id: string;
+    domain: string;
+    provider?: DnsProviderInfo;
+    status: MailDomainStatus;
+    canReceive: boolean;
+    canSend: boolean;
+    records: Array<DnsRecord>;
+    dmarcPolicy: 'none' | 'quarantine' | 'reject';
+    aliasOf?: string;
+    sendPaused?: {
+        at: number;
+        reason: 'bounces' | 'complaints';
+    };
+    bimi?: {
+        logoUrl: string;
+    };
+    checkedAt?: number;
+    verifiedAt?: number;
+    createdAt: number;
+};
+
+export type MailDomainResponse = {
+    domain: MailDomain;
+};
+
+export type MailDomainStatus = 'pending' | 'verified' | 'failed' | 'paused';
+
+export type MailDraft = {
+    id: string;
+    mailboxId: string;
+    mode: 'new' | 'reply' | 'forward';
+    from?: EmailAddress;
+    sourceMessageId?: string;
+    threadId?: string;
+    to: string;
+    cc: string;
+    bcc: string;
+    subject: string;
+    text: string;
+    attachments?: Array<{
+        fileId: string;
+        name: string;
+        size: number;
+    }>;
+    sentWith?: boolean;
+    updatedAt: number;
+};
+
+export type MailDraftResponse = {
+    draft: MailDraft;
+};
+
+export type MailFolder = 'inbox' | 'sent' | 'archive' | 'trash' | 'spam';
+
+export type MailGroup = {
+    id: string;
+    address: EmailAddress;
+    name: string;
+    domainId: string;
+    whoCanPost: MailGroupPostPolicy;
+    members: Array<MailGroupMember>;
+    source: 'bundle' | 'google';
+    edited?: boolean;
+    createdAt: number;
+};
+
+export type MailGroupMember = {
+    address: EmailAddress;
+    mailboxId?: string;
+    role?: 'owner' | 'manager' | 'member';
+};
+
+export type MailGroupMemberInput = {
+    address?: EmailAddress;
+    mailboxId?: string;
+    role?: 'owner' | 'manager' | 'member';
+};
+
+export type MailGroupPostPolicy = 'anyone' | 'organization' | 'members';
+
+export type MailGroupResponse = {
+    group: MailGroup;
+};
+
+export type MailHomeResponse = {
+    tabDefs: Array<MailTabDef>;
+    priority: MailPrioritySummary;
+    tabs: Array<MailTabSummary>;
+    top: Array<MailHomeThread>;
+    returning: Array<number>;
+    waiting: number;
+    nextMeeting?: MailContextMeeting;
+    day: string;
+    streak: number;
+};
+
+export type MailHomeThread = {
+    threadId: string;
+    sender: string;
+    subject: string;
+    unread: boolean;
+    lastAt: number;
+};
+
+export type MailInvite = {
+    method: 'request' | 'cancel';
+    title: string;
+    start: number;
+    end: number;
+    allDay: boolean;
+    timeZone: string;
+    location?: string;
+    conferenceUrl?: string;
+    organizer: MailAddress;
+    guests: Array<MailInviteGuest>;
+    guestCount: number;
+    recurring: boolean;
+    occurrence?: number;
+    myAddress: EmailAddress;
+    myResponse: RsvpStatus;
+    eventId?: string;
+    movedFrom?: {
+        start: number;
+        end: number;
+    };
+    superseded?: boolean;
+    conflicts: Array<{
+        eventId: string;
+        title: string;
+        start: number;
+        end: number;
+        allDay: boolean;
+    }>;
+    attachmentId: string;
+    replyNotSetUp?: string;
+};
+
+export type MailInviteGuest = {
+    address: EmailAddress;
+    name?: string;
+    response: RsvpStatus;
+    optional?: boolean;
+};
+
+export type MailInviteResponse = {
+    invite: MailInvite;
+};
+
+export type MailLabel = {
+    id: string;
+    mailboxId: string;
+    name: string;
+    color: string;
+};
+
+export type MailLabelResponse = {
+    label: MailLabel;
+};
+
+export type MailLink = {
+    pageId: string;
+    kind: MailLinkKind;
+    threadId: string;
+    messageId?: string;
+    title: string;
+    icon?: string;
+    databaseId?: string;
+    databaseTitle?: string;
+    status?: {
+        name: string;
+        color: OptionColor;
+        group: StatusGroup;
+    };
+    due?: DateValue;
+    assigneeIds?: Array<string>;
+    done: boolean;
+    markDone: boolean;
+    complete?: {
+        propertyId: string;
+        value: PropertyValue;
+    };
+    createdBy: string;
+    createdAt: number;
+};
+
+export type MailLinkKind = 'task' | 'doc';
+
+export type MailListFolder = 'inbox' | 'starred' | 'snoozed' | 'scheduled' | 'sent' | 'archive' | 'trash' | 'spam';
+
+export type MailMessage = {
+    id: string;
+    threadId: string;
+    direction: 'in' | 'out';
+    from: MailAddress;
+    to: Array<MailAddress>;
+    cc: Array<MailAddress>;
+    bcc?: Array<MailAddress>;
+    replyTo?: MailAddress;
+    subject: string;
+    text: string;
+    textPartial?: boolean;
+    hasHtml: boolean;
+    remoteImages: boolean;
+    attachments: Array<MailAttachment>;
+    auth?: MailAuth;
+    status: MailMessageStatus;
+    sendAt?: number;
+    undoSend?: boolean;
+    messageIdHeader: string;
+    via?: EmailAddress;
+    deliveredTo?: EmailAddress;
+    listPost?: EmailAddress;
+    invite?: MailInvite;
+    seenBy?: Array<MailSeenBy>;
+    sentAt: number;
+};
+
+export type MailMessageStatus = 'received' | 'scheduled' | 'queued' | 'sent' | 'delivered' | 'bounced' | 'complained' | 'failed';
+
+export type MailMessageTextResponse = {
+    text: string;
+};
+
+export type MailNotifyPrefs = {
+    enabled: boolean;
+    priority?: boolean;
+    tabs: Array<MailTabId>;
+    view?: 'original' | 'readable';
+    undoSendSeconds?: number;
+    afterDone?: MailAfterDone;
+    swipeRight?: MailSwipeAction;
+    swipeLeft?: MailSwipeAction;
+    keys?: {
+        [key: string]: string;
+    };
+    opensOn?: MailOpensOn;
+    replyDrafts?: boolean;
+};
+
+export type MailNotifyPrefsResponse = {
+    prefs: MailNotifyPrefs;
+};
+
+export type MailOpensOn = 'home' | 'list';
+
+export type MailPriorityReason = 'marked' | 'starred' | 'sender' | 'reminder' | 'waiting';
+
+export type MailPrioritySummary = {
+    unread: number;
+    newCount: number;
+    preview?: MailTabSummaryPreview;
+    latest?: MailTabSummaryLatest;
+    total: number;
+};
+
+export type MailProfileResponse = {
+    filename: string;
+    profile: string;
+    signed: boolean;
+    appPassword: AppPassword;
+};
+
+export type MailProject = {
+    rowId: string;
+    databaseId: string;
+    databaseTitle: string;
+    title: string;
+    icon?: string;
+    status?: {
+        name: string;
+        color: string;
+        group: 'todo' | 'in_progress' | 'complete';
+    };
+    contactIds: Array<string>;
+    canEdit: boolean;
+};
+
+export type MailProjectResponse = {
+    project: MailProject;
+};
+
+export type MailReplyDraft = {
+    text: string;
+    messageId: string;
+    createdAt: number;
+} | null;
+
+export type MailReplyDraftResponse = {
+    draft: MailReplyDraft;
+};
+
+export type MailReplyFrom = 'same' | 'default';
+
+export type MailSearchEntry = {
+    id: string;
+    query: string;
+    usedAt: number;
+};
+
+export type MailSeenBy = {
+    userId: string;
+    name: string;
+    at: number;
+};
+
+export type MailSendAs = {
+    address: EmailAddress;
+    name?: string;
+    default?: boolean;
+    group?: boolean;
+};
+
+export type MailSendSettings = {
+    defaultFrom?: EmailAddress;
+    replyFrom?: MailReplyFrom;
+};
+
+export type MailSendSettingsResponse = {
+    settings: MailSendSettings;
+};
+
+export type MailShare = {
+    shareId: string;
+    from: MailShareAddress;
+    subject: string;
+    excerpt: string;
+    sentAt: number;
+    attachments: Array<string>;
+    attachmentCount: number;
+    sharedBy: string;
+    mailboxId: string;
+    threadId: string;
+    messageId: string;
+    to: Array<MailShareAddress>;
+    cc: Array<MailShareAddress>;
+    text: string;
+    channelId: string;
+    chatMessageId: string;
+    sharedAt: number;
+};
+
+export type MailShareAddress = {
+    address: EmailAddress;
+    name?: string;
+};
+
+export type MailShareCard = {
+    shareId: string;
+    from: MailShareAddress;
+    subject: string;
+    excerpt: string;
+    sentAt: number;
+    attachments: Array<string>;
+    attachmentCount: number;
+    sharedBy: string;
+    mailboxId: string;
+    threadId: string;
+    messageId: string;
+};
+
+export type MailShareResponse = {
+    share: MailShare;
+};
+
+export type MailSplit = {
+    id: string;
+    name: string;
+    query: string;
+    position: number;
+    hidden: boolean;
+};
+
+export type MailSplitResponse = {
+    split: MailSplit;
+};
+
+export type MailSplitSummary = {
+    unread: number;
+    newCount: number;
+    preview?: MailTabSummaryPreview;
+    latest?: MailTabSummaryLatest;
+    splitId: string;
+    total: number;
+};
+
+export type MailSwipeAction = 'done' | 'trash' | 'read' | 'remind' | 'none';
+
+export type MailSyncAccount = {
+    email: EmailAddress;
+    name?: string;
+    mailboxId?: string;
+    suggestedMailboxId?: string;
+    phase: MailSyncPhase;
+    progress: MailSyncProgress;
+    lastError?: string;
+    lastSyncAt?: number;
+    aliases?: Array<EmailAddress>;
+    sendAs?: Array<{
+        address: EmailAddress;
+        name?: string;
+        default?: boolean;
+    }>;
+    needsDomain?: Array<string>;
+    readers?: {
+        readers: number;
+        granted: number;
+        pending: number;
+        group?: EmailAddress;
+        unreadable?: boolean;
+    };
+    calendar?: CalendarImportStatus;
+};
+
+export type MailSyncConnection = {
+    id: string;
+    kind: MailSyncKind;
+    label: string;
+    mailboxId?: string;
+    createdBy: string;
+    createdAt: number;
+    phase: MailSyncPhase;
+    progress: MailSyncProgress;
+    lastError?: string;
+    lastSyncAt?: number;
+    imap?: {
+        host: string;
+        port: number;
+        security: ImapSecurity;
+        username: string;
+        folders: Array<string>;
+    };
+    google?: {
+        adminEmail: EmailAddress;
+        serviceAccount: string;
+        review?: boolean;
+        accounts: Array<MailSyncAccount>;
+        domains?: Array<{
+            domain: string;
+            aliasOf?: string;
+            primary?: boolean;
+            import: boolean;
+        }>;
+        domainsChosen?: boolean;
+        needsDomain?: Array<string>;
+        groups?: Array<{
+            address: EmailAddress;
+            name?: string;
+            members: number;
+            whoCanPost: 'anyone' | 'organization' | 'members';
+            needsDomain?: boolean;
+        }>;
+        missingScopes?: Array<string>;
+        calendar?: boolean;
+    };
+};
+
+export type MailSyncKind = 'google' | 'imap';
+
+export type MailSyncPhase = 'connecting' | 'listing' | 'importing' | 'syncing' | 'paused' | 'error';
+
+export type MailSyncProgress = {
+    total: number;
+    done: number;
+    duplicates: number;
+    failed: number;
+};
+
+export type MailSyncResponse = {
+    connection: MailSyncConnection;
+};
+
+export type MailTabDef = {
+    id: MailTabId;
+    kind: 'priority' | 'category';
+    labels: {
+        [key: string]: string;
+    };
+    icon: string;
+    color: string;
+    waitsOnMe?: boolean;
+    listsAll?: boolean;
+};
+
+export type MailTabId = string;
+
+export type MailTabSummary = {
+    tab: MailTabId;
+    unread: number;
+    newCount: number;
+    preview?: MailTabSummaryPreview;
+    latest?: MailTabSummaryLatest;
+};
+
+export type MailTabSummaryLatest = {
+    from: string;
+    subject: string;
+};
+
+export type MailTabSummaryPreview = {
+    sender: string;
+    subject: string;
+};
+
+export type MailTaskDatabase = {
+    id: string;
+    title: string;
+    icon?: string;
+    projectId?: string;
+    projectTitle?: string;
+    layout?: ViewLayout;
+    hasAssignee: boolean;
+    hasDue: boolean;
+    canComplete: boolean;
+};
+
+export type MailTemplate = {
+    id: string;
+    name: string;
+    subject: string;
+    text: string;
+    updatedAt: number;
+};
+
+export type MailTemplateResponse = {
+    template: MailTemplate;
+};
+
+export type MailThread = {
+    id: string;
+    mailboxId: string;
+    subject: string;
+    snippet: string;
+    tab: MailTabId;
+    folder: MailFolder;
+    participants: Array<MailAddress>;
+    messageCount: number;
+    unread: boolean;
+    starred: boolean;
+    hasAttachments: boolean;
+    needsReply?: boolean;
+    phishing?: boolean;
+    verificationCode?: {
+        code: string | null;
+        expiresAt: number;
+    };
+    snoozedUntil?: number;
+    labelIds?: Array<string>;
+    scheduledAt?: number;
+    lastSentAt?: number;
+    remindAt?: number;
+    noReplySince?: number;
+    priority?: MailPriorityReason;
+    priorityMark?: boolean;
+    senderPriority?: boolean;
+    via?: EmailAddress;
+    copies?: Array<MailThreadCopy>;
+    aiSummary?: string;
+    deal?: {
+        id: string;
+        name: string;
+        stage: string;
+    };
+    seenBy?: Array<MailSeenBy>;
+    lastAt: number;
+};
+
+export type MailThreadCopy = {
+    mailboxId: string;
+    threadId: string;
+};
+
+export type MailThreadOnlyResponse = {
+    thread: MailThread;
+};
+
+export type MailThreadResponse = {
+    thread: MailThread;
+    messages: Array<MailMessage>;
+};
+
+export type MailThreadSummaryResponse = {
+    summary: string | null;
+};
+
+export type MainCalendarInfo = {
+    color?: string;
+    hidden?: boolean;
+};
+
+export type Mark = 'bold' | 'italic' | 'strike' | 'code';
+
+export type MarkActivityReadRequest = {
+    ids?: Array<string>;
+    all?: boolean;
+};
+
+export type MarkActivityReadResponse = {
+    unread: number;
+};
+
+export type MarkActivityUnreadRequest = {
+    ids: Array<string>;
+};
+
+export type MarkReadRequest = {
+    seq: number;
+};
+
+export type MarkUnreadRequest = {
+    seq: number;
+};
+
+export type MatchImportPeopleRequest = {
+    matches: Array<{
+        sourceUserId: string;
+        userId: string | null;
+    }>;
+};
+
+export type MatchImportPeopleResponse = {
+    people: Array<ImportPerson>;
+    locked: Array<string>;
+};
+
+export type MatchReplyStep = {
+    type: 'match_reply';
+    id: StepId;
+    condition?: WorkflowCondition;
+    agentId: string;
+    maxCredits?: number;
+    waitDays: number;
+    branches: Array<AiBranch>;
+};
+
+export type MediaSettings = {
+    stickerCreators: StickerCreators;
+    gifContentFilter: GifContentFilter;
+    gifsEnabled: boolean;
+};
+
+export type MediaSettingsResponse = {
+    settings: MediaSettings;
+};
+
+export type Meeting = {
+    code: MeetingCode;
+    url: string;
+    title: string;
+    huddleId: string;
+    channelId?: string;
+    hostId: string;
+    policy: MeetingPolicy;
+    locked: boolean;
+    scheduledAt?: number;
+    expiresAt?: number;
+    revoked: boolean;
+    createdAt: number;
+    invitees?: Array<string>;
+};
+
+export type MeetingAccess = 'waiting' | 'admitted' | 'denied' | 'removed' | 'ended';
+
+export type MeetingChatMessage = {
+    seq: number;
+    authorId: string;
+    authorName: string;
+    external: boolean;
+    text: string;
+    ts: number;
+};
+
+export type MeetingChatPerson = {
+    id: string;
+    name: string;
+    avatarUrl?: string;
+    external: boolean;
+};
+
+export type MeetingCode = string;
+
+export type MeetingJoinRequest = {
+    name?: string;
+    turnstileToken?: string;
+    muted?: boolean;
+    video?: boolean;
+    deviceMode?: 'switch' | 'add';
+};
+
+export type MeetingMessageResponse = {
+    message: Message;
+};
+
+export type MeetingMessagesResponse = {
+    conversation: HuddleConversation;
+    messages: Array<Message>;
+    people: Array<MeetingChatPerson>;
+    hasMore: boolean;
+};
+
+export type MeetingPolicy = 'ask' | 'open' | 'workspace';
+
+export type MeetingReactionRequest = {
+    emoji: string;
+};
+
+export type MeetingResponse = {
+    meeting: Meeting;
+};
+
+export type MeetingStateResponse = {
+    status: MeetingAccess;
+    token: string;
+    tokenExpiresAt: number;
+    participantId: string;
+    external: boolean;
+    title: string;
+    huddle?: Huddle;
+    media?: HuddleMedia;
+    chat: Array<MeetingChatMessage>;
+    captions?: Array<HuddleCaption>;
+    transcriptionModes?: Array<HuddleTranscription>;
+};
+
+export type MeetPolicyRun = {
+    id: string;
+    kind: 'swap' | 'restore';
+    status: MeetSwapRunStatus;
+    notify: boolean;
+    createdAt: number;
+    members: Array<{
+        userId: string;
+        runId?: string;
+        status: MeetSwapRunStatus;
+        total: number;
+        done: number;
+        skipped: number;
+        failed: number;
+    }>;
+};
+
+export type MeetPolicyRunResponse = {
+    run: MeetPolicyRun;
+};
+
+export type MeetPromptRequest = {
+    answer: 'dismissed';
+};
+
+export type MeetPromptState = 'ask' | 'answered' | 'dismissed';
+
+export type MeetSwapCandidatesResponse = {
+    count: number;
+    guests: number;
+    prompt: MeetPromptState;
+    policy: CalendarMeetingPolicy;
+    googleScope: number;
+    bundleMeetingDefault: boolean;
+    activeRunId?: string;
+};
+
+export type MeetSwapRun = {
+    id: string;
+    userId: string;
+    kind: 'swap' | 'restore';
+    scope: 'event' | 'upcoming';
+    status: MeetSwapRunStatus;
+    notify: boolean;
+    total: number;
+    done: number;
+    skipped: number;
+    failed: number;
+    startsAt: number;
+    createdAt: number;
+    restoreUntil?: number;
+    skippedEvents: Array<{
+        eventId: string;
+        title: string;
+        reason: MeetSwapSkipReason;
+    }>;
+    policyRunId?: string;
+};
+
+export type MeetSwapRunResponse = {
+    run: MeetSwapRun;
+};
+
+export type MeetSwapRunResponseId = {
+    runId: string;
+};
+
+export type MeetSwapRunStatus = 'held' | 'running' | 'paused' | 'done' | 'cancelled';
+
+export type MeetSwapSkipReason = 'google_scope' | 'google_error' | 'not_organizer' | 'no_meet' | 'ended' | 'gone' | 'no_mailbox' | 'mail_error';
+
+export type Member = {
+    userId: string;
+    workspaceId: string;
+    displayName: string;
+    fullName: string;
+    title?: string;
+    avatarUrl?: string;
+    role: Role;
+    status?: UserStatus;
+    timezone?: string;
+    locale?: Locale;
+    email?: string;
+    kind: MemberKind;
+    agent?: AgentProfile;
+    access?: AccessPolicy;
+    deactivated: boolean;
+    pronouns?: string;
+    phone?: string;
+    phoneVisible?: boolean;
+    handle?: string;
+    avatar?: MemberAvatar;
+    dnd?: MemberDnd;
+};
+
+export type MemberAvatar = {
+    kind: 'photo';
+    url: string;
+} | {
+    kind: 'initials';
+    color: AvatarTone;
+} | {
+    kind: 'emoji';
+    emoji: string;
+    color: AvatarTone;
+};
+
+export type MemberDnd = {
+    pausedUntil?: number;
+    schedule?: DndSchedule;
+};
+
+export type MemberKind = 'human' | 'agent';
+
+export type MemberResponse = {
+    member: Member;
+};
+
+export type MembershipResponse = {
+    membership: ChannelMembership;
+};
+
+export type MergeContactsRequest = {
+    mergeId: string;
+};
+
 export type Message = {
     id: string;
     channelId: string;
@@ -1106,255 +7582,298 @@ export type Message = {
     threadRootId?: string;
     authorId: string;
     text: string;
-    blocks: Array<MessageBlock>;
+    blocks: Array<Block>;
     createdAt: number;
     editedAt?: number;
     deleted: boolean;
-    reactions: Array<{
-        emoji: string;
-        count: number;
-        userIds: Array<string>;
-    }>;
+    reactions: Array<Reaction>;
     replyCount: number;
     replyUserIds: Array<string>;
     lastReplyAt?: number;
     alsoSentToChannel?: boolean;
-    files: Array<{
-        id: string;
-        name: string;
-        mime: string;
-        size: number;
-        url: string;
-        thumbUrl?: string;
-        width?: number;
-        height?: number;
-    }>;
+    files: Array<FileRef>;
     clientId?: string;
     clientCreatedAt?: number;
-    app?: {
-        appId: string;
-        name: string;
-        iconUrl?: string;
-    };
-    guest?: {
-        name: string;
-    };
-    sentWith?: {
-        name: string;
-    };
-    /**
-     * Block Kit blocks an app posted.
-     */
-    appBlocks?: Array<{
-        [key: string]: unknown;
-    }>;
-    sticker?: {
-        id: string;
-        packId: string;
-        name: string;
-        url: string;
-        mime: string;
-        width: number;
-        height: number;
-        animated?: boolean;
-    };
-    gif?: {
-        provider: 'klipy';
-        id: string;
-        title: string;
-        url: string;
-        mime: string;
-        width: number;
-        height: number;
-        stillUrl?: string;
-    };
+    app?: AppAuthor;
+    guest?: MessageGuest;
+    sentWith?: SentWith;
+    appBlocks?: Array<KitBlock>;
+    sticker?: StickerRef;
+    gif?: GifRef;
     pinnedBy?: string;
     pinnedAt?: number;
-    shared?: {
-        messageId: string;
-        channelId: string;
-        threadRootId?: string;
-        authorId: string;
-        text: string;
-        blocks: Array<MessageBlock>;
-        createdAt: number;
-        html?: Array<{
-            htmlId: string;
-            version: number;
-            fileId: string;
-            title: string;
-            summary: string;
-            heightHints?: {
-                narrow?: number;
-                wide?: number;
-            };
-            latest?: {
-                version: number;
-                messageId: string;
-            };
-        }>;
-    };
-    unfurls?: Array<{
-        url: string;
-        title?: string;
-        description?: string;
-        siteName?: string;
-        imageUrl?: string;
-        imageWidth?: number;
-        imageHeight?: number;
-        video?: boolean;
-    }>;
+    shared?: SharedMessage;
+    unfurls?: Array<LinkUnfurl>;
     hiddenPreviews?: Array<string>;
-    summary?: {
-        bullets: Array<string>;
-        locale: 'en' | 'pt-BR';
-        model: string;
-        generatedAt: number;
-        upToMessageId: string;
-        replyCount: number;
+    summary?: ThreadSummary;
+    huddle?: HuddleRecap;
+    mailShare?: MailShareCard;
+    toolUse?: MessageToolUse;
+    html?: Array<MessageHtml>;
+};
+
+export type MessageGuest = {
+    name: string;
+};
+
+export type MessageHtml = {
+    htmlId: string;
+    version: number;
+    fileId: string;
+    title: string;
+    summary: string;
+    heightHints?: {
+        narrow?: number;
+        wide?: number;
     };
-    huddle?: {
-        huddleId: string;
-        startedAt: number;
-        endedAt?: number;
-        participantIds: Array<string>;
-        missed?: Array<{
-            userId: string;
-            callerId: string;
-        }>;
-        transcript: Array<{
-            userId: string;
-            name: string;
-            text: string;
-            ts: number;
-            startedAt?: number;
-            words?: Array<{
-                text: string;
-                start: number;
-                end: number;
-            }>;
-            source?: 'device' | 'server';
-        }>;
-        notes?: {
-            summary: Array<string>;
-            actionItems: Array<string>;
-            decisions: Array<string>;
-            locale: 'en' | 'pt-BR';
-            model: string;
-            generatedAt: number;
-        };
-        notesPending?: boolean;
-        docId?: string;
-        transcriptLog?: Array<{
-            on: boolean;
-            by: string;
-            name: string;
-            at: number;
-            reason?: 'ai_credits';
-        }>;
-        transcriptExpired?: boolean;
-    };
-    mailShare?: {
-        shareId: string;
-        from: {
-            address: string;
-            name?: string;
-        };
-        subject: string;
-        excerpt: string;
-        sentAt: number;
-        attachments: Array<string>;
-        attachmentCount: number;
-        sharedBy: string;
-        mailboxId: string;
-        threadId: string;
+    latest?: {
+        version: number;
         messageId: string;
     };
-    toolUse?: {
-        runId: string;
-        requesterId?: string;
-        calls: Array<{
-            id: string;
-            connectorId: string;
-            connectorName: string;
-            tool: string;
-            ms: number;
-            ok: boolean;
-            input?: string;
+};
+
+export type MessageReport = {
+    id: string;
+    messageId: string;
+    channelId: string;
+    reporterId: string;
+    authorId: string;
+    reason: ReportReason;
+    note?: string;
+    status: ReportStatus;
+    createdAt: number;
+    resolvedAt?: number;
+    resolvedBy?: string;
+    action?: ReportAction;
+    messagePreview: string;
+};
+
+export type MessageResponse = {
+    message: Message;
+};
+
+export type MessageToolUse = {
+    runId: string;
+    requesterId?: string;
+    calls: Array<{
+        id: string;
+        connectorId: string;
+        connectorName: string;
+        tool: string;
+        ms: number;
+        ok: boolean;
+        input?: string;
+    }>;
+    web?: {
+        searches: Array<{
+            query: string;
+            results: number;
         }>;
-        web?: {
-            searches: Array<{
-                query: string;
-                results: number;
-            }>;
-            pages: Array<{
-                url: string;
-                title?: string;
-                status: 'read' | 'blocked' | 'failed';
-                code?: string;
-            }>;
-        };
-        citations?: Array<{
-            n: number;
+        pages: Array<{
             url: string;
-            title: string;
+            title?: string;
+            status: 'read' | 'blocked' | 'failed';
+            code?: string;
         }>;
     };
-    html?: Array<{
-        htmlId: string;
-        version: number;
-        fileId: string;
+    citations?: Array<{
+        n: number;
+        url: string;
         title: string;
-        summary: string;
-        heightHints?: {
-            narrow?: number;
-            wide?: number;
-        };
-        latest?: {
-            version: number;
-            messageId: string;
-        };
     }>;
 };
 
-export type MessageBlock = {
-    type: 'paragraph';
-    children: Array<{
-        type: 'text';
-        text: string;
-        marks?: Array<'bold' | 'italic' | 'strike' | 'code'>;
-    } | {
-        type: 'link';
-        url: string;
-        text?: string;
-    } | {
-        type: 'mention_user';
-        userId: string;
-    } | {
-        type: 'mention_channel';
-        channelId: string;
-    } | {
-        type: 'mention_broadcast';
-        range: 'here' | 'channel' | 'everyone';
-    } | {
-        type: 'mention_group';
-        groupId: string;
-    } | {
-        type: 'emoji';
+export type MissingMediaKind = 'photo' | 'video' | 'audio' | 'file' | 'sticker';
+
+export type ModerateHuddleRequest = {
+    action: 'mute';
+    userId: string;
+} | {
+    action: 'remove';
+    userId: string;
+} | {
+    action: 'end';
+};
+
+export type MoveBookmarkRequest = {
+    parentId?: string;
+    rank: string;
+};
+
+export type MoveDealRequest = {
+    pipelineId: string;
+    stageId?: string;
+    values?: {
+        [key: string]: PropertyValue;
+    };
+};
+
+export type MoveSidebarItemsRequest = {
+    moves: Array<SidebarMove>;
+};
+
+export type MoveSidebarItemsResponse = {
+    items: Array<SidebarItem>;
+    memberships: Array<ChannelMembership>;
+};
+
+export type MyStickersResponse = {
+    myPackIds: Array<string>;
+};
+
+export type NavigationSettings = {
+    phoneOrder?: Array<PhoneArea>;
+    phoneHidden?: Array<PhoneArea>;
+    desktopColumns?: {
+        [key: string]: DesktopColumns;
+    };
+};
+
+export type NavigationSettingsResponse = {
+    settings: NavigationSettings;
+};
+
+export type NotificationSettings = {
+    pausedUntil?: number;
+    schedule?: DndSchedule;
+};
+
+export type NotificationSettingsResponse = {
+    settings: NotificationSettings;
+};
+
+export type NotifyDevice = {
+    id: string;
+    platform: 'ios' | 'android' | 'web' | 'desktop';
+    name?: string;
+    appVersion?: string;
+    installId?: string;
+    updatedAt: number;
+    on: boolean;
+    off: Array<DeviceNotifyKind>;
+};
+
+export type NotifyKeywords = {
+    keywords: Array<string>;
+};
+
+export type NotifyKeywordsResponse = {
+    keywords: Array<string>;
+};
+
+export type NotifyKind = 'dm' | 'group' | 'mention' | 'broadcast' | 'thread' | 'channel' | 'huddle' | 'eventReminder' | 'eventInvite' | 'later' | 'memberJoined' | 'docComment' | 'dealAssigned' | 'activityDue' | 'dealWon' | 'dealMention' | 'dealNew' | 'inboxMessage' | 'inboxAssigned' | 'inboxMention' | 'inboxNew';
+
+export type NotifyKindPrefs = {
+    off: Array<NotifyKind>;
+};
+
+export type NotifyKindPrefsResponse = {
+    prefs: NotifyKindPrefs;
+};
+
+export type NotifyLevel = 'default' | 'all' | 'mentions' | 'none';
+
+export type NotionImportDatabaseHint = {
+    key: string;
+    layout: ViewLayout;
+    column?: string;
+};
+
+export type NotionImportNode = {
+    key: string;
+    parentKey: string | null;
+    title: string;
+    kind: 'page' | 'database';
+    icon?: string;
+    rowCount?: number;
+    columns?: Array<string>;
+    hasContent?: boolean;
+};
+
+export type NotionImportOptions = {
+    plan: NotionImportPlan;
+};
+
+export type NotionImportPlan = {
+    sections: Array<NotionImportSection>;
+    databases: Array<NotionImportDatabaseHint>;
+    titles: {
+        [key: string]: string;
+    };
+    summary?: string;
+    ai: 'used' | 'unavailable' | 'failed';
+    excluded?: Array<string>;
+};
+
+export type NotionImportPreview = {
+    workspaceName?: string;
+    nodes: Array<NotionImportNode>;
+    plan: NotionImportPlan;
+    warnings: Array<string>;
+};
+
+export type NotionImportSection = {
+    id: string;
+    title: string;
+    icon?: string;
+    visibility: PageVisibility;
+    nodeKeys: Array<string>;
+};
+
+export type NpsAnswerRequest = {
+    score?: number;
+    reason?: string;
+    dismissed?: boolean;
+};
+
+export type NpsAskRequest = {
+    platform: NpsPlatform;
+};
+
+export type NpsAskResponse = {
+    id: string;
+};
+
+export type NpsPlatform = 'web' | 'desktop' | 'ios' | 'android';
+
+export type NpsPromptResponse = {
+    ask: boolean;
+};
+
+export type NumberShowAs = 'number' | 'bar' | 'ring';
+
+export type OAuthApproveRequest = {
+    clientId: string;
+    scope: string;
+    redirectUri: string;
+    state?: string;
+    workspaceId: string;
+    userScope?: string;
+    codeChallenge?: string;
+    codeChallengeMethod?: 'S256';
+};
+
+export type OAuthApproveResponse = {
+    redirectUrl: string;
+};
+
+export type OAuthAuthorizeInfoResponse = {
+    app: {
+        id: string;
         name: string;
-        unicode?: string;
-    }>;
-} | {
-    type: 'code_block';
-    text: string;
-    lang?: string;
-} | {
-    type: 'quote';
-    children: Array<MessageBlock>;
-} | {
-    type: 'list';
-    ordered: boolean;
-    items: Array<Array<MessageBlock>>;
+        description?: string;
+        iconUrl?: string;
+        ownerWorkspaceName: string;
+    };
+    scopes: Array<AppScope>;
+    userScopes?: Array<UserScope>;
+    redirectUri: string;
+    workspaces: Array<OAuthWorkspace>;
+    client?: {
+        loopback: boolean;
+        redirectHost: string;
+    };
+    guestOnly?: boolean;
 };
 
 export type OauthV2AccessRequest = {
@@ -1388,10 +7907,21 @@ export type OauthV2AccessResponse = {
      * `bxb-…` (when bot scopes were granted)
      */
     access_token?: string;
-    token_type?: 'bot';
+    /**
+     * `user` when a refresh token was exchanged: the answer then repeats the new user token at the top level.
+     */
+    token_type?: 'bot' | 'user';
     scope?: string;
     bot_user_id?: string;
     app_id?: string;
+    /**
+     * Only when a refresh token was exchanged: the next `bxr-…`.
+     */
+    refresh_token?: string;
+    /**
+     * Only when a refresh token was exchanged: seconds the new token lasts.
+     */
+    expires_in?: number;
     team?: {
         id?: string;
         name?: string;
@@ -1413,6 +7943,469 @@ export type OauthV2AccessResponse = {
          */
         expires_in?: number;
     };
+};
+
+export type OAuthWorkspace = {
+    id: string;
+    name: string;
+    botInstalled?: boolean;
+    canInstall?: boolean;
+    userGranted?: boolean;
+};
+
+export type OccurrenceOverride = {
+    at: number;
+    start: number;
+    end: number;
+    title?: string;
+    location?: string;
+    description?: string;
+};
+
+export type OpenMySignRequest = {
+    native?: boolean;
+};
+
+export type OpenMySignResponse = {
+    session?: string;
+};
+
+export type OpenToolResponse = {
+    state: 'ready' | 'no_access' | 'needs_setup' | 'no_code';
+    tool: {
+        appId: string;
+        name: string;
+        iconUrl?: string;
+        logo?: MemberAvatar;
+    };
+    access: ToolAccess;
+    frameUrl?: string;
+    contextToken?: string;
+    expiresAt?: number;
+    missing?: Array<{
+        key: ToolKey;
+        level: ToolSettingLevel;
+    }>;
+    askUserId?: string;
+    placementId?: string;
+};
+
+export type OptionColor = 'default' | 'gray' | 'brown' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink' | 'red';
+
+export type Organization = {
+    name: string;
+    domain?: string;
+};
+
+export type OutgoingWebhook = {
+    id: string;
+    name: string;
+    channelIds: Array<string>;
+    triggerWords: Array<string>;
+    url: string;
+    signingSecret: string;
+    createdBy: string;
+    createdAt: number;
+    lastUsedAt?: number;
+    lastError?: string;
+};
+
+export type OutgoingWebhookResponse = {
+    webhook: OutgoingWebhook;
+};
+
+export type OwnedWorkspace = {
+    id: string;
+    name: string;
+    slug: string;
+    primary: boolean;
+    otherOwners: number;
+    otherMembers?: number;
+};
+
+export type PageAccess = 'full' | 'edit' | 'comment' | 'view';
+
+export type PageBlocksResponse = {
+    version: number;
+    blocks: Array<PlainBlock>;
+    applied?: boolean;
+    conflicts?: Array<string>;
+};
+
+export type PageHtmlVersion = {
+    version: number;
+    fileId: string;
+    title: string;
+    summary?: string;
+    by: string;
+    for?: string;
+    createdAt: number;
+};
+
+export type PageHtmlVersionsResponse = {
+    htmlId: string;
+    current: number;
+    versions: Array<PageHtmlVersion>;
+    deleted?: boolean;
+    restoreUntil?: number;
+};
+
+export type PageKind = 'page' | 'database' | 'row';
+
+export type PageMailLink = {
+    threadId: string;
+    messageId?: string;
+    kind: MailLinkKind;
+    subject: string;
+    from?: string;
+    at?: number;
+    canOpen: boolean;
+} | null;
+
+export type PageMailLinkResponse = {
+    link: PageMailLink;
+};
+
+export type PageNode = {
+    id: string;
+    kind: PageKind;
+    parentId?: string;
+    databaseId?: string;
+    title: string;
+    icon?: string;
+    visibility: PageVisibility;
+    rank: string;
+    myAccess: PageAccess;
+    hasChildren?: boolean;
+    createdBy: string;
+    createdAt: number;
+    updatedBy: string;
+    updatedAt: number;
+    archivedAt?: number;
+    archivedBy?: string;
+    generalAccess?: GeneralAccess;
+    sharedWith?: number;
+    sharedWithMe?: boolean;
+    published?: boolean;
+    locked?: boolean;
+    templateId?: string;
+    project?: ProjectInfo;
+    channelId?: string;
+    openComments?: number;
+    lastCommentAt?: number;
+};
+
+export type PagePermission = {
+    userId: string;
+    access: PageAccess;
+    source: PermissionSource;
+    inheritedFrom?: PageRef;
+    restricted?: boolean;
+};
+
+export type PageRef = {
+    id: string;
+    title: string;
+    icon?: string;
+};
+
+export type PageResponse = {
+    page: PageNode;
+};
+
+export type PageSharing = {
+    pageId: string;
+    visibility: PageVisibility;
+    general: GeneralAccess;
+    generalSource: 'page' | 'inherited' | 'default';
+    generalFrom?: PageRef;
+    people: Array<PagePermission>;
+    link?: PublicLink;
+    locked: boolean;
+    myAccess: PageAccess;
+    settings: SharingSettings;
+    channel?: {
+        id: string;
+        name: string;
+        dm: boolean;
+    };
+};
+
+export type PageSharingResponse = {
+    sharing: PageSharing;
+};
+
+export type PageTemplate = string;
+
+export type PageTemplateInfo = {
+    ref: string;
+    id?: string;
+    scope: TemplateScope;
+    category: TemplateCategory;
+    name: string;
+    description: string;
+    icon: string;
+    kind: 'page' | 'database';
+    hasSampleRows: boolean;
+    preview: Array<TemplatePreviewNode>;
+    createdBy?: string;
+    createdAt?: number;
+    updatedAt?: number;
+    canManage: boolean;
+};
+
+export type PageTicketResponse = {
+    ticket: string;
+    url: string;
+    expiresAt: number;
+    access: PageAccess;
+};
+
+export type PageVisibility = 'workspace' | 'private';
+
+export type PaidPlan = 'starter';
+
+export type PairWhatsAppRequest = {
+    acceptRisk: boolean;
+    riskText?: string;
+};
+
+export type ParsedRestOperation = {
+    name: string;
+    description?: string;
+    method: RestMethod;
+    path: string;
+    params: Array<RestParam>;
+    rawBody?: boolean;
+    kind?: AgentToolKind;
+    tag?: string;
+    supported: boolean;
+    reason?: string;
+};
+
+export type ParseOpenApiRequest = {
+    url?: string;
+    text?: string;
+};
+
+export type ParseOpenApiResponse = {
+    title: string;
+    version?: string;
+    format: string;
+    baseUrl?: string;
+    auth?: RestAuth;
+    operations: Array<ParsedRestOperation>;
+    warnings: Array<string>;
+};
+
+export type PasswordResponse = {
+    hasPassword: boolean;
+    signedOut: number;
+};
+
+export type PauseAgentRequest = {
+    reason?: string;
+};
+
+export type PendingGuest = {
+    userId: string;
+    invitedAt?: number;
+};
+
+export type PendingInvite = {
+    id: string;
+    role: Role;
+    email?: string;
+    createdBy: string;
+    createdAt: number;
+    expiresAt: number;
+    useCount: number;
+};
+
+export type PermissionSource = 'owner' | 'admin' | 'creator' | 'share' | 'inherited';
+
+export type PersistentEvent = {
+    type: 'message.created';
+    message: Message;
+} | {
+    type: 'message.updated';
+    message: Message;
+} | {
+    type: 'message.deleted';
+    channelId: string;
+    messageId: string;
+    threadRootId?: string;
+} | {
+    type: 'reaction.added';
+    channelId: string;
+    messageId: string;
+    emoji: string;
+    userId: string;
+} | {
+    type: 'reaction.removed';
+    channelId: string;
+    messageId: string;
+    emoji: string;
+    userId: string;
+} | {
+    type: 'channel.created';
+    channel: Channel;
+} | {
+    type: 'channel.updated';
+    channel: Channel;
+} | {
+    type: 'channel.member_joined';
+    channelId: string;
+    userId: string;
+} | {
+    type: 'channel.member_left';
+    channelId: string;
+    userId: string;
+} | {
+    type: 'read.updated';
+    channelId: string;
+    userId: string;
+    lastReadSeq: number;
+    unread?: boolean;
+} | {
+    type: 'thread.read.updated';
+    channelId: string;
+    rootId: string;
+    userId: string;
+    lastReadSeq: number;
+    unread?: boolean;
+} | {
+    type: 'member.updated';
+    member: Member;
+} | {
+    type: 'workspace.updated';
+    workspace: Workspace;
+} | {
+    type: 'page.created';
+    page: PageNode;
+} | {
+    type: 'page.updated';
+    page: PageNode;
+} | {
+    type: 'page.removed';
+    pageId: string;
+} | {
+    type: 'database.updated';
+    database: Database;
+    rowsChanged?: boolean;
+} | {
+    type: 'row.created';
+    row: Row;
+} | {
+    type: 'row.updated';
+    row: Row;
+} | {
+    type: 'row.deleted';
+    databaseId: string;
+    rowId: string;
+} | {
+    type: 'view.created';
+    view: DbView;
+} | {
+    type: 'view.updated';
+    view: DbView;
+} | {
+    type: 'view.deleted';
+    databaseId: string;
+    viewId: string;
+} | {
+    type: 'comment_thread.updated';
+    thread: CommentThread;
+} | {
+    type: 'comment_thread.removed';
+    pageId: string;
+    threadId: string;
+} | {
+    type: 'huddle.started';
+    huddle: Huddle;
+} | {
+    type: 'huddle.updated';
+    huddle: Huddle;
+} | {
+    type: 'huddle.ended';
+    channelId: string;
+    huddleId: string;
+} | {
+    type: 'membership.updated';
+    membership: ChannelMembership;
+} | {
+    type: 'sidebar_item.updated';
+    item: SidebarItem;
+} | {
+    type: 'sidebar_folder.updated';
+    folder: SidebarFolder;
+} | {
+    type: 'sidebar_folder.deleted';
+    folderId: string;
+} | {
+    type: 'mail.thread.updated';
+    thread: MailThread;
+} | {
+    type: 'mail.mailbox.updated';
+    mailbox: Mailbox;
+} | {
+    type: 'mail.mailbox.deleted';
+    mailboxId: string;
+} | {
+    type: 'mail.domain.updated';
+    domain: MailDomain;
+} | {
+    type: 'calendar.event.updated';
+    event: CalendarEvent;
+} | {
+    type: 'calendar.event.removed';
+    eventId: string;
+} | {
+    type: 'user_group.updated';
+    group: UserGroup;
+} | {
+    type: 'user_groups.policy_updated';
+    policy: UserGroupPolicy;
+} | {
+    type: 'blocks_changed';
+    userIds: Array<string>;
+} | {
+    type: 'drive.changed';
+    itemIds: Array<string>;
+} | {
+    type: 'agent.connectors.changed';
+    agentId: string;
+} | {
+    type: 'inbox.changed';
+    conversationIds: Array<string>;
+} | {
+    type: 'digest.ready';
+    digestId: string;
+};
+
+export type PhoneArea = 'mail' | 'calendar' | 'contacts' | 'huddles' | 'docs' | 'files';
+
+export type PhoneChannel = 'sms' | 'voice';
+
+export type PhoneImport = {
+    e164: string;
+    country: string;
+    national: string;
+    source: PhoneImportSource;
+};
+
+export type PhoneImportSource = 'google' | 'slack';
+
+export type PhoneResponse = {
+    phone: AccountPhone;
+};
+
+export type PinPageHtmlVersionRequest = {
+    version: number;
+};
+
+export type PinProjectPageRequest = {
+    index?: number;
 };
 
 export type PinsAddRequest = {
@@ -1466,6 +8459,582 @@ export type PinsRemoveRequest = {
 
 export type PinsRemoveResponse = {
     ok: boolean;
+};
+
+export type PipelineCardsResponse = {
+    cards: {
+        [key: string]: DealCardInfo;
+    };
+};
+
+export type PipelineExportResponse = {
+    template: CrmPipelineTemplate;
+};
+
+export type PipelineResponse = {
+    pipeline: CrmDatabase;
+    companies: CrmDatabase;
+};
+
+export type PipelineVisibilityMode = 'everyone' | 'team' | 'owner';
+
+export type PlainBlock = {
+    type: BlockType;
+    runs: Array<PlainRun>;
+    props?: BlockProps;
+    id: string;
+    parentId: string | null;
+};
+
+export type PlainBlockContent = {
+    type: BlockType;
+    runs: Array<PlainRun>;
+    props?: BlockProps;
+} | null;
+
+export type PlainBlockEdit = {
+    type: BlockType;
+    runs: Array<PlainRun>;
+    props?: BlockProps;
+    op: 'upsert';
+    id: string;
+    parentId?: string | null;
+    afterId?: string | null;
+    base?: PlainBlockContent;
+} | {
+    op: 'delete';
+    id: string;
+    base?: PlainBlockContent;
+};
+
+export type PlainRun = {
+    text: string;
+    marks?: {
+        [key: string]: boolean | string | number | {
+            [key: string]: string | number | boolean;
+        };
+    };
+};
+
+export type Plan = 'founding' | 'starter' | 'appsumo';
+
+export type PostCaptionRequest = {
+    text: string;
+    words?: Array<CaptionWord>;
+    ageMs?: number;
+};
+
+export type PostChatRequest = {
+    text: string;
+};
+
+export type PostMeetingMessageRequest = {
+    text: string;
+    threadRootId?: string;
+    alsoSendToChannel?: boolean;
+    clientId?: string;
+};
+
+export type PostRecordingRequest = {
+    fileId: string;
+    durationMs: number;
+};
+
+export type PostRecordingResponse = {
+    message?: Message;
+};
+
+export type PressButtonResponse = {
+    row: Row;
+    createdRows: Array<Row>;
+    openUrls: Array<string>;
+};
+
+export type ProbeImapRequest = {
+    host: string;
+    port: number;
+    security: ImapSecurity;
+    username: string;
+    password: string;
+};
+
+export type ProbeImapResponse = {
+    folders: Array<ImapFolder>;
+};
+
+export type Product = {
+    id: string;
+    name: string;
+    kind: ProductKind;
+    sku?: string;
+    price: number;
+    currency: CurrencyCode;
+    tax: number;
+    durationMin?: number;
+    unit?: string;
+};
+
+export type ProductKind = 'product' | 'service';
+
+export type ProductProps = {
+    name?: string;
+    kind?: string;
+    sku?: string;
+    price?: string;
+    currency?: string;
+    tax?: string;
+    duration?: string;
+    unit?: string;
+    status?: string;
+    serviceOption?: string;
+    inactiveOption?: string;
+};
+
+export type ProjectAccess = 'open' | 'closed' | 'private';
+
+export type ProjectChange = {
+    kind: 'page' | 'file';
+    pageId: string;
+    pageKind: PageKind;
+    title: string;
+    icon?: string;
+    fileId?: string;
+    mime?: string;
+    action: 'created' | 'edited' | 'uploaded';
+    by: string;
+    at: number;
+};
+
+export type ProjectHomeResponse = {
+    tasks: Array<ProjectTask>;
+    recent: Array<ProjectChange>;
+};
+
+export type ProjectInfo = {
+    access: ProjectAccess;
+    description?: string;
+    members: Array<ProjectMember>;
+    pins?: Array<string>;
+};
+
+export type ProjectMember = {
+    userId: string;
+    role: ProjectRole;
+};
+
+export type ProjectRole = 'owner' | 'member';
+
+export type ProjectSummary = {
+    id: string;
+    title: string;
+    icon?: string;
+    description?: string;
+    access: ProjectAccess;
+    memberCount: number;
+    memberIds: Array<string>;
+    joined: boolean;
+    canJoin: boolean;
+};
+
+export type ProjectTask = {
+    id: string;
+    databaseId: string;
+    databaseTitle: string;
+    databaseIcon?: string;
+    title: string;
+    icon?: string;
+    status?: {
+        name: string;
+        color: OptionColor;
+        group: StatusGroup;
+    };
+    due?: DateValue;
+    assigneeIds: Array<string>;
+    canComplete: boolean;
+    complete?: {
+        propertyId: string;
+        value: PropertyValue;
+    };
+    updatedAt: number;
+};
+
+export type ProjectTaskScope = 'mine' | 'open';
+
+export type PropertyDef = {
+    id: string;
+    name: string;
+    type: PropertyType;
+    options?: Array<SelectOption>;
+    statusOptions?: Array<StatusOption>;
+    numberFormat?: 'number' | 'percent' | 'currency';
+    currency?: string;
+    decimals?: number;
+    showAs?: NumberShowAs;
+    progressMax?: number;
+    includeTime?: boolean;
+    includeEnd?: boolean;
+    timeFormat?: TimeFormat;
+    dateFormat?: DateFormat;
+    timeZone?: string | null;
+    ratingMax?: number;
+    ratingIcon?: RatingIcon;
+    idPrefix?: string;
+    buttonLabel?: string;
+    buttonActions?: Array<ButtonAction>;
+    relation?: {
+        databaseId: string;
+        inversePropertyId?: string;
+    };
+    formula?: FormulaDef;
+    rollup?: RollupDef;
+};
+
+export type PropertyType = 'title' | 'text' | 'number' | 'select' | 'multi_select' | 'status' | 'date' | 'person' | 'checkbox' | 'url' | 'email' | 'files' | 'relation' | 'created_time' | 'created_by' | 'edited_time' | 'edited_by' | 'formula' | 'rollup' | 'contact' | 'time' | 'duration' | 'rating' | 'phone' | 'unique_id' | 'button' | 'place';
+
+export type PropertyValue = {
+    type: 'title';
+    text: string;
+} | {
+    type: 'text';
+    text: string;
+} | {
+    type: 'number';
+    number: number;
+} | {
+    type: 'select';
+    optionId: string;
+} | {
+    type: 'multi_select';
+    optionIds: Array<string>;
+} | {
+    type: 'status';
+    optionId: string;
+} | {
+    type: 'date';
+    date: DateValue;
+} | {
+    type: 'person';
+    userIds: Array<string>;
+} | {
+    type: 'checkbox';
+    checked: boolean;
+} | {
+    type: 'url';
+    url: string;
+} | {
+    type: 'email';
+    email: string;
+} | {
+    type: 'files';
+    fileIds: Array<string>;
+} | {
+    type: 'relation';
+    pageIds: Array<string>;
+} | {
+    type: 'contact';
+    contactIds: Array<string>;
+} | {
+    type: 'time';
+    time: string;
+    end?: string;
+} | {
+    type: 'duration';
+    minutes: number;
+} | {
+    type: 'rating';
+    rating: number;
+} | {
+    type: 'phone';
+    phone: string;
+} | {
+    type: 'unique_id';
+    number: number;
+    prefix?: string;
+} | {
+    type: 'place';
+    address: string;
+    lat?: number;
+    lng?: number;
+} | {
+    type: 'formula';
+    result: FormulaResult;
+} | {
+    type: 'rollup';
+    result: FormulaResult;
+} | {
+    type: 'cell_formula';
+    expression: string;
+    result: FormulaResult;
+};
+
+export type Proposal = {
+    id: string;
+    dealId: string;
+    dealTitle: string;
+    pipelineId: string;
+    number: number;
+    label: string;
+    title: string;
+    status: ProposalStatus;
+    currency: CurrencyCode;
+    total: number;
+    validUntil?: string;
+    sentAt?: number;
+    views: number;
+    viewedAt?: number;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+    items: Array<ProposalItem>;
+    totals: ProposalTotals;
+    canEdit: boolean;
+    link?: ProposalLink;
+    version: number;
+};
+
+export type ProposalDefaults = {
+    prefix: string;
+    validDays: number;
+    terms: string;
+    currency: CurrencyCode;
+};
+
+export type ProposalItem = {
+    id: string;
+    productId?: string;
+    kind: ProductKind;
+    name: string;
+    note?: string;
+    qty: number;
+    price: number;
+    discount: number;
+    tax: number;
+    durationMin?: number;
+};
+
+export type ProposalLink = {
+    token: string;
+    url: string;
+    createdAt: number;
+    expiresAt?: number;
+};
+
+export type ProposalResponse = {
+    proposal: Proposal;
+};
+
+export type ProposalRules = {
+    prefix?: string;
+    validDays?: number;
+    terms?: string;
+    currency?: CurrencyCode;
+};
+
+export type ProposalSettings = {
+    defaults: ProposalDefaults;
+    pipelines: {
+        [key: string]: ProposalRules;
+    };
+    nextNumber: number;
+    canManage: boolean;
+};
+
+export type ProposalSettingsRequest = {
+    pipelineId?: string;
+    prefix?: string | null;
+    validDays?: number | null;
+    terms?: string | null;
+    currency?: CurrencyCode & (string | null);
+    nextNumber?: number;
+};
+
+export type ProposalStatus = 'draft' | 'sent' | 'accepted' | 'declined';
+
+export type ProposalSummary = {
+    id: string;
+    dealId: string;
+    dealTitle: string;
+    pipelineId: string;
+    number: number;
+    label: string;
+    title: string;
+    status: ProposalStatus;
+    currency: CurrencyCode;
+    total: number;
+    validUntil?: string;
+    sentAt?: number;
+    views: number;
+    viewedAt?: number;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type ProposalTemplate = {
+    id: string;
+    name: string;
+    items: Array<ProposalItem>;
+    currency: CurrencyCode;
+    createdBy: string;
+    createdAt: number;
+    canManage: boolean;
+};
+
+export type ProposalTemplatesResponse = {
+    templates: Array<ProposalTemplate>;
+};
+
+export type ProposalTotals = {
+    lines: Array<{
+        gross: number;
+        discount: number;
+        net: number;
+        tax: number;
+    }>;
+    subtotal: number;
+    discount: number;
+    tax: number;
+    total: number;
+};
+
+export type PublicBlock = {
+    id: string;
+    type: BlockType;
+    props: BlockProps;
+    text: string;
+    spans: Array<PublicSpan>;
+    parentId?: string;
+    children: Array<string>;
+};
+
+export type PublicLink = {
+    token: string;
+    url: string;
+    createdBy: string;
+    createdAt: number;
+    expiresAt?: number;
+    allowIndexing: boolean;
+    allowDuplicate: boolean;
+    includeSubpages: boolean;
+};
+
+export type PublicMeeting = {
+    code: MeetingCode;
+    title: string;
+    hostName: string;
+    status: 'scheduled' | 'open' | 'live';
+    scheduledAt?: number;
+    challenge: boolean;
+    member?: boolean;
+    restricted?: boolean;
+    transcribed?: boolean;
+};
+
+export type PublicProposal = {
+    label: string;
+    title: string;
+    from: string;
+    validUntil?: string;
+    currency: CurrencyCode;
+    items: Array<{
+        id: string;
+        kind: ProductKind;
+        name: string;
+        note?: string;
+        qty: number;
+        price: number;
+        discount: number;
+        tax: number;
+        durationMin?: number;
+    }>;
+    totals: ProposalTotals;
+    body: {
+        blocks: {
+            [key: string]: PublicBlock;
+        };
+        roots: Array<string>;
+    };
+    sentAt: number;
+};
+
+export type PublicProposalResponse = {
+    proposal: PublicProposal;
+};
+
+export type PublicSpan = {
+    text: string;
+    bold?: boolean;
+    italic?: boolean;
+    strike?: boolean;
+    code?: boolean;
+    underline?: boolean;
+    link?: string;
+    mention?: {
+        kind: 'user' | 'page' | 'date';
+        id?: string;
+        date?: string;
+    };
+};
+
+export type PublishPageRequest = {
+    allowIndexing?: boolean;
+    allowDuplicate?: boolean;
+    includeSubpages?: boolean;
+    expiresAt?: number | null;
+};
+
+export type PublishPolicy = 'members' | 'admins' | 'off';
+
+export type PublishSalesAgentRequest = {
+    revision: number;
+};
+
+export type PutToolPinsRequest = {
+    appIds: Array<string>;
+};
+
+export type PutToolRequest = {
+    source: ToolSource;
+    url?: string;
+    surfaces: Array<ToolSurface>;
+    open: ToolOpenRule;
+    openList?: Array<ToolPrincipal>;
+    guests?: boolean;
+    roles?: Array<ToolRole>;
+    settings?: Array<ToolSettingField>;
+    egress?: Array<ToolEgressHost>;
+    dataGrants?: Array<ToolDataGrant>;
+    pinForEveryone?: boolean;
+};
+
+export type PutToolSettingsRequest = {
+    level: ToolSettingLevel;
+    values: {
+        [key: string]: string | number | boolean;
+    };
+};
+
+export type RailTool = {
+    appId: string;
+    name: string;
+    description?: string;
+    iconUrl?: string;
+    logo?: MemberAvatar;
+    pinned: boolean;
+    pinnedForEveryone: boolean;
+};
+
+export type RatingIcon = 'star' | 'heart' | 'flag';
+
+export type ReactConversationRequest = {
+    emoji: string;
+    on: boolean;
+};
+
+export type Reaction = {
+    emoji: string;
+    count: number;
+    userIds: Array<string>;
 };
 
 export type ReactionsAddRequest = {
@@ -1533,6 +9102,202 @@ export type ReactionsRemoveResponse = {
     ok: boolean;
 };
 
+export type ReadConversationRequest = {
+    seq: number;
+};
+
+export type ReconnectAgentConnectorRequest = {
+    client?: 'web' | 'desktop' | 'ios' | 'android';
+};
+
+export type RecordEmojiRequest = {
+    emoji: Array<string>;
+};
+
+export type Recurrence = {
+    freq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+    interval?: number;
+    weekdays?: Array<number>;
+    until?: number;
+    count?: number;
+    exdates?: Array<number>;
+    overrides?: Array<OccurrenceOverride>;
+};
+
+export type RedeemLifetimeCodeRequest = {
+    code: string;
+};
+
+export type RegisterDeviceRequest = {
+    platform: DevicePlatform;
+    token: string;
+    locale?: string;
+    appVersion?: string;
+    timeZone?: string;
+    voipToken?: string;
+    installId?: string;
+    name?: string;
+    keepOtherAccounts?: boolean;
+};
+
+export type ReminderRepeat = {
+    every: 'day' | 'weekday' | 'week' | 'month';
+    weekday?: number;
+    monthDay?: number;
+    minutes: number;
+    offsetMinutes: number;
+};
+
+export type RemovePasswordRequest = {
+    currentPassword: string;
+};
+
+export type RemovePhoneRequest = {
+    currentPassword?: string;
+    emailCode?: string;
+};
+
+export type ReorderRowsRequest = {
+    order: Array<string>;
+};
+
+export type ReorderRowsResponse = {
+    previousOrder: Array<string>;
+    order: Array<string>;
+};
+
+export type ReplyHold = {
+    why: ReplyHoldReason;
+    until?: number;
+};
+
+export type ReplyHoldReason = 'number_offline' | 'daily_limit' | 'unanswered';
+
+export type ReportAction = 'none' | 'message_deleted';
+
+export type ReportActivityKindRow = {
+    kind: ActivityKind;
+    done: number;
+    open: number;
+    overdue: number;
+};
+
+export type ReportActivityOwnerRow = {
+    userId?: string;
+    done: number;
+    open: number;
+    overdue: number;
+};
+
+export type ReportActivityTotal = {
+    done: number;
+    open: number;
+    overdue: number;
+    previousDone: number;
+};
+
+export type ReportBuilding = {
+    left: number;
+};
+
+export type ReportConversion = {
+    pipelineId: string;
+    title: string;
+    steps: Array<ReportConversionStep>;
+};
+
+export type ReportConversionStep = {
+    stageId: string;
+    name: string;
+    nextName: string;
+    entered: number;
+    reached: number;
+};
+
+export type ReportLostReason = {
+    name?: string;
+    deals: number;
+};
+
+export type ReportMessageRequest = {
+    reason: ReportReason;
+    note?: string;
+};
+
+export type ReportMonth = {
+    month: string;
+    won: number;
+    forecast: number;
+};
+
+export type ReportOpen = {
+    value: number;
+    deals: number;
+    weighted: number;
+};
+
+export type ReportOwner = {
+    userId?: string;
+    won: number;
+    wonDeals: number;
+    open: number;
+    openDeals: number;
+    activities: number;
+    target?: number;
+};
+
+export type ReportPeriod = 'thisMonth' | 'lastMonth' | 'thisQuarter' | 'thisYear' | 'last30' | 'last90' | 'last365';
+
+export type ReportRange = {
+    from: string;
+    to: string;
+};
+
+export type ReportReason = 'spam' | 'harassment' | 'inappropriate' | 'other';
+
+export type ReportStatus = 'open' | 'resolved';
+
+export type ReportTagRow = {
+    name?: string;
+    done: number;
+    open: number;
+    overdue: number;
+};
+
+export type ReportTeam = {
+    groupId: string;
+    name: string;
+    won: number;
+    target: number;
+};
+
+export type ReportUnit = 'currency' | 'number' | 'percent';
+
+export type ReportWon = {
+    value: number;
+    deals: number;
+    previousValue: number;
+};
+
+export type ReportYear = 'last' | 'this' | 'next';
+
+export type RequestConnectorRequest = {
+    name: string;
+    url?: string;
+    note?: string;
+    directoryId?: string;
+    agentId?: string;
+};
+
+export type ResendGuestInviteRequest = {
+    email?: boolean;
+};
+
+export type ResolveReportRequest = {
+    status: 'resolved';
+    action?: ReportAction;
+};
+
 export type ResponseUrlRequest = {
     text?: string;
     /**
@@ -1544,6 +9309,693 @@ export type ResponseUrlRequest = {
     response_type?: 'ephemeral' | 'in_channel';
     replace_original?: boolean;
     delete_original?: boolean;
+};
+
+export type RestApi = {
+    baseUrl: string;
+    auth: RestAuth;
+    headers: Array<RestHeader>;
+    operations: Array<RestOperation>;
+    source?: RestApiSource;
+};
+
+export type RestApiSource = {
+    kind: 'spec' | 'manual';
+    specUrl?: string;
+    title?: string;
+    version?: string;
+    format?: string;
+};
+
+export type RestAuth = {
+    type: 'none';
+} | {
+    type: 'apiKey';
+    in: 'header' | 'query';
+    name: string;
+} | {
+    type: 'bearer';
+} | {
+    type: 'basic';
+    username: string;
+} | {
+    type: 'oauth2';
+    tokenUrl: string;
+    clientId: string;
+    scopes?: string;
+};
+
+export type RestHeader = {
+    name: string;
+    secret: boolean;
+    value?: string;
+};
+
+export type RestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD';
+
+export type RestOperation = {
+    name: string;
+    description?: string;
+    method: RestMethod;
+    path: string;
+    params: Array<RestParam>;
+    rawBody?: boolean;
+    kind?: AgentToolKind;
+};
+
+export type RestoreMeetSwapRequest = {
+    runId: string;
+    notify?: boolean;
+};
+
+export type RestoreSalesAgentRequest = {
+    n: number;
+    revision: number;
+};
+
+export type RestParam = {
+    name: string;
+    in: RestParamIn;
+    type: RestParamType;
+    required: boolean;
+    description?: string;
+    enum?: Array<string>;
+    items?: RestParamType;
+    schema?: {
+        [key: string]: unknown;
+    };
+};
+
+export type RestParamIn = 'path' | 'query' | 'header' | 'body';
+
+export type RestParamType = 'string' | 'number' | 'integer' | 'boolean' | 'array' | 'object';
+
+export type RestSecretsInput = {
+    value?: string;
+    headers?: {
+        [key: string]: string;
+    };
+};
+
+export type RestUploadPartResponse = {
+    partNumber: number;
+};
+
+export type RevokeMeetingsResponse = {
+    revoked: number;
+};
+
+export type RevokeSessionsResponse = {
+    revoked: number;
+};
+
+export type RingHuddleRequest = {
+    userIds: Array<string>;
+};
+
+export type Role = 'owner' | 'admin' | 'member' | 'guest';
+
+export type RollupDef = {
+    relationPropertyId: string;
+    targetPropertyId: string;
+    calculate: Calculation | 'show_original';
+    resultKind?: FormulaResultKind;
+};
+
+export type RotateAppSecretRequest = {
+    kind: AppSecretKind;
+};
+
+export type RotateInboxChannelRequest = {
+    what: InboxRotate;
+};
+
+export type Row = {
+    id: string;
+    databaseId: string;
+    rank: string;
+    values: {
+        [key: string]: PropertyValue;
+    };
+    icon?: string;
+    createdBy: string;
+    createdAt: number;
+    updatedBy: string;
+    updatedAt: number;
+    openComments?: number;
+    lastCommentAt?: number;
+};
+
+export type RowResponse = {
+    row: Row;
+};
+
+export type RowTemplate = {
+    id: string;
+    databaseId: string;
+    name: string;
+    icon?: string;
+    values: {
+        [key: string]: PropertyValue;
+    };
+    rank: string;
+    createdBy: string;
+    updatedAt: number;
+};
+
+export type RowTemplateResponse = {
+    template: RowTemplate;
+};
+
+export type RsvpRequest = {
+    response: RsvpStatus;
+    reminderMinutes?: number | null;
+    reminderEmail?: boolean;
+    occurrence?: number;
+    following?: boolean;
+};
+
+export type RsvpStatus = 'needs_action' | 'accepted' | 'declined' | 'tentative';
+
+export type RunCallResponse = {
+    input: string;
+    result: string;
+};
+
+export type RunCommandRequest = {
+    channelId: string;
+    command: SlashCommandName;
+    text: string;
+    threadRootId?: string;
+    clientToken?: string;
+};
+
+export type RunWorkflowRequest = {
+    channelId?: string;
+    clientToken?: string;
+    test?: boolean;
+};
+
+export type SalesAction = 'move_stage' | 'assign' | 'create_activity' | 'send_email';
+
+export type SalesActivityKind = 'task' | 'call' | 'meeting';
+
+export type SalesAgent = {
+    agentId: string;
+    active: boolean;
+    draft: SalesAgentSettings;
+    revision: number;
+    changed: boolean;
+    publishedN?: number;
+    published?: SalesAgentSettings;
+    updatedBy?: string;
+    updatedAt?: number;
+};
+
+export type SalesAgentHours = {
+    days: Array<number>;
+    from: number;
+    to: number;
+};
+
+export type SalesAgentPipeline = {
+    pipelineId: string;
+    stageIds: Array<string>;
+    fieldIds: Array<string>;
+};
+
+export type SalesAgentResponse = {
+    agent: SalesAgent;
+};
+
+export type SalesAgentSettings = {
+    pipelines: Array<SalesAgentPipeline>;
+    kinds: Array<SalesAiKind>;
+    hours?: SalesAgentHours;
+    handoffWords: Array<string>;
+    quietMinutes: number;
+};
+
+export type SalesAgentsResponse = {
+    agents: Array<SalesAgent>;
+};
+
+export type SalesAgentVersion = {
+    n: number;
+    settings: SalesAgentSettings;
+    publishedBy: string;
+    publishedAt: number;
+    live: boolean;
+};
+
+export type SalesAgentVersionsResponse = {
+    versions: Array<SalesAgentVersion>;
+};
+
+export type SalesAiActivity = {
+    kind: 'task' | 'call' | 'meeting';
+    title: string;
+    dueAt?: number;
+    ownerId?: string;
+};
+
+export type SalesAiCapRequest = {
+    capMicros: number;
+};
+
+export type SalesAiChange = {
+    fieldId: string;
+    name: string;
+    from?: PropertyValue;
+    to?: PropertyValue;
+    fromName?: string;
+    toName?: string;
+};
+
+export type SalesAiDealRun = {
+    id: string;
+    agentId: string;
+    state: SalesAiRunState;
+    startedAt: number;
+    proposals: number;
+};
+
+export type SalesAiDealRuns = {
+    available: boolean;
+    agentIds: Array<string>;
+    run?: SalesAiDealRun;
+    agents?: Array<SalesAiRunAgent>;
+    conversations?: Array<SalesAiRunConversation>;
+};
+
+export type SalesAiEffects = {
+    tasks: Array<string>;
+    workflows: Array<string>;
+    otherWorkflows?: number;
+    emails?: number;
+};
+
+export type SalesAiKind = 'stage' | 'reopen' | 'activity' | 'fields';
+
+export type SalesAiMonth = {
+    month: string;
+    agentId: string;
+    runs: number;
+    proposals: number;
+    inputTokens: number;
+    outputTokens: number;
+    costMicros: number;
+    questions?: number;
+    workflowSteps?: number;
+};
+
+export type SalesAiOverview = {
+    on: boolean;
+    stopped: boolean;
+    manage: boolean;
+    drafts?: boolean;
+};
+
+export type SalesAiProblem = 'expired' | 'changed' | 'gone' | 'settings' | 'fields' | 'hidden' | 'stopped';
+
+export type SalesAiProposal = {
+    id: string;
+    kind: SalesAiKind;
+    state: SalesAiProposalState;
+    agentId: string;
+    runId: string;
+    version: number;
+    dealId: string;
+    dealTitle: string;
+    pipelineId: string;
+    pipelineName: string;
+    conversationId?: string;
+    why: string;
+    changes: Array<SalesAiChange>;
+    activity?: SalesAiActivity;
+    effects: SalesAiEffects;
+    problem?: SalesAiProblem;
+    missing: Array<string>;
+    canAccept: boolean;
+    shown: string;
+    createdAt: number;
+    expiresAt: number;
+    decidedBy?: string;
+    decidedAt?: number;
+    source?: SalesAiProposalSource;
+    stalledDays?: number;
+};
+
+export type SalesAiProposalResponse = {
+    proposal: SalesAiProposal;
+};
+
+export type SalesAiProposalSource = 'reactivation';
+
+export type SalesAiProposalsResponse = {
+    proposals: Array<SalesAiProposal>;
+    cursor?: string;
+    waiting: number;
+    truncated: boolean;
+};
+
+export type SalesAiProposalState = 'waiting' | 'accepted' | 'rejected' | 'expired';
+
+export type SalesAiRun = {
+    id: string;
+    agentId: string;
+    version: number;
+    state: SalesAiRunState;
+    dealId?: string;
+    conversationId?: string;
+    startedAt: number;
+    endedAt?: number;
+    inputTokens: number;
+    outputTokens: number;
+    costMicros: number;
+    proposals: number;
+};
+
+export type SalesAiRunAgent = {
+    agentId: string;
+    maxCostMicros: number;
+    conversationIds: Array<string>;
+};
+
+export type SalesAiRunConversation = {
+    id: string;
+    kind: InboxChannelKind;
+    channel: string;
+    name?: string;
+    preview: string;
+    lastAt: number;
+};
+
+export type SalesAiRunFix = 'settings' | 'credits' | 'share' | 'conversation';
+
+export type SalesAiRunRefusal = 'off' | 'stopped' | 'agent' | 'hours' | 'deal' | 'pipeline' | 'access' | 'conversation' | 'blocked' | 'handoff' | 'quiet' | 'paused' | 'cap' | 'busy';
+
+export type SalesAiRunsResponse = {
+    runs: Array<SalesAiRun>;
+    cursor?: string;
+};
+
+export type SalesAiRunState = 'running' | 'done' | 'failed' | 'expired';
+
+export type SalesAiRunWhy = {
+    fix?: SalesAiRunFix;
+    conversationId?: string;
+    retryAt?: number;
+};
+
+export type SalesAiStopRequest = {
+    stopped: boolean;
+};
+
+export type SalesAiSwitchRequest = {
+    on: boolean;
+};
+
+export type SalesAiUsage = {
+    month: string;
+    capMicros: number;
+    usedMicros: number;
+    reservedMicros: number;
+    openRuns?: number;
+    openQuestions?: number;
+    openWorkflowSteps?: number;
+    months: Array<SalesAiMonth>;
+};
+
+export type SalesAskAgent = {
+    available: boolean;
+    state: SalesAskState;
+    userId?: string;
+    name?: string;
+    instructions?: string;
+};
+
+export type SalesAskState = 'none' | 'on' | 'off' | 'deleted';
+
+export type SalesAvailability = 'available' | 'on';
+
+export type SalesDraftRefusal = 'off' | 'cap' | 'blocked' | 'empty' | 'failed' | 'denied';
+
+export type SalesDraftReplyResponse = {
+    text?: string;
+    refused?: SalesDraftRefusal;
+};
+
+export type SalesEvent = 'deal_created' | 'stage_changed' | 'deal_won' | 'deal_lost' | 'deal_idle' | 'activity_due' | 'tag_added';
+
+export type SalesHomeRequest = {
+    setupHidden: boolean;
+};
+
+export type SalesHomeResponse = {
+    landing: boolean;
+    atRisk: {
+        deals: Array<AtRiskDeal>;
+        count: number;
+        value: number;
+    };
+    setup: {
+        steps: Array<SalesSetupItem>;
+        hidden: boolean;
+    };
+};
+
+export type SalesLanding = 'sellers' | 'everyone' | 'off';
+
+export type SalesReportResponse = {
+    building?: ReportBuilding;
+    period: ReportRange;
+    previous: ReportRange;
+    timeZone: string;
+    unit: ReportUnit;
+    units: Array<ReportUnit>;
+    won: ReportWon;
+    lostDeals: number;
+    median?: number;
+    cycleDays?: number;
+    open: ReportOpen;
+    months: Array<ReportMonth>;
+    conversion: Array<ReportConversion>;
+    conversionSince: string;
+    owners: Array<ReportOwner>;
+    teams: Array<ReportTeam>;
+    lostReasons: Array<ReportLostReason>;
+    limited: boolean;
+    canSetTargets: boolean;
+};
+
+export type SalesSetupItem = {
+    step: SalesSetupStep;
+    done: boolean;
+};
+
+export type SalesSetupStep = 'pipeline' | 'mail' | 'import' | 'team' | 'stageRules';
+
+export type SalesTarget = {
+    userId?: string;
+    groupId?: string;
+    value: number;
+};
+
+export type SalesTargetChange = {
+    userId?: string;
+    groupId?: string;
+    value: number | null;
+};
+
+export type SalesTargetsResponse = {
+    month: string;
+    unit: ReportUnit;
+    targets: Array<SalesTarget>;
+    canEdit: boolean;
+};
+
+export type SaveAgentHtmlRequest = {
+    replyTo: string;
+    title: string;
+    summary: string;
+    html: string;
+    replaces?: string;
+    clientId?: string;
+};
+
+export type SaveAgentHtmlResponse = {
+    htmlId: string;
+    version: number;
+    fileId: string;
+};
+
+export type SaveAgentJobRequest = {
+    name: string;
+    trigger: AgentJobTrigger;
+    instructions: string;
+    channelId?: string;
+    limits?: AgentJobLimits;
+    version?: number;
+};
+
+export type SaveAsTemplateRequest = {
+    name: string;
+    description?: string;
+    icon?: string;
+    category: TemplateCategory;
+    scope: 'workspace' | 'personal';
+    includeRows?: boolean;
+    clientId?: string;
+};
+
+export type SaveDraftRequest = {
+    channelId: string;
+    threadRootId?: string;
+    text: string;
+    updatedAt: number;
+};
+
+export type SaveDraftResponse = {
+    draft?: Draft;
+};
+
+export type SavedRepliesResponse = {
+    replies: Array<SavedReply>;
+};
+
+export type SavedReply = {
+    id: string;
+    scope: SavedReplyScope;
+    title: string;
+    shortcut?: string;
+    text: string;
+    updatedAt: number;
+};
+
+export type SavedReplyResponse = {
+    reply: SavedReply;
+};
+
+export type SavedReplyScope = 'workspace' | 'mine';
+
+export type SavedSignature = {
+    signaturePng?: string;
+    initialsPng?: string;
+};
+
+export type SaveLaterRequest = {
+    messageId?: string;
+    text?: string;
+    remindAt?: number;
+    repeat?: ReminderRepeat;
+    forUserId?: string;
+    forChannelId?: string;
+};
+
+export type SaveMailDraftRequest = {
+    mode: 'new' | 'reply' | 'forward';
+    from?: EmailAddress;
+    sourceMessageId?: string;
+    threadId?: string;
+    to: string;
+    cc: string;
+    bcc: string;
+    subject: string;
+    text: string;
+    attachments?: Array<{
+        fileId: string;
+        name: string;
+        size: number;
+    }>;
+    sentWith?: boolean;
+};
+
+export type SaveMailLabelRequest = {
+    name: string;
+    color?: string;
+};
+
+export type SaveMailSearchRequest = {
+    query: string;
+};
+
+export type SaveMailTemplateRequest = {
+    name: string;
+    subject?: string;
+    text: string;
+};
+
+export type SaveProposalTemplateRequest = {
+    name: string;
+};
+
+export type SaveSalesAgentRequest = {
+    settings: SalesAgentSettings;
+    revision: number;
+};
+
+export type SaveSignDraftRequest = {
+    version: number;
+    title: string;
+    message: string;
+    locale: SignLocale;
+    ordered: boolean;
+    expiryDays: number;
+    reminders: boolean;
+    people: Array<SignPersonInput>;
+    fields: Array<SignField>;
+    documents: Array<{
+        id: string;
+        name: string;
+    }>;
+};
+
+export type SaveTemplateRequest = {
+    title?: string;
+};
+
+export type ScheduledMessage = {
+    id: string;
+    channelId: string;
+    threadRootId?: string;
+    alsoSendToChannel?: boolean;
+    text: string;
+    files?: Array<FileRef>;
+    sendAt: number;
+    createdAt: number;
+    updatedAt: number;
+    failed?: string;
+};
+
+export type ScheduledRepliesResponse = {
+    scheduled: Array<ScheduledReply>;
+};
+
+export type ScheduledReply = {
+    id: string;
+    conversationId: string;
+    authorId: string;
+    text: string;
+    at: number;
+    failed?: ScheduledReplyFailure;
+};
+
+export type ScheduledReplyFailure = 'access' | 'opted_out' | 'cant_reply' | 'late';
+
+export type ScheduledReplyResponse = {
+    scheduled: ScheduledReply;
+};
+
+export type ScheduledResponse = {
+    scheduled: ScheduledMessage;
+};
+
+export type ScheduleRepeat = 'none' | 'daily' | 'weekdays' | 'weekly' | 'monthly';
+
+export type SearchConversationsResponse = {
+    hits: Array<ConversationHit>;
+    cursor?: string;
 };
 
 export type SearchMessagesRequest = {
@@ -1562,21 +10014,1861 @@ export type SearchMessagesRequest = {
 };
 
 export type SearchMessagesResponse = {
-    ok: boolean;
-    query: string;
-    messages: {
-        total: number;
-        matches: Array<{
-            [key: string]: unknown;
-        }>;
-        paging: {
-            count: number;
-            total: number;
-            page: number;
-            pages: number;
-        };
+    messages: Array<Message>;
+    unresolved?: Array<string>;
+};
+
+export type SearchPagesResponse = {
+    pages: Array<PageNode>;
+};
+
+export type SelectOption = {
+    id: string;
+    name: string;
+    color: OptionColor;
+};
+
+export type SendConversationRequest = {
+    kind: 'out' | 'note';
+    text: string;
+    key: string;
+    mentions?: Array<string>;
+    fileIds?: Array<string>;
+    voice?: boolean;
+    location?: ConversationLocation;
+};
+
+export type SendDnsStepsRequest = {
+    email: string;
+    domainId: string;
+};
+
+export type SendMailRequest = {
+    to: Array<MailAddress>;
+    cc?: Array<MailAddress>;
+    bcc?: Array<MailAddress>;
+    subject: string;
+    text: string;
+    html?: string;
+    replyToMessageId?: string;
+    forwardOfMessageId?: string;
+    fileIds?: Array<string>;
+    sendAt?: number;
+    format?: 'text' | 'markdown';
+    draftId?: string;
+    remindAt?: number;
+    from?: EmailAddress;
+    sentWith?: boolean;
+    sentWithLocale?: Locale;
+};
+
+export type SendMailResponse = {
+    thread: MailThread;
+    message: MailMessage;
+};
+
+export type SendPhoneCodeRequest = {
+    country: string;
+    number: string;
+    channel?: PhoneChannel;
+    currentPassword?: string;
+    emailCode?: string;
+};
+
+export type SendPhoneCodeResponse = {
+    phone: string;
+    resendIn: number;
+    expiresIn: number;
+};
+
+export type SendProposalRequest = {
+    mailboxId: string;
+    to: Array<{
+        address: string;
+        name?: string;
+    }>;
+    subject: string;
+    message: string;
+};
+
+export type SendSignRequestRequest = {
+    version: number;
+};
+
+export type SentWith = {
+    name: string;
+};
+
+export type SequenceCounts = {
+    enrolled: number;
+    active: number;
+    finished: number;
+    replied: number;
+    stopped: number;
+};
+
+export type SequenceEnrolment = {
+    id: string;
+    contactId: string;
+    name?: string;
+    dealId?: string;
+    dealTitle?: string;
+    state: EnrolmentState;
+    reason?: SequenceReason;
+    nextStepId?: string;
+    dueAt?: number;
+    enrolledAt: number;
+    updatedAt: number;
+};
+
+export type SequenceEvent = {
+    id: string;
+    kind: SequenceEventKind;
+    contactId: string;
+    name?: string;
+    stepId?: string;
+    dealId?: string;
+    reason?: SequenceReason;
+    at: number;
+};
+
+export type SequenceEventKind = 'enrolled' | 'sent' | 'delivered' | 'opened' | 'replied' | 'bounced' | 'complained' | 'unsubscribed' | 'task' | 'finished' | 'stopped' | 'failed';
+
+export type SequenceHold = 'mailbox' | 'domain' | 'storage' | 'sender' | 'limit';
+
+export type SequencePerson = {
+    contactId: string;
+    dealId?: string;
+};
+
+export type SequenceReason = 'opted_out' | 'blocked' | 'always_human' | 'member' | 'gone' | 'already' | 'no_access' | 'bounced' | 'complained' | 'missing_field' | 'manual' | 'failed' | 'archived';
+
+export type SequenceResponse = {
+    sequence: CrmSequence;
+};
+
+export type SequenceSettings = {
+    mailboxId?: string;
+    days: Array<number>;
+    start: string;
+    end: string;
+    timeZone: string;
+    dailyCap: number;
+    stopOnReply: boolean;
+    trackOpens: boolean;
+};
+
+export type SequencesSettingsRequest = {
+    on: boolean;
+};
+
+export type SequenceStatus = 'draft' | 'active' | 'paused' | 'archived';
+
+export type SequenceStatusRequest = {
+    status: 'active' | 'paused' | 'archived';
+};
+
+export type SequenceStep = {
+    id: string;
+    kind: SequenceStepKind;
+    waitDays: number;
+    businessDays: boolean;
+    branchOf?: string;
+    name?: string;
+    subject?: string;
+    body?: string;
+    on?: 'reply' | 'open';
+    taskKind?: 'task' | 'call';
+    dueDays?: number;
+};
+
+export type SequenceStepKind = 'email' | 'branch' | 'task';
+
+export type SequenceStepStats = {
+    stepId: string;
+    sent: number;
+    delivered: number;
+    opened: number;
+    replied: number;
+    done: number;
+};
+
+export type SequenceSummary = {
+    id: string;
+    title: string;
+    status: SequenceStatus;
+    hold?: SequenceHold;
+    senderId: string;
+    steps: number;
+    counts: SequenceCounts;
+    emailed: number;
+    updatedAt: number;
+};
+
+export type SetAgentEditorsRequest = {
+    userIds: Array<string>;
+};
+
+export type SetAgentInternetRequest = {
+    on: boolean;
+};
+
+export type SetAgentJobStateRequest = {
+    state: AgentJobState;
+};
+
+export type SetAgentOwnerRequest = {
+    userId: string;
+};
+
+export type SetAgentReachRequest = {
+    reach: AgentReach;
+    version?: number;
+};
+
+export type SetDealRoleRequest = {
+    role: DealRole & (string | null);
+};
+
+export type SetGeneralAccessRequest = {
+    general: GeneralAccess & (string | null);
+};
+
+export type SetHiddenCalendarsRequest = {
+    hidden: Array<string>;
+};
+
+export type SetPagePermissionRequest = {
+    access: PageAccess;
+};
+
+export type SetPasswordRequest = {
+    newPassword: string;
+    currentPassword?: string;
+    emailCode?: string;
+    signOutOthers?: boolean;
+};
+
+export type SetPipelineVisibilityRequest = {
+    mode: PipelineVisibilityMode;
+    groupId?: string;
+};
+
+export type SetProjectRequest = {
+    access?: ProjectAccess;
+    description?: string | null;
+};
+
+export type SetSalesTargetsRequest = {
+    month: string;
+    unit: ReportUnit;
+    targets: Array<SalesTargetChange>;
+};
+
+export type SetSkinToneRequest = {
+    skinTone: SkinTone;
+};
+
+export type SetStorageAddonsRequest = {
+    addons: number;
+};
+
+export type SetStorageAddonsResponse = {
+    url?: string;
+    billing?: WorkspaceBilling;
+};
+
+export type SetThreadFollowRequest = {
+    following: boolean;
+};
+
+export type SetupDomainMode = 'verify' | 'move';
+
+export type SetupPath = 'personal' | 'company';
+
+export type SetupServerFacts = {
+    messagesSent: number;
+    pagesCreated: number;
+    meetingLinks: number;
+};
+
+export type SetupSource = 'slack' | 'discord' | 'teams' | 'googleWorkspace' | 'microsoft365' | 'notion' | 'googleDrive' | 'hubspot' | 'pipedrive' | 'other';
+
+export type SetupStepId = 'message' | 'meeting' | 'doc' | 'invite' | 'apps' | 'sources' | 'slack' | 'discord' | 'notion' | 'drive' | 'crm' | 'domain' | 'email';
+
+export type SetupTeamSize = 'solo' | 'small' | 'medium' | 'large';
+
+export type SetupTool = 'chat' | 'meet' | 'mail' | 'calendar' | 'docs' | 'sales' | 'agents';
+
+export type Sha256Hex = string;
+
+export type SharedFile = {
+    file: FileRef;
+    messageId: string;
+    threadRootId?: string;
+    userId: string;
+    sharedAt: number;
+};
+
+export type SharedFilesKind = 'media' | 'files';
+
+export type SharedFilesSummary = {
+    media: number;
+    files: number;
+    recentMedia: Array<SharedFile>;
+};
+
+export type SharedMessage = {
+    messageId: string;
+    channelId: string;
+    threadRootId?: string;
+    authorId: string;
+    text: string;
+    blocks: Array<Block>;
+    createdAt: number;
+    html?: Array<MessageHtml>;
+};
+
+export type ShareFileRequest = {
+    channelId: string;
+    text?: string;
+    threadRootId?: string;
+    clientId?: string;
+};
+
+export type ShareHuddleRecordRequest = {
+    userIds: Array<string>;
+};
+
+export type ShareMailRequest = {
+    channelId: string;
+    threadRootId?: string;
+    alsoSendToChannel?: boolean;
+    text?: string;
+    clientId?: string;
+};
+
+export type ShareMailResponse = {
+    message: Message;
+};
+
+export type ShareMessageRequest = {
+    channelId?: string;
+    channelIds?: Array<string>;
+    text?: string;
+    clientId?: string;
+};
+
+export type ShareMessageResponse = {
+    message: Message;
+    messages: Array<Message>;
+};
+
+export type SharingSettings = {
+    publicPages: PublishPolicy;
+    publicFiles: PublishPolicy;
+    editorsCanShare: boolean;
+    publicHtmlEmbeds?: boolean;
+};
+
+export type SharingSettingsResponse = {
+    settings: SharingSettings;
+    publicFileLinks?: number;
+};
+
+export type SheetSettings = {
+    freeze: {
+        rows: number;
+        columns: number;
+    };
+    widths?: {
+        [key: string]: number;
     };
 };
+
+export type SidebarFolder = {
+    id: string;
+    name: string;
+    emoji?: string;
+    icon?: string;
+    rank: string;
+    collapsed: boolean;
+};
+
+export type SidebarFolderResponse = {
+    folder: SidebarFolder;
+};
+
+export type SidebarItem = {
+    kind: SidebarItemKind;
+    id: string;
+    folderId?: string;
+    rank?: string;
+};
+
+export type SidebarItemKind = 'channel' | 'dm' | 'page';
+
+export type SidebarMove = {
+    kind: SidebarItemKind;
+    id: string;
+    starred?: boolean;
+    folderId?: string;
+    rank?: SidebarRank;
+};
+
+export type SidebarRank = string;
+
+export type SignAgentAction = 'send' | 'remind' | 'change_person' | 'void';
+
+export type SignAgentSettings = {
+    on: boolean;
+    skips: Array<{
+        action: SignAgentAction;
+        agentId: string;
+        allowedBy: string;
+    }>;
+};
+
+export type SignBox = {
+    page: number;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+};
+
+export type SignBoxFilter = 'all' | 'action' | 'waiting' | 'completed' | 'drafts' | 'ended';
+
+export type SignDocument = {
+    id: string;
+    name: string;
+    pages: Array<{
+        w: number;
+        h: number;
+    }>;
+    sha256: Sha256Hex;
+    size: number;
+};
+
+export type SignEventView = {
+    seq: number;
+    at: number;
+    kind: string;
+    personId?: string;
+    actorUserId?: string;
+    data: {
+        [key: string]: unknown;
+    };
+    hash: Sha256Hex;
+};
+
+export type SignField = {
+    id: string;
+    documentId: string;
+    personId: string;
+    kind: SignFieldKind;
+    box: SignBox;
+    required: boolean;
+    label?: string;
+};
+
+export type SignFieldKind = 'signature' | 'initials' | 'date' | 'text' | 'checkbox' | 'name' | 'cpf';
+
+export type SignInProvider = 'email' | 'google' | 'apple';
+
+export type SignLocale = 'en' | 'pt-BR';
+
+export type SignPerson = {
+    id: string;
+    name: string;
+    email: EmailAddress;
+    role: SignRole;
+    order: number;
+    askCpf?: boolean;
+    status: SignPersonStatus;
+    userId?: string;
+    openedAt?: number;
+    doneAt?: number;
+    cpfMasked?: string;
+    declineReason?: string;
+    undeliverable?: boolean;
+};
+
+export type SignPersonInput = {
+    id: string;
+    name: string;
+    email: EmailAddress;
+    role: SignRole;
+    order: number;
+    askCpf?: boolean;
+};
+
+export type SignPersonStatus = 'not_sent' | 'waiting_turn' | 'sent' | 'opened' | 'verified' | 'signed' | 'approved' | 'declined' | 'copied';
+
+export type SignRequest = {
+    id: string;
+    version: number;
+    title: string;
+    message: string;
+    locale: SignLocale;
+    ordered: boolean;
+    expiryDays: number;
+    reminders: boolean;
+    state: SignState;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+    sentAt?: number;
+    endedAt?: number;
+    expiresAt?: number;
+    voidReason?: string;
+    documents: Array<SignDocument>;
+    people: Array<SignPerson>;
+    fields: Array<SignField>;
+    events: Array<SignEventView>;
+    sealed: Array<{
+        documentId: string;
+        sha256: Sha256Hex;
+        size: number;
+    }>;
+    myPersonId?: string;
+};
+
+export type SignRequestResponse = {
+    request: SignRequest;
+};
+
+export type SignRequestRow = {
+    id: string;
+    title: string;
+    state: SignState;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+    sentAt?: number;
+    endedAt?: number;
+    expiresAt?: number;
+    total: number;
+    done: number;
+    myTurn: boolean;
+};
+
+export type SignRole = 'signs' | 'approves' | 'copy';
+
+export type SignSettings = {
+    availability: 'none' | 'available' | 'on';
+    canTurnOn: boolean;
+    canSend: boolean;
+    outside: boolean;
+};
+
+export type SignState = 'draft' | 'sending' | 'waiting' | 'sealing' | 'completed' | 'declined' | 'expired' | 'voided';
+
+export type SkinTone = 'none' | 'light' | 'medium-light' | 'medium' | 'medium-dark' | 'dark';
+
+export type SlackAppSettings = {
+    configured: boolean;
+    clientId?: string;
+    redirectUrl: string;
+};
+
+export type SlackConnectResponse = {
+    url: string;
+};
+
+export type SlackImportChannel = {
+    slackId: string;
+    name: string;
+    kind: ChannelKind;
+    archived: boolean;
+    topic?: string;
+    purpose?: string;
+    memberSlackIds: Array<string>;
+    messageCount?: number;
+    firstAt?: number;
+    lastAt?: number;
+    existingChannelId?: string;
+    app?: string;
+};
+
+export type SlackImportChoice = {
+    slackId: string;
+    include: boolean;
+    name?: string;
+};
+
+export type SlackImportOptions = {
+    people: {
+        [key: string]: SlackPersonChoice;
+    };
+    channels: Array<SlackImportChoice>;
+    files?: boolean;
+    sendInvites?: boolean;
+    restrictExternal?: boolean;
+};
+
+export type SlackImportPreview = {
+    workspaceName?: string;
+    users: Array<SlackImportUser>;
+    channels: Array<SlackImportChannel>;
+    warnings: Array<string>;
+};
+
+export type SlackImportUser = {
+    slackId: string;
+    name: string;
+    handle?: string;
+    realName?: string;
+    email?: string;
+    avatarUrl?: string;
+    phone?: string;
+    bot: boolean;
+    deleted: boolean;
+    matchUserId?: string;
+    guest?: boolean;
+    external?: {
+        name: string;
+        domain?: string;
+    };
+    suggested: SlackPersonAction;
+    messageCount?: number;
+};
+
+export type SlackPersonAction = 'member' | 'invite' | 'guest' | 'deactivated' | 'name';
+
+export type SlackPersonChoice = {
+    action: SlackPersonAction;
+    userId?: string;
+};
+
+export type SlackSyncSettings = {
+    available: boolean;
+    enabled: boolean;
+    hasToken: boolean;
+    label?: string;
+    status: SlackSyncStatus;
+    lastStartedAt?: number;
+    lastFinishedAt?: number;
+    lastMessages?: number;
+    lastError?: string;
+};
+
+export type SlackSyncStatus = 'idle' | 'running' | 'ok' | 'failed';
+
+export type SlashCommandName = string;
+
+export type SortRowsRequest = {
+    propertyId: string;
+    direction: 'asc' | 'desc';
+};
+
+export type StartChannelOption = {
+    kind: InboxChannelKind;
+    channelId?: string;
+    name: string;
+    on: boolean;
+    why?: StartChannelWhy;
+    to?: string;
+    from?: string;
+    firstLeft?: number;
+    firstMax?: number;
+    lastSeenAt?: number;
+    emailLink?: boolean;
+    openId?: string;
+    risky?: boolean;
+};
+
+export type StartChannelsResponse = {
+    options: Array<StartChannelOption>;
+    open: Array<InboxConversation>;
+};
+
+export type StartChannelWhy = 'no_email' | 'no_phone' | 'no_mailbox' | 'channel_off' | 'whatsapp_off' | 'quota' | 'never_chatted' | 'blocked';
+
+export type StartConversationRequest = {
+    contactId: string;
+    channelId: string;
+    text: string;
+    key: string;
+    fileIds?: Array<string>;
+    voice?: boolean;
+    location?: ConversationLocation;
+    dealId?: string;
+};
+
+export type StartConversationResponse = {
+    conversation: ConversationDetail;
+    item: ConversationItem;
+    existing: boolean;
+    emailed?: boolean;
+};
+
+export type StartImportRequest = {
+    slack?: SlackImportOptions;
+    notion?: NotionImportOptions;
+    googleDrive?: GoogleDriveImportOptions;
+    discord?: DiscordImportOptions;
+};
+
+export type StartMeetSwapRequest = {
+    scope: 'event' | 'upcoming';
+    eventId?: string;
+    notify: boolean;
+    always?: boolean;
+    fromMailboxId?: string;
+};
+
+export type StartSalesAiRunRequest = {
+    agentId: string;
+    conversationId?: string;
+};
+
+export type StartSalesAiRunResponse = {
+    runId?: string;
+    refused?: SalesAiRunRefusal;
+    why?: SalesAiRunWhy;
+};
+
+export type StatusGroup = 'todo' | 'in_progress' | 'complete';
+
+export type StatusOption = {
+    id: string;
+    name: string;
+    color: OptionColor;
+    group: StatusGroup;
+};
+
+export type StepId = string;
+
+export type StepUpCodeResponse = {
+    email: string;
+    expiresIn: number;
+};
+
+export type Sticker = {
+    id: string;
+    packId: string;
+    name: string;
+    keywords: Array<string>;
+    fileId: string;
+    url: string;
+    mime: string;
+    width: number;
+    height: number;
+    animated?: boolean;
+    createdBy: string;
+    createdAt: number;
+};
+
+export type StickerCreators = 'admins' | 'everyone';
+
+export type StickerLibraryResponse = {
+    packs: Array<StickerPack>;
+    myPackIds: Array<string>;
+    settings: MediaSettings;
+    canCreate: boolean;
+    canManage: boolean;
+};
+
+export type StickerPack = {
+    id: string;
+    name: string;
+    scope: StickerPackScope;
+    createdBy: string;
+    createdAt: number;
+    iconStickerId?: string;
+    stickers: Array<Sticker>;
+};
+
+export type StickerPackResponse = {
+    pack: StickerPack;
+};
+
+export type StickerPackScope = 'workspace' | 'personal';
+
+export type StickerRef = {
+    id: string;
+    packId: string;
+    name: string;
+    url: string;
+    mime: string;
+    width: number;
+    height: number;
+    animated?: boolean;
+};
+
+export type StickerResponse = {
+    sticker: Sticker;
+};
+
+export type SummarizeThreadResponse = {
+    status: 'started' | 'running' | 'unchanged';
+};
+
+export type SummaryCell = {
+    text?: string;
+    expression?: string;
+    result?: FormulaResult;
+};
+
+export type SummaryRow = {
+    id: string;
+    cells: {
+        [key: string]: SummaryCell;
+    };
+};
+
+export type SummaryRowResponse = {
+    summaryRow?: SummaryRow;
+    database: Database;
+};
+
+export type SupportDiagnostics = {
+    appVersion: string;
+    platform: 'web' | 'desktop' | 'ios' | 'android';
+    os?: string;
+    browser?: string;
+    locale: string;
+    timeZone?: string;
+    screen?: string;
+    connection?: 'online' | 'connecting' | 'offline';
+};
+
+export type SupportDmResult = {
+    channelId: string;
+    userId: string;
+};
+
+export type SupportDuplicate = 'none' | 'self' | 'vote';
+
+export type SupportRequestInput = {
+    kind: FeedbackKind;
+    text: string;
+    fileIds?: Array<string>;
+    diagnostics?: SupportDiagnostics;
+};
+
+export type SupportRequestResult = {
+    messageId: string;
+    channelId: string;
+    duplicate: SupportDuplicate;
+};
+
+export type SyncEventsResponse = {
+    events: Array<CalendarEvent>;
+    removed: Array<string>;
+    cursor: string;
+    more: boolean;
+};
+
+export type TemplateCategory = 'projects' | 'meetings' | 'knowledge' | 'personal' | 'business';
+
+export type TemplateOutlineLine = {
+    type: string;
+    text: string;
+    checked?: boolean;
+    icon?: string;
+    depth?: number;
+};
+
+export type TemplatePreviewDatabase = {
+    properties: Array<{
+        name: string;
+        type: PropertyType;
+        options?: Array<string>;
+    }>;
+    views: Array<{
+        name: string;
+        layout: ViewLayout;
+    }>;
+    rowCount: number;
+    sampleRows: Array<string>;
+    rowTemplates?: Array<string>;
+};
+
+export type TemplatePreviewNode = {
+    depth: number;
+    kind: 'page' | 'database';
+    title: string;
+    icon?: string;
+    outline?: Array<TemplateOutlineLine>;
+    database?: TemplatePreviewDatabase;
+};
+
+export type TemplateRef = {
+    id: string;
+    kind: 'page' | 'row';
+    name: string;
+    databaseId?: string;
+    canEdit: boolean;
+};
+
+export type TemplateResponse = {
+    template: PageTemplateInfo;
+};
+
+export type TemplateScope = 'builtin' | 'workspace' | 'personal';
+
+export type TemplateSettings = {
+    workspaceTemplateCreators: 'admins' | 'members';
+};
+
+export type TemplateSettingsResponse = {
+    settings: TemplateSettings;
+};
+
+export type TestLeadRequest = {
+    fields: {
+        [key: string]: string;
+    };
+};
+
+export type TestRestApiRequest = {
+    connectorId?: string;
+    rest?: RestApi;
+    secrets?: RestSecretsInput;
+    tool: string;
+    args: {
+        [key: string]: unknown;
+    };
+};
+
+export type TestRestApiResponse = {
+    ok: boolean;
+    status?: number;
+    statusText?: string;
+    ms: number;
+    bytes?: number;
+    contentType?: string;
+    text: string;
+    truncated: boolean;
+    code?: string;
+    request: {
+        method: RestMethod;
+        url: string;
+        headers: Array<{
+            name: string;
+            value: string;
+        }>;
+    };
+};
+
+export type ThemeSetting = 'system' | 'light' | 'dark';
+
+export type ThreadFollowResponse = {
+    following: boolean;
+};
+
+export type ThreadReadRequest = {
+    seq: number;
+};
+
+export type ThreadSummary = {
+    bullets: Array<string>;
+    locale: Locale;
+    model: string;
+    generatedAt: number;
+    upToMessageId: string;
+    replyCount: number;
+};
+
+export type TimeFormat = '24h' | '12h';
+
+export type TimeRange = {
+    start: ClockTime;
+    end: ClockTime;
+};
+
+export type Tool = {
+    source: ToolSource;
+    url?: string;
+    surfaces: Array<ToolSurface>;
+    open: ToolOpenRule;
+    openList?: Array<ToolPrincipal>;
+    guests?: boolean;
+    roles?: Array<ToolRole>;
+    settings?: Array<ToolSettingField>;
+    egress?: Array<ToolEgressHost>;
+    dataGrants?: Array<ToolDataGrant>;
+    pinForEveryone?: boolean;
+    appId: string;
+    workspaceId: string;
+    name: string;
+    description?: string;
+    iconUrl?: string;
+    logo?: MemberAvatar;
+    version: number;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+};
+
+export type ToolAccess = {
+    allowed: boolean;
+    roles: Array<ToolKey>;
+    reason?: ToolDenyReason;
+};
+
+export type ToolContainer = {
+    kind: 'page';
+    pageId: string;
+    blockId?: string;
+} | {
+    kind: 'channel';
+    channelId: string;
+} | {
+    kind: 'workspace';
+};
+
+export type ToolDataGrant = 'staff' | 'read';
+
+export type ToolDenyReason = 'not_member' | 'guest' | 'not_listed' | 'cannot_see_place' | 'no_role' | 'removed' | 'feature_off';
+
+export type ToolEgressHost = string;
+
+export type ToolKey = string;
+
+export type ToolOpenRule = 'place' | 'workspace' | 'listed';
+
+export type ToolPlacement = {
+    id: string;
+    appId: string;
+    container: ToolContainer;
+    createdBy: string;
+    createdAt: number;
+};
+
+export type ToolPlacementResponse = {
+    placement: ToolPlacement;
+};
+
+export type ToolPrincipal = {
+    kind: 'user' | 'group';
+    id: string;
+};
+
+export type ToolRailResponse = {
+    tools: Array<RailTool>;
+    pinned: Array<string>;
+};
+
+export type ToolResponse = {
+    tool: Tool;
+};
+
+export type ToolRole = {
+    key: ToolKey;
+    name: string;
+    who: 'openers' | 'admins' | 'listed';
+    principals?: Array<ToolPrincipal>;
+    actions: Array<ToolKey>;
+};
+
+export type ToolSettingField = {
+    key: ToolKey;
+    label: string;
+    type: ToolSettingType;
+    level: ToolSettingLevel;
+    required?: boolean;
+    help?: string;
+    options?: Array<{
+        value: string;
+        label: string;
+    }>;
+    default?: string | number | boolean;
+};
+
+export type ToolSettingLevel = 'workspace' | 'placement' | 'user';
+
+export type ToolSettingsResponse = {
+    settings: ToolSettingsView;
+};
+
+export type ToolSettingsView = {
+    values: {
+        [key: string]: string | number | boolean;
+    };
+    secrets: {
+        [key: string]: {
+            set: boolean;
+        };
+    };
+    missing: Array<{
+        key: ToolKey;
+        level: ToolSettingLevel;
+    }>;
+    fields?: Array<ToolSettingField>;
+    canWrite?: {
+        workspace: boolean;
+        placement: boolean;
+        user: boolean;
+    };
+};
+
+export type ToolSettingType = 'text' | 'number' | 'toggle' | 'select' | 'person' | 'channel' | 'secret';
+
+export type ToolSource = 'bundle' | 'url';
+
+export type ToolSurface = 'page' | 'channel' | 'app' | 'sidebar';
+
+export type ToolVersion = {
+    version: number;
+    size: number;
+    sha256: string;
+    createdBy: string;
+    createdAt: number;
+};
+
+export type ToolVersionResponse = {
+    version: ToolVersion;
+};
+
+export type TranscriptionReason = 'setting_off' | 'unsupported' | 'language' | 'not_downloaded' | 'downloading' | 'low_storage' | 'low_memory' | 'failed';
+
+export type TranscriptionState = {
+    mode: HuddleTranscription;
+    reason?: TranscriptionReason;
+    engine?: string;
+};
+
+export type TranscriptLogEntry = {
+    on: boolean;
+    by: string;
+    name: string;
+    at: number;
+    reason?: 'ai_credits';
+};
+
+export type TransferOwnershipRequest = {
+    userId: string;
+};
+
+export type TrashDriveItemsRequest = {
+    itemIds: Array<string>;
+};
+
+export type UnfurlLinkRequest = {
+    url: string;
+};
+
+export type UnfurlLinkResponse = {
+    unfurl?: LinkUnfurl;
+};
+
+export type UpdateAccessRequest = {
+    access: AccessPolicy;
+};
+
+export type UpdateActivityPrefsRequest = {
+    broadcasts?: boolean;
+    reactions?: boolean;
+};
+
+export type UpdateActivityRequest = {
+    title?: string;
+    body?: string | null;
+    ownerId?: string | null;
+    dueAt?: number | null;
+    durationMin?: number | null;
+    outcome?: CallOutcome & (string | null);
+    done?: boolean;
+};
+
+export type UpdateAgentConnectorRequest = {
+    enabled?: boolean;
+    name?: string;
+    url?: string;
+    headerName?: string;
+    secret?: string;
+    permissions?: {
+        [key: string]: AgentToolPermission;
+    };
+};
+
+export type UpdateAgentRequest = {
+    description?: string;
+    instructions?: string;
+    dmOpen?: boolean;
+    pages?: boolean;
+    messagesAllowed?: boolean;
+    displayName?: string;
+    model?: string;
+    avatar?: MemberAvatar;
+    avatarFileId?: string;
+    version?: number;
+};
+
+export type UpdateAgentSkillRequest = {
+    enabled: boolean;
+};
+
+export type UpdateAiAccessRequest = {
+    workspaceOff?: boolean;
+    turnOff?: {
+        groupIds?: Array<string>;
+        userIds?: Array<string>;
+    };
+    turnOn?: {
+        groupIds?: Array<string>;
+        userIds?: Array<string>;
+    };
+};
+
+export type UpdateAppRequest = {
+    name?: string;
+    description?: string;
+    scopes?: Array<AppScope>;
+    redirectUrls?: Array<string>;
+    interactivityUrl?: string | null;
+    optionsUrl?: string | null;
+    eventsUrl?: string | null;
+    events?: Array<AppEventType>;
+    commands?: Array<AppCommand>;
+    workflowSteps?: Array<AppWorkflowStep>;
+    socketMode?: boolean;
+    userScopes?: Array<UserScope>;
+    tokenRotation?: boolean;
+};
+
+export type UpdateBookingPageRequest = {
+    title?: string;
+    description?: string | null;
+    durationMinutes?: number;
+    timeZone?: string;
+    weekly?: WeeklyHours;
+    dateHours?: Array<DateHours>;
+    maxDaysAhead?: number | null;
+    minNoticeMinutes?: number;
+    bufferMinutes?: number;
+    maxPerDay?: number | null;
+    guestsCanInvite?: boolean;
+    checkCalendars?: boolean;
+    location?: BookingLocation;
+    questions?: Array<BookingQuestion>;
+    verifyEmail?: boolean;
+    reminders?: Array<number>;
+    color?: string | null;
+    paused?: boolean;
+};
+
+export type UpdateCalendarMeetingsRequest = {
+    policy: CalendarMeetingPolicy;
+    moveExisting?: boolean;
+    notify?: boolean;
+    restore?: boolean;
+};
+
+export type UpdateCalendarMeetingsResponse = {
+    policy: CalendarMeetingPolicy;
+    runId?: string;
+};
+
+export type UpdateCalendarRequest = {
+    name?: string;
+    description?: string | null;
+    color?: string | null;
+    timeZone?: string | null;
+    hidden?: boolean;
+};
+
+export type UpdateCalendarSettingsRequest = {
+    bundleMeetingDefault?: boolean;
+};
+
+export type UpdateChannelCanvasRequest = {
+    members?: CanvasMembersAccess;
+    others?: CanvasOthersAccess;
+};
+
+export type UpdateChannelRequest = {
+    name?: string;
+    topic?: string;
+    purpose?: string;
+    kind?: 'public' | 'private';
+    archived?: boolean;
+    iconEmoji?: string;
+    iconFileId?: string;
+};
+
+export type UpdateCommentRequest = {
+    text: string;
+};
+
+export type UpdateContactRequest = {
+    name?: string | null;
+    org?: string | null;
+    kind?: ContactKind;
+};
+
+export type UpdateConversationRequest = {
+    contactId?: string | null;
+    dealId?: string | null;
+    tags?: Array<string>;
+};
+
+export type UpdateDatabaseRequest = {
+    title?: string;
+    icon?: string;
+    properties?: Array<PropertyDef>;
+    defaultRowTemplateId?: string | null;
+};
+
+export type UpdateDealRequest = {
+    title?: string;
+    stageId?: string;
+    value?: number | null;
+    ownerId?: string | null;
+    contactIds?: Array<string>;
+    companyId?: string | null;
+    closeDate?: string | null;
+};
+
+export type UpdateDeviceNotifyRequest = {
+    on?: boolean;
+    off?: Array<DeviceNotifyKind>;
+};
+
+export type UpdateDigestPrefsRequest = {
+    on?: boolean;
+    minute?: number;
+    days?: DigestDays;
+    dayMask?: number;
+    push?: boolean;
+    email?: boolean;
+    team?: DigestTeam;
+    teamGroupId?: string;
+    wait?: DigestWait;
+    include?: Array<DigestInclude>;
+    skipChannelIds?: Array<string>;
+    skipWhenPaused?: boolean;
+    pausedUntil?: number | null;
+};
+
+export type UpdateDiscordSyncRequest = {
+    enabled: boolean;
+};
+
+export type UpdateDriveItemRequest = {
+    name?: string;
+    parentId?: string | null;
+    starred?: boolean;
+    baseVersion?: number;
+};
+
+export type UpdateDriveSharingRequest = {
+    shares: Array<{
+        principal: DrivePrincipalKind;
+        principalId?: string;
+        role: DriveRole;
+    }>;
+    link?: {
+        scope: DriveLinkScope;
+        role: DriveRole;
+    };
+    notify?: boolean;
+    message?: string;
+};
+
+export type UpdateDriveVersionRequest = {
+    keepForever: boolean;
+};
+
+export type UpdateEmailDomainsRequest = {
+    domains: Array<string>;
+};
+
+export type UpdateEventRequest = {
+    title?: string;
+    description?: string | null;
+    location?: string | null;
+    start?: number;
+    end?: number;
+    allDay?: boolean;
+    timeZone?: string;
+    recurrence?: Recurrence & ({
+        [key: string]: unknown;
+    } | null);
+    attendees?: Array<{
+        userId?: string;
+        email?: EmailAddress;
+        name?: string;
+        optional?: boolean;
+    }>;
+    huddle?: boolean;
+    visibility?: 'attendees' | 'workspace';
+    color?: string | null;
+    transparent?: boolean;
+    calendarId?: string | null;
+    fromMailboxId?: string;
+    following?: number;
+};
+
+export type UpdateHuddleRequest = {
+    muted?: boolean;
+    video?: boolean;
+    screen?: boolean;
+    hand?: boolean;
+    tracks?: HuddleTracks;
+    reaction?: string;
+    effect?: string;
+    theme?: HuddleTheme;
+    captions?: boolean;
+    transcription?: TranscriptionState;
+    autoTranscript?: boolean;
+    transcriptNotice?: boolean;
+    recording?: boolean;
+};
+
+export type UpdateInboxChannelRequest = {
+    name?: string;
+    live?: boolean;
+    origins?: Array<string>;
+    teamId?: string | null;
+    routing?: InboxRouting;
+    entry?: InboxEntry & ({
+        [key: string]: unknown;
+    } | null);
+    greeting?: string | null;
+    showNames?: boolean;
+    survey?: boolean;
+    pauses?: Array<InboxPause>;
+};
+
+export type UpdateInboxDigestRequest = {
+    name?: string;
+    every?: InboxDigestEvery;
+    weekday?: number;
+    minute?: number;
+    target?: InboxDigestTarget;
+    on?: boolean;
+};
+
+export type UpdateLaterRequest = {
+    state?: LaterState;
+    remindAt?: number | null;
+    stopRepeat?: boolean;
+};
+
+export type UpdateLeadSourceRequest = {
+    name?: string;
+    pipelineId?: string;
+    stageId?: string;
+    owner?: LeadOwner;
+    updateExisting?: boolean;
+    mapping?: LeadMapping;
+    retentionDays?: LeadRetention;
+    live?: boolean;
+};
+
+export type UpdateMailboxRequest = {
+    displayName?: string;
+    memberIds?: Array<string>;
+    signature?: string | null;
+    signatureOnNew?: boolean;
+    signatureOnReply?: boolean;
+    sentWith?: boolean;
+};
+
+export type UpdateMailboxRoutingRequest = {
+    aliases: Array<EmailAddress>;
+    forwardTo: Array<EmailAddress>;
+    keepCopy: boolean;
+};
+
+export type UpdateMailDomainRequest = {
+    dmarcPolicy?: 'none' | 'quarantine' | 'reject';
+    aliasOf?: string | null;
+    resumeSending?: boolean;
+    bimiSvg?: string | null;
+};
+
+export type UpdateMailGroupRequest = {
+    name?: string;
+    whoCanPost?: MailGroupPostPolicy;
+    members?: Array<MailGroupMemberInput>;
+};
+
+export type UpdateMailSplitRequest = {
+    name?: string;
+    query?: string;
+    position?: number;
+    hidden?: boolean;
+};
+
+export type UpdateMailSyncRequest = {
+    paused?: boolean;
+    password?: string;
+    folders?: Array<string>;
+    mapping?: Array<{
+        email: EmailAddress;
+        mailboxId: string | null;
+    }>;
+    create?: Array<{
+        email: EmailAddress;
+        domainId: string;
+    }>;
+    start?: boolean;
+    refresh?: boolean;
+    calendar?: boolean;
+    google?: {
+        domains: Array<{
+            domain: string;
+            import: boolean;
+            aliasOf?: string;
+        }>;
+    };
+};
+
+export type UpdateMailThreadRequest = {
+    unread?: boolean;
+    starred?: boolean;
+    folder?: MailFolder;
+    tab?: MailTabId;
+    snoozeUntil?: number | null;
+    remindAt?: number | null;
+    labelIds?: Array<string>;
+    priority?: boolean | null;
+};
+
+export type UpdateMediaSettingsRequest = {
+    stickerCreators?: StickerCreators;
+    gifContentFilter?: GifContentFilter;
+    gifsEnabled?: boolean;
+};
+
+export type UpdateMeetingRequest = {
+    title?: string;
+    policy?: MeetingPolicy;
+    locked?: boolean;
+    revoked?: boolean;
+};
+
+export type UpdateMembershipRequest = {
+    starred?: boolean;
+    muted?: boolean;
+    notify?: NotifyLevel;
+    closed?: boolean;
+};
+
+export type UpdateMyStickersRequest = {
+    packIds: Array<string>;
+};
+
+export type UpdateOutgoingWebhookRequest = {
+    name?: string;
+    channelIds?: Array<string>;
+    triggerWords?: Array<string>;
+    url?: string;
+};
+
+export type UpdatePageRequest = {
+    title?: string;
+    icon?: string;
+    parentId?: string | null;
+    afterId?: string | null;
+    visibility?: PageVisibility;
+    archived?: boolean;
+    locked?: boolean;
+};
+
+export type UpdatePipelineRequest = {
+    afterId?: string | null;
+    archived?: boolean;
+    stages?: {
+        [key: string]: CrmStageSettings & ({
+            [key: string]: unknown;
+        } | null);
+    };
+    transfer?: {
+        pipelineId: string;
+        stages?: {
+            [key: string]: string;
+        };
+    };
+    fields?: {
+        [key: string]: CrmFieldFlags & ({
+            [key: string]: unknown;
+        } | null);
+    };
+    vocabulary?: CrmVocabulary & ({
+        [key: string]: unknown;
+    } | null);
+    add?: Array<'classification' | 'tags'>;
+};
+
+export type UpdatePipelineResponse = {
+    pipeline: CrmDatabase;
+};
+
+export type UpdateProfileRequest = {
+    displayName?: string;
+    fullName?: string;
+    title?: string;
+    pronouns?: string;
+    phone?: string;
+    phoneVisible?: boolean;
+    timezone?: string;
+    locale?: Locale;
+    status?: UserStatus;
+    avatarFileId?: string;
+    removeAvatar?: boolean;
+    avatar?: MemberAvatar;
+    handle?: string;
+};
+
+export type UpdateProposalRequest = {
+    title?: string;
+    items?: Array<ProposalItem>;
+    currency?: CurrencyCode;
+    validUntil?: string | null;
+    status?: ProposalStatus;
+    version?: number;
+};
+
+export type UpdateRestApiRequest = {
+    name?: string;
+    rest?: RestApi;
+    secrets?: RestSecretsInput;
+};
+
+export type UpdateRowRequest = {
+    values?: {
+        [key: string]: PropertyValue;
+    };
+    afterId?: string | null;
+    beforeId?: string | null;
+    icon?: string;
+};
+
+export type UpdateRowTemplateRequest = {
+    name?: string;
+    icon?: string;
+    values?: {
+        [key: string]: PropertyValue;
+    };
+    afterId?: string | null;
+};
+
+export type UpdateSalesAskRequest = {
+    on?: boolean;
+    name?: string;
+    instructions?: string;
+};
+
+export type UpdateSavedReplyRequest = {
+    title?: string;
+    shortcut?: string | null;
+    text?: string;
+};
+
+export type UpdateScheduledReplyRequest = {
+    text?: string;
+    at?: number;
+};
+
+export type UpdateScheduledRequest = {
+    text?: string;
+    sendAt?: number;
+};
+
+export type UpdateSequenceRequest = {
+    title?: string;
+    steps?: Array<SequenceStep>;
+    settings?: SequenceSettings;
+};
+
+export type UpdateSharingSettingsRequest = {
+    publicPages?: PublishPolicy;
+    publicFiles?: PublishPolicy;
+    editorsCanShare?: boolean;
+    publicHtmlEmbeds?: boolean;
+};
+
+export type UpdateSidebarFolderRequest = {
+    name?: string;
+    emoji?: string;
+    icon?: string;
+    rank?: SidebarRank;
+    collapsed?: boolean;
+};
+
+export type UpdateSignAgentSettingsRequest = {
+    on?: boolean;
+    skips?: Array<{
+        action: SignAgentAction;
+        agentId: string;
+    }>;
+};
+
+export type UpdateSignSettingsRequest = {
+    on: boolean;
+};
+
+export type UpdateSlackAppRequest = {
+    clientId: string;
+    clientSecret: string;
+};
+
+export type UpdateSlackSyncRequest = {
+    enabled: boolean;
+    token?: string;
+};
+
+export type UpdateStickerPackRequest = {
+    name?: string;
+    iconStickerId?: string;
+    scope?: StickerPackScope;
+};
+
+export type UpdateSummaryRowRequest = {
+    index: number;
+};
+
+export type UpdateTagRequest = {
+    name: string;
+    rename?: string;
+    color?: OptionColor;
+    mergeInto?: string;
+};
+
+export type UpdateTemplateRequest = {
+    name?: string;
+    description?: string;
+    icon?: string;
+    category?: TemplateCategory;
+};
+
+export type UpdateTemplateSettingsRequest = {
+    workspaceTemplateCreators?: 'admins' | 'members';
+};
+
+export type UpdateUserGroupRequest = {
+    name?: string;
+    handle?: string;
+    description?: string;
+    memberIds?: Array<string>;
+    channelIds?: Array<string>;
+    disabled?: boolean;
+};
+
+export type UpdateViewRequest = {
+    name?: string;
+    layout?: ViewLayout;
+    filter?: ViewFilter & ({
+        [key: string]: unknown;
+    } | null);
+    sorts?: Array<ViewSort>;
+    groupByPropertyId?: string | null;
+    groupTimeBy?: 'hour' | 'part_of_day';
+    hiddenGroups?: Array<string>;
+    datePropertyId?: string | null;
+    calendarRange?: CalendarRange;
+    timePropertyId?: string | null;
+    visiblePropertyIds?: Array<string>;
+    columnWidths?: {
+        [key: string]: number;
+    };
+    calculations?: {
+        [key: string]: Calculation;
+    };
+    showRowNumbers?: boolean;
+    showCommentCount?: boolean;
+    sheet?: SheetSettings;
+    afterId?: string | null;
+};
+
+export type UpdateWebhookRequest = {
+    name?: string;
+    channelId?: string;
+};
+
+export type UpdateWorkflowRequest = {
+    definition?: WorkflowDefinition;
+    managers?: Array<string>;
+};
+
+export type UpdateWorkflowSettingsRequest = {
+    creators: WorkflowCreators;
+};
+
+export type UpdateWorkspaceRequest = {
+    name?: string;
+    slug?: string;
+    iconFileId?: string;
+    removeIcon?: boolean;
+    defaultLocale?: Locale;
+    aiThreadSummaries?: boolean;
+    aiConnectors?: boolean;
+    requireAppApproval?: boolean;
+    unfurlLinks?: boolean;
+    mailSentWith?: boolean;
+    features?: WorkspaceFeatures;
+    featureAdminAccess?: FeatureAdminAccess;
+    huddleLinks?: {
+        links?: boolean;
+        outside?: 'link' | 'ask' | 'none';
+        defaultPolicy?: MeetingPolicy;
+        transcribe?: boolean;
+        retentionDays?: number;
+        transcribeSeen?: boolean;
+    };
+};
+
+export type UpdateWorkspaceSetupRequest = {
+    path?: SetupPath;
+    tools?: Array<SetupTool>;
+    sources?: Array<SetupSource>;
+    otherTool?: string | null;
+    teamSize?: SetupTeamSize;
+    domain?: string | null;
+    domainMode?: SetupDomainMode;
+    skip?: SetupStepId;
+    unskip?: SetupStepId;
+    markDone?: SetupStepId;
+    wizardDone?: boolean;
+    hidden?: boolean;
+    remindAt?: number | null;
+};
+
+export type UploadPartUrlResponse = {
+    partNumber: number;
+    url: string;
+    expiresAt: number;
+};
+
+export type UploadPlan = {
+    mode: 'single' | 'multipart' | 'direct';
+    partSize?: number;
+    partCount?: number;
+    uploadedParts?: Array<number>;
+};
+
+export type UploadStatus = 'pending' | 'ready';
+
+export type UserGroup = {
+    id: string;
+    handle: string;
+    name: string;
+    description?: string;
+    memberIds: Array<string>;
+    channelIds: Array<string>;
+    createdBy: string;
+    createdAt: number;
+    updatedAt: number;
+    disabledAt?: number;
+};
+
+export type UserGroupPolicy = 'everyone' | 'admins';
+
+export type UserGroupPolicyRequest = {
+    policy: UserGroupPolicy;
+};
+
+export type UserGroupResponse = {
+    group: UserGroup;
+};
+
+export type UserScope = 'chat:write' | 'channels:read' | 'channels:history' | 'groups:history' | 'im:history' | 'mpim:history' | 'users:read' | 'reactions:read' | 'reactions:write' | 'pins:read' | 'pins:write' | 'files:write' | 'search:read' | 'im:write';
 
 export type UsersInfoRequest = {
     /**
@@ -1635,6 +11927,45 @@ export type UsersListResponse = {
     };
 };
 
+export type UserStatus = {
+    emoji: string;
+    text: string;
+    expiresAt?: number;
+};
+
+export type VariableKey = string;
+
+export type VerifyAccountEmailRequest = {
+    code: string;
+};
+
+export type VerifyPhoneRequest = {
+    code: string;
+};
+
+export type ViewActionRequest = {
+    actionId: string;
+    blockId: string;
+    value?: string;
+    selected?: KitStateValue;
+    values: KitStateValues;
+};
+
+export type ViewCloseRequest = {
+    all?: boolean;
+};
+
+export type ViewFilter = {
+    combinator: 'and' | 'or';
+    conditions: Array<FilterCondition>;
+};
+
+export type ViewLayout = 'board' | 'table' | 'list' | 'calendar' | 'sheet';
+
+export type ViewResponse = {
+    view: DbView;
+};
+
 export type ViewsOpenRequest = {
     /**
      * From a slash command, button press or element change; works once, for 3 seconds.
@@ -1656,6 +11987,11 @@ export type ViewsOpenResponse = {
     view: {
         [key: string]: unknown;
     };
+};
+
+export type ViewSort = {
+    propertyId: string;
+    direction: 'asc' | 'desc';
 };
 
 export type ViewsPublishRequest = {
@@ -1708,6 +12044,28 @@ export type ViewsPushResponse = {
     };
 };
 
+export type ViewStack = {
+    rootId: string;
+    views: Array<AppView>;
+    clientToken?: string;
+};
+
+export type ViewStackResponse = {
+    views: ViewStack;
+};
+
+export type ViewSubmitRequest = {
+    values: KitStateValues;
+};
+
+export type ViewSubmitResponse = {
+    views: ViewStack;
+    errors?: {
+        [key: string]: string;
+    };
+    error?: string;
+};
+
 export type ViewsUpdateRequest = {
     /**
      * The view to change. Give this or `external_id`.
@@ -1737,6 +12095,426 @@ export type ViewsUpdateResponse = {
     view: {
         [key: string]: unknown;
     };
+};
+
+export type VoidSignRequestRequest = {
+    reason: string;
+};
+
+export type WebchatAcceptedResponse = {
+    ok: boolean;
+};
+
+export type WebchatFile = {
+    id: string;
+    name: string;
+    mime: string;
+    size: number;
+    url: string;
+    width?: number;
+    height?: number;
+};
+
+export type WebchatMessage = {
+    seq: number;
+    from: WebchatSender;
+    text: string;
+    at: number;
+    name?: string;
+    files?: Array<WebchatFile>;
+    voice?: boolean;
+    location?: ConversationLocation;
+};
+
+export type WebchatMessagesResponse = {
+    messages: Array<WebchatMessage>;
+    more: boolean;
+    survey?: boolean;
+};
+
+export type WebchatSender = 'visitor' | 'team';
+
+export type WebchatSendRequest = {
+    text: string;
+    fileIds?: Array<string>;
+    key: string;
+    name?: string;
+    email?: InboxVisitorEmail;
+};
+
+export type WebchatSession = {
+    messages: Array<WebchatMessage>;
+    more: boolean;
+    survey?: boolean;
+    visitor: string;
+    expiresAt: number;
+    name: string;
+    greeting?: string;
+};
+
+export type WebchatSurveyRequest = {
+    score: number;
+    comment?: string;
+};
+
+export type WebchatUploadResponse = {
+    file: WebchatFile;
+};
+
+export type WebhookResponse = {
+    webhook: IncomingWebhook;
+};
+
+export type WebhookSecretResponse = {
+    webhook: IncomingWebhook;
+    url: string;
+};
+
+export type WebhookVariable = {
+    key: VariableKey;
+    type: 'text' | 'user' | 'channel';
+};
+
+export type WeeklyHours = Array<Array<TimeRange>>;
+
+export type WhatsAppNumber = {
+    channelId: string;
+    state: WhatsAppNumberState;
+    phone?: string;
+    pairedAt?: number;
+    linkedBy?: string;
+    clash?: WhatsAppNumberClash;
+    since?: number;
+    nextTryAt?: number;
+    sentToday: number;
+    dailyLimit: number;
+    droppedToday: number;
+    queued: number;
+    unlinkByHand: boolean;
+};
+
+export type WhatsAppNumberClash = 'number' | 'channel';
+
+export type WhatsAppNumberResponse = {
+    number: WhatsAppNumber;
+};
+
+export type WhatsAppNumberState = 'none' | 'pairing' | 'connecting' | 'connected' | 'reconnecting' | 'offline' | 'logged_out' | 'banned' | 'replaced' | 'other_number' | 'disconnected';
+
+export type WhatsAppPairing = {
+    state: WhatsAppNumberState;
+    code?: string;
+    codeUntil?: number;
+    until?: number;
+};
+
+export type WhatsAppPairingResponse = {
+    pairing: WhatsAppPairing;
+};
+
+export type Workflow = {
+    id: string;
+    definition: WorkflowDefinition;
+    published: boolean;
+    changed?: boolean;
+    createdBy: string;
+    managers: Array<string>;
+    version: number;
+    createdAt: number;
+    updatedAt: number;
+    publishedAt?: number;
+    canManage: boolean;
+    nextRunAt?: number;
+    hasWebhook?: boolean;
+};
+
+export type WorkflowAiResponse = {
+    available: boolean;
+    on: boolean;
+    agents: Array<AiStepAgent>;
+    capMicros: number;
+    usedMicros: number;
+};
+
+export type WorkflowCondition = {
+    value: string;
+    op: ConditionOp;
+    compare?: string;
+};
+
+export type WorkflowCreators = 'everyone' | 'admins';
+
+export type WorkflowDefinition = {
+    name: string;
+    description?: string;
+    icon?: string;
+    trigger: WorkflowTrigger;
+    steps: Array<WorkflowStep>;
+};
+
+export type WorkflowRecipient = {
+    kind: 'channel';
+    channelId: string;
+} | {
+    kind: 'user';
+    userId: string;
+} | {
+    kind: 'runner';
+} | {
+    kind: 'variable';
+    ref: string;
+};
+
+export type WorkflowResponse = {
+    workflow: Workflow;
+    webhookUrl?: string;
+};
+
+export type WorkflowRun = {
+    id: string;
+    workflowId: string;
+    version: number;
+    status: WorkflowRunStatus;
+    trigger: 'link' | 'member_joined' | 'reaction' | 'schedule' | 'webhook' | 'sales' | 'inbox';
+    credits?: number;
+    test?: boolean;
+    userId?: string;
+    startedAt: number;
+    endedAt?: number;
+    error?: string;
+    steps: Array<WorkflowStepResult>;
+};
+
+export type WorkflowRunResponse = {
+    run: WorkflowRun;
+};
+
+export type WorkflowRunStatus = 'running' | 'waiting' | 'completed' | 'failed' | 'cancelled';
+
+export type WorkflowSchedule = {
+    startAt: number;
+    timeZone: string;
+    repeat: ScheduleRepeat;
+    days?: Array<number>;
+};
+
+export type WorkflowSettingsResponse = {
+    creators: WorkflowCreators;
+};
+
+export type WorkflowStep = {
+    type: 'send_message';
+    id: StepId;
+    condition?: WorkflowCondition;
+    to: WorkflowRecipient;
+    text: string;
+} | {
+    type: 'form';
+    id: StepId;
+    condition?: WorkflowCondition;
+    title: string;
+    submitLabel?: string;
+    fields: Array<FormField>;
+} | {
+    type: 'add_reaction';
+    id: StepId;
+    condition?: WorkflowCondition;
+    message: string;
+    emoji: string;
+} | {
+    type: 'create_page';
+    id: StepId;
+    condition?: WorkflowCondition;
+    title: string;
+    text?: string;
+} | {
+    type: 'create_row';
+    id: StepId;
+    condition?: WorkflowCondition;
+    databaseId: string;
+    title: string;
+    values?: {
+        [key: string]: string;
+    };
+} | {
+    type: 'add_to_channel';
+    id: StepId;
+    condition?: WorkflowCondition;
+    channelId: string;
+    user: string;
+} | {
+    type: 'delay';
+    id: StepId;
+    condition?: WorkflowCondition;
+    minutes: number;
+} | {
+    type: 'app_step';
+    id: StepId;
+    condition?: WorkflowCondition;
+    appId: string;
+    callbackId: string;
+    title: string;
+    inputs: {
+        [key: string]: string;
+    };
+    outputs: Array<AppStepOutput>;
+} | {
+    type: 'sales';
+    id: StepId;
+    condition?: WorkflowCondition;
+    action: SalesAction;
+    stageId?: string;
+    user?: string;
+    activity?: SalesActivityKind;
+    title?: string;
+    text?: string;
+    days?: number;
+} | {
+    type: 'route_conversation';
+    id: StepId;
+    condition?: WorkflowCondition;
+    to: {
+        kind: 'user';
+        userId: string;
+    } | {
+        kind: 'group';
+        groupId: string;
+    } | {
+        kind: 'variable';
+        ref: string;
+    };
+} | AskAgentStep | AiDecideStep | ClassifyStep | CollectStep | MatchReplyStep;
+
+export type WorkflowStepResult = {
+    stepId: StepId;
+    status: WorkflowStepStatus;
+    startedAt: number;
+    endedAt?: number;
+    attempts: number;
+    error?: string;
+    outputs?: {
+        [key: string]: WorkflowValue;
+    };
+    trace?: AiStepTrace;
+};
+
+export type WorkflowStepStatus = 'running' | 'waiting' | 'done' | 'skipped' | 'failed';
+
+export type WorkflowTrigger = {
+    type: 'link';
+    channelId: string;
+} | {
+    type: 'member_joined';
+    channelId: string;
+} | {
+    type: 'reaction';
+    channelId: string;
+    emoji: string;
+} | {
+    type: 'schedule';
+    schedule: WorkflowSchedule;
+} | {
+    type: 'webhook';
+    variables: Array<WebhookVariable>;
+} | {
+    type: 'sales';
+    event: SalesEvent;
+    pipelineId: string;
+    stageId?: string;
+    days?: number;
+    tag?: string;
+} | {
+    type: 'inbox';
+    channelIds: Array<string>;
+};
+
+export type WorkflowValue = {
+    type: WorkflowVarType;
+    value: string;
+    text?: string;
+};
+
+export type WorkflowVarType = 'text' | 'number' | 'user' | 'channel' | 'message' | 'date' | 'time' | 'page' | 'row';
+
+export type Workspace = {
+    id: string;
+    slug: string;
+    name: string;
+    iconUrl?: string;
+    createdAt: number;
+    defaultLocale?: Locale;
+    primaryOwnerId?: string;
+    aiThreadSummaries?: boolean;
+    aiConnectors?: boolean;
+    requireAppApproval?: boolean;
+    unfurlLinks?: boolean;
+    mailSentWith?: boolean;
+    features?: WorkspaceFeatures;
+    featureAdminAccess?: FeatureAdminAccess;
+    huddleLinks?: HuddleLinkSettings;
+};
+
+export type WorkspaceBilling = {
+    plan: Plan;
+    status: BillingStatus;
+    interval?: BillingInterval;
+    currency?: BillingCurrency;
+    trialEndsAt?: number;
+    currentPeriodEnd?: number;
+    cancelAtPeriodEnd: boolean;
+    pastDueSince?: number;
+    priceLockUntil?: number;
+    lockedAt?: number;
+    access: BillingAccess;
+    storageAddons: number;
+    limits: BillingLimits;
+    usage: BillingUsage;
+    canManage: boolean;
+    source?: BillingSource;
+    lifetime?: BillingLifetime;
+};
+
+export type WorkspaceFeatures = {
+    chat?: boolean;
+    mail?: boolean;
+    calendar?: boolean;
+    contacts?: boolean;
+    docs?: boolean;
+    huddles?: boolean;
+};
+
+export type WorkspaceResponse = {
+    workspace: Workspace;
+};
+
+export type WorkspaceSetup = {
+    path: SetupPath;
+    tools?: Array<SetupTool>;
+    sources?: Array<SetupSource>;
+    otherTool?: string;
+    teamSize?: SetupTeamSize;
+    domain?: string;
+    domainMode?: SetupDomainMode;
+    skipped: Array<SetupStepId>;
+    done: Array<SetupStepId>;
+    wizardDoneAt?: number;
+    hiddenAt?: number;
+    remindAt?: number;
+    updatedAt: number;
+} | null;
+
+export type WorkspaceSetupResponse = {
+    setup: WorkspaceSetup;
+    facts?: SetupServerFacts;
+};
+
+export type WriteCellsRequest = {
+    writes: Array<CellWrite>;
+};
+
+export type WriteCellsResponse = {
+    rows: Array<Row>;
+    database: Database;
 };
 
 export type ChatPostMessageData = {
@@ -2461,7 +13239,7 @@ export type OauthV2AccessData = {
 
 export type OauthV2AccessResponses = {
     /**
-     * The bot token, or an error (`invalid_client_id`, `bad_client_secret`, `invalid_code`, `bad_redirect_uri`).
+     * The bot token, or an error (`invalid_client_id`, `bad_client_secret`, `invalid_code`, `bad_redirect_uri`, `invalid_code_verifier`, `invalid_refresh_token`).
      */
     200: OauthV2AccessResponse;
 };
@@ -2563,6 +13341,28 @@ export type AgentWorkspacesResponses = {
 
 export type AgentWorkspacesResponse2 = AgentWorkspacesResponses[keyof AgentWorkspacesResponses];
 
+export type CreateWorkspaceData = {
+    body: CreateWorkspaceRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/workspaces';
+};
+
+export type CreateWorkspaceResponses = {
+    /**
+     * Created workspace
+     */
+    200: CreateWorkspaceResponse;
+};
+
+export type CreateWorkspaceResponse2 = CreateWorkspaceResponses[keyof CreateWorkspaceResponses];
+
 export type AgentBootstrapData = {
     body?: never;
     path: {
@@ -2609,6 +13409,30 @@ export type AgentListChannelsResponses = {
 };
 
 export type AgentListChannelsResponse2 = AgentListChannelsResponses[keyof AgentListChannelsResponses];
+
+export type CreateChannelData = {
+    body: CreateChannelRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels';
+};
+
+export type CreateChannelResponses = {
+    /**
+     * Channel
+     */
+    200: ChannelResponse;
+};
+
+export type CreateChannelResponse = CreateChannelResponses[keyof CreateChannelResponses];
 
 export type AgentListMessagesData = {
     body?: never;
@@ -2885,7 +13709,7 @@ export type AgentSetEventsResponses = {
 export type AgentSetEventsResponse2 = AgentSetEventsResponses[keyof AgentSetEventsResponses];
 
 export type RestHtmlViewUrlData = {
-    body?: never;
+    body?: HtmlViewRequest;
     path: {
         ws: string;
         fileId: string;
@@ -2907,17 +13731,21 @@ export type RestHtmlViewUrlErrors = {
 
 export type RestHtmlViewUrlResponses = {
     /**
-     * As in the full spec
+     * The view URL
      */
-    200: unknown;
+    200: HtmlViewResponse;
 };
+
+export type RestHtmlViewUrlResponse = RestHtmlViewUrlResponses[keyof RestHtmlViewUrlResponses];
 
 export type RestListPagesData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        archived?: '0' | '1' | 'true' | 'false';
+    };
     url: '/v1/w/{ws}/pages';
 };
 
@@ -2934,13 +13762,21 @@ export type RestListPagesErrors = {
 
 export type RestListPagesResponses = {
     /**
-     * As in the full spec
+     * Tree
      */
-    200: unknown;
+    200: ListPagesResponse;
 };
 
+export type RestListPagesResponse = RestListPagesResponses[keyof RestListPagesResponses];
+
 export type RestCreatePageData = {
-    body?: never;
+    body: CreatePageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -2961,17 +13797,22 @@ export type RestCreatePageErrors = {
 
 export type RestCreatePageResponses = {
     /**
-     * As in the full spec
+     * Created (or the original, on replay)
      */
-    200: unknown;
+    200: CreatePageResponse;
 };
+
+export type RestCreatePageResponse = RestCreatePageResponses[keyof RestCreatePageResponses];
 
 export type RestSearchPagesData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        q: string;
+        limit?: number;
+    };
     url: '/v1/w/{ws}/pages/search';
 };
 
@@ -2988,10 +13829,12 @@ export type RestSearchPagesErrors = {
 
 export type RestSearchPagesResponses = {
     /**
-     * As in the full spec
+     * Matches, best first
      */
-    200: unknown;
+    200: SearchPagesResponse;
 };
+
+export type RestSearchPagesResponse = RestSearchPagesResponses[keyof RestSearchPagesResponses];
 
 export type RestDeletePageData = {
     body?: never;
@@ -3016,10 +13859,12 @@ export type RestDeletePageErrors = {
 
 export type RestDeletePageResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeletePageResponse = RestDeletePageResponses[keyof RestDeletePageResponses];
 
 export type RestGetPageData = {
     body?: never;
@@ -3044,13 +13889,21 @@ export type RestGetPageErrors = {
 
 export type RestGetPageResponses = {
     /**
-     * As in the full spec
+     * Page
      */
-    200: unknown;
+    200: GetPageResponse;
 };
 
+export type RestGetPageResponse = RestGetPageResponses[keyof RestGetPageResponses];
+
 export type RestUpdatePageData = {
-    body?: never;
+    body: UpdatePageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3072,13 +13925,21 @@ export type RestUpdatePageErrors = {
 
 export type RestUpdatePageResponses = {
     /**
-     * As in the full spec
+     * Updated page
      */
-    200: unknown;
+    200: PageResponse;
 };
+
+export type RestUpdatePageResponse = RestUpdatePageResponses[keyof RestUpdatePageResponses];
 
 export type RestUnfavoritePageData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3100,13 +13961,21 @@ export type RestUnfavoritePageErrors = {
 
 export type RestUnfavoritePageResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestUnfavoritePageResponse = RestUnfavoritePageResponses[keyof RestUnfavoritePageResponses];
 
 export type RestFavoritePageData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3128,10 +13997,12 @@ export type RestFavoritePageErrors = {
 
 export type RestFavoritePageResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestFavoritePageResponse = RestFavoritePageResponses[keyof RestFavoritePageResponses];
 
 export type RestPageTicketData = {
     body?: never;
@@ -3156,10 +14027,12 @@ export type RestPageTicketErrors = {
 
 export type RestPageTicketResponses = {
     /**
-     * As in the full spec
+     * Ticket
      */
-    200: unknown;
+    200: PageTicketResponse;
 };
+
+export type RestPageTicketResponse = RestPageTicketResponses[keyof RestPageTicketResponses];
 
 export type RestPageSnapshotData = {
     body?: never;
@@ -3184,10 +14057,12 @@ export type RestPageSnapshotErrors = {
 
 export type RestPageSnapshotResponses = {
     /**
-     * As in the full spec
+     * Snapshot
      */
-    200: unknown;
+    200: Blob | File;
 };
+
+export type RestPageSnapshotResponse = RestPageSnapshotResponses[keyof RestPageSnapshotResponses];
 
 export type RestPageConnectData = {
     body?: never;
@@ -3240,13 +14115,15 @@ export type RestPageBlocksErrors = {
 
 export type RestPageBlocksResponses = {
     /**
-     * As in the full spec
+     * Body
      */
-    200: unknown;
+    200: PageBlocksResponse;
 };
 
+export type RestPageBlocksResponse = RestPageBlocksResponses[keyof RestPageBlocksResponses];
+
 export type RestEditPageBlocksData = {
-    body?: never;
+    body: EditPageBlocksRequest;
     path: {
         ws: string;
         pageId: string;
@@ -3268,13 +14145,21 @@ export type RestEditPageBlocksErrors = {
 
 export type RestEditPageBlocksResponses = {
     /**
-     * As in the full spec
+     * Body after the edit
      */
-    200: unknown;
+    200: PageBlocksResponse;
 };
 
+export type RestEditPageBlocksResponse = RestEditPageBlocksResponses[keyof RestEditPageBlocksResponses];
+
 export type RestAddPageHtmlData = {
-    body?: never;
+    body: AddPageHtmlRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3296,13 +14181,21 @@ export type RestAddPageHtmlErrors = {
 
 export type RestAddPageHtmlResponses = {
     /**
-     * As in the full spec
+     * The block and the embed's version
      */
-    200: unknown;
+    200: AddPageHtmlResponse;
 };
 
+export type RestAddPageHtmlResponse = RestAddPageHtmlResponses[keyof RestAddPageHtmlResponses];
+
 export type RestPinPageHtmlVersionData = {
-    body?: never;
+    body: PinPageHtmlVersionRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3325,10 +14218,12 @@ export type RestPinPageHtmlVersionErrors = {
 
 export type RestPinPageHtmlVersionResponses = {
     /**
-     * As in the full spec
+     * The block and the version it shows
      */
-    200: unknown;
+    200: AddPageHtmlResponse;
 };
+
+export type RestPinPageHtmlVersionResponse = RestPinPageHtmlVersionResponses[keyof RestPinPageHtmlVersionResponses];
 
 export type RestPageHtmlVersionsData = {
     body?: never;
@@ -3354,13 +14249,21 @@ export type RestPageHtmlVersionsErrors = {
 
 export type RestPageHtmlVersionsResponses = {
     /**
-     * As in the full spec
+     * Versions
      */
-    200: unknown;
+    200: PageHtmlVersionsResponse;
 };
+
+export type RestPageHtmlVersionsResponse = RestPageHtmlVersionsResponses[keyof RestPageHtmlVersionsResponses];
 
 export type RestRestorePageHtmlData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3383,10 +14286,12 @@ export type RestRestorePageHtmlErrors = {
 
 export type RestRestorePageHtmlResponses = {
     /**
-     * As in the full spec
+     * The block and the version it shows
      */
-    200: unknown;
+    200: AddPageHtmlResponse;
 };
+
+export type RestRestorePageHtmlResponse = RestRestorePageHtmlResponses[keyof RestRestorePageHtmlResponses];
 
 export type RestGetDatabaseData = {
     body?: never;
@@ -3411,13 +14316,21 @@ export type RestGetDatabaseErrors = {
 
 export type RestGetDatabaseResponses = {
     /**
-     * As in the full spec
+     * Database
      */
-    200: unknown;
+    200: GetDatabaseResponse;
 };
 
+export type RestGetDatabaseResponse = RestGetDatabaseResponses[keyof RestGetDatabaseResponses];
+
 export type RestUpdateDatabaseData = {
-    body?: never;
+    body: UpdateDatabaseRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3439,10 +14352,12 @@ export type RestUpdateDatabaseErrors = {
 
 export type RestUpdateDatabaseResponses = {
     /**
-     * As in the full spec
+     * Database
      */
-    200: unknown;
+    200: DatabaseResponse;
 };
+
+export type RestUpdateDatabaseResponse = RestUpdateDatabaseResponses[keyof RestUpdateDatabaseResponses];
 
 export type RestListRowsData = {
     body?: never;
@@ -3450,7 +14365,10 @@ export type RestListRowsData = {
         ws: string;
         databaseId: string;
     };
-    query?: never;
+    query?: {
+        cursor?: string;
+        limit?: number;
+    };
     url: '/v1/w/{ws}/databases/{databaseId}/rows';
 };
 
@@ -3467,13 +14385,21 @@ export type RestListRowsErrors = {
 
 export type RestListRowsResponses = {
     /**
-     * As in the full spec
+     * Page of rows
      */
-    200: unknown;
+    200: ListRowsResponse;
 };
 
+export type RestListRowsResponse = RestListRowsResponses[keyof RestListRowsResponses];
+
 export type RestCreateRowData = {
-    body?: never;
+    body: CreateRowRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3495,13 +14421,21 @@ export type RestCreateRowErrors = {
 
 export type RestCreateRowResponses = {
     /**
-     * As in the full spec
+     * Row
      */
-    200: unknown;
+    200: RowResponse;
 };
+
+export type RestCreateRowResponse = RestCreateRowResponses[keyof RestCreateRowResponses];
 
 export type RestDeleteRowData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         rowId: string;
@@ -3523,13 +14457,21 @@ export type RestDeleteRowErrors = {
 
 export type RestDeleteRowResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteRowResponse = RestDeleteRowResponses[keyof RestDeleteRowResponses];
+
 export type RestUpdateRowData = {
-    body?: never;
+    body: UpdateRowRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         rowId: string;
@@ -3551,13 +14493,58 @@ export type RestUpdateRowErrors = {
 
 export type RestUpdateRowResponses = {
     /**
-     * As in the full spec
+     * Row
      */
-    200: unknown;
+    200: RowResponse;
 };
 
-export type RestCreateViewData = {
+export type RestUpdateRowResponse = RestUpdateRowResponses[keyof RestUpdateRowResponses];
+
+export type RestPressButtonData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        rowId: string;
+        propertyId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/rows/{rowId}/buttons/{propertyId}';
+};
+
+export type RestPressButtonErrors = {
+    /**
+     * `missing_scope` (`details.needed`), or the bot can't see it
+     */
+    403: unknown;
+    /**
+     * `rate_limited`: over 300 requests or 60 writes a minute for this app in this workspace.
+     */
+    429: unknown;
+};
+
+export type RestPressButtonResponses = {
+    /**
+     * The row, the rows added and the links to open
+     */
+    200: PressButtonResponse;
+};
+
+export type RestPressButtonResponse = RestPressButtonResponses[keyof RestPressButtonResponses];
+
+export type RestCreateViewData = {
+    body: CreateViewRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3579,13 +14566,15 @@ export type RestCreateViewErrors = {
 
 export type RestCreateViewResponses = {
     /**
-     * As in the full spec
+     * View
      */
-    200: unknown;
+    200: ViewResponse;
 };
 
+export type RestCreateViewResponse = RestCreateViewResponses[keyof RestCreateViewResponses];
+
 export type RestPreviewFormulaData = {
-    body?: never;
+    body: FormulaPreviewRequest;
     path: {
         ws: string;
         databaseId: string;
@@ -3607,13 +14596,21 @@ export type RestPreviewFormulaErrors = {
 
 export type RestPreviewFormulaResponses = {
     /**
-     * As in the full spec
+     * Preview
      */
-    200: unknown;
+    200: FormulaPreviewResponse;
 };
 
+export type RestPreviewFormulaResponse = RestPreviewFormulaResponses[keyof RestPreviewFormulaResponses];
+
 export type RestWriteCellsData = {
-    body?: never;
+    body: WriteCellsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3635,13 +14632,21 @@ export type RestWriteCellsErrors = {
 
 export type RestWriteCellsResponses = {
     /**
-     * As in the full spec
+     * Written rows and the database
      */
-    200: unknown;
+    200: WriteCellsResponse;
 };
 
+export type RestWriteCellsResponse = RestWriteCellsResponses[keyof RestWriteCellsResponses];
+
 export type RestCreateSummaryRowData = {
-    body?: never;
+    body: CreateSummaryRowRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3663,13 +14668,21 @@ export type RestCreateSummaryRowErrors = {
 
 export type RestCreateSummaryRowResponses = {
     /**
-     * As in the full spec
+     * Summary row
      */
-    200: unknown;
+    200: SummaryRowResponse;
 };
+
+export type RestCreateSummaryRowResponse = RestCreateSummaryRowResponses[keyof RestCreateSummaryRowResponses];
 
 export type RestDeleteSummaryRowData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3692,13 +14705,21 @@ export type RestDeleteSummaryRowErrors = {
 
 export type RestDeleteSummaryRowResponses = {
     /**
-     * As in the full spec
+     * Database
      */
-    200: unknown;
+    200: SummaryRowResponse;
 };
 
+export type RestDeleteSummaryRowResponse = RestDeleteSummaryRowResponses[keyof RestDeleteSummaryRowResponses];
+
 export type RestUpdateSummaryRowData = {
-    body?: never;
+    body: UpdateSummaryRowRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3721,13 +14742,21 @@ export type RestUpdateSummaryRowErrors = {
 
 export type RestUpdateSummaryRowResponses = {
     /**
-     * As in the full spec
+     * Summary row
      */
-    200: unknown;
+    200: SummaryRowResponse;
 };
 
+export type RestUpdateSummaryRowResponse = RestUpdateSummaryRowResponses[keyof RestUpdateSummaryRowResponses];
+
 export type RestSortRowsData = {
-    body?: never;
+    body: SortRowsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3749,13 +14778,21 @@ export type RestSortRowsErrors = {
 
 export type RestSortRowsResponses = {
     /**
-     * As in the full spec
+     * Orders
      */
-    200: unknown;
+    200: ReorderRowsResponse;
 };
 
+export type RestSortRowsResponse = RestSortRowsResponses[keyof RestSortRowsResponses];
+
 export type RestReorderRowsData = {
-    body?: never;
+    body: ReorderRowsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -3777,13 +14814,21 @@ export type RestReorderRowsErrors = {
 
 export type RestReorderRowsResponses = {
     /**
-     * As in the full spec
+     * Orders
      */
-    200: unknown;
+    200: ReorderRowsResponse;
 };
+
+export type RestReorderRowsResponse = RestReorderRowsResponses[keyof RestReorderRowsResponses];
 
 export type RestDeleteViewData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         viewId: string;
@@ -3805,13 +14850,21 @@ export type RestDeleteViewErrors = {
 
 export type RestDeleteViewResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteViewResponse = RestDeleteViewResponses[keyof RestDeleteViewResponses];
+
 export type RestUpdateViewData = {
-    body?: never;
+    body: UpdateViewRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         viewId: string;
@@ -3833,10 +14886,12 @@ export type RestUpdateViewErrors = {
 
 export type RestUpdateViewResponses = {
     /**
-     * As in the full spec
+     * View
      */
-    200: unknown;
+    200: ViewResponse;
 };
+
+export type RestUpdateViewResponse = RestUpdateViewResponses[keyof RestUpdateViewResponses];
 
 export type RestListCommentsData = {
     body?: never;
@@ -3844,7 +14899,9 @@ export type RestListCommentsData = {
         ws: string;
         pageId: string;
     };
-    query?: never;
+    query?: {
+        status?: CommentStatus;
+    };
     url: '/v1/w/{ws}/pages/{pageId}/comments';
 };
 
@@ -3861,13 +14918,21 @@ export type RestListCommentsErrors = {
 
 export type RestListCommentsResponses = {
     /**
-     * As in the full spec
+     * Threads
      */
-    200: unknown;
+    200: ListCommentsResponse;
 };
 
+export type RestListCommentsResponse = RestListCommentsResponses[keyof RestListCommentsResponses];
+
 export type RestCreateCommentData = {
-    body?: never;
+    body: CreateCommentRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -3889,10 +14954,12 @@ export type RestCreateCommentErrors = {
 
 export type RestCreateCommentResponses = {
     /**
-     * As in the full spec
+     * Created (or the original, on replay)
      */
-    200: unknown;
+    200: CommentResponse;
 };
+
+export type RestCreateCommentResponse = RestCreateCommentResponses[keyof RestCreateCommentResponses];
 
 export type RestUnmuteCommentsData = {
     body?: never;
@@ -3917,10 +14984,12 @@ export type RestUnmuteCommentsErrors = {
 
 export type RestUnmuteCommentsResponses = {
     /**
-     * As in the full spec
+     * Unmuted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestUnmuteCommentsResponse = RestUnmuteCommentsResponses[keyof RestUnmuteCommentsResponses];
 
 export type RestMuteCommentsData = {
     body?: never;
@@ -3945,10 +15014,12 @@ export type RestMuteCommentsErrors = {
 
 export type RestMuteCommentsResponses = {
     /**
-     * As in the full spec
+     * Muted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestMuteCommentsResponse = RestMuteCommentsResponses[keyof RestMuteCommentsResponses];
 
 export type RestDeleteCommentData = {
     body?: never;
@@ -3973,13 +15044,15 @@ export type RestDeleteCommentErrors = {
 
 export type RestDeleteCommentResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteCommentResponse = RestDeleteCommentResponses[keyof RestDeleteCommentResponses];
+
 export type RestUpdateCommentData = {
-    body?: never;
+    body: UpdateCommentRequest;
     path: {
         ws: string;
         commentId: string;
@@ -4001,10 +15074,12 @@ export type RestUpdateCommentErrors = {
 
 export type RestUpdateCommentResponses = {
     /**
-     * As in the full spec
+     * Edited
      */
-    200: unknown;
+    200: CommentResponse;
 };
+
+export type RestUpdateCommentResponse = RestUpdateCommentResponses[keyof RestUpdateCommentResponses];
 
 export type RestResolveCommentThreadData = {
     body?: never;
@@ -4029,10 +15104,12 @@ export type RestResolveCommentThreadErrors = {
 
 export type RestResolveCommentThreadResponses = {
     /**
-     * As in the full spec
+     * Resolved
      */
-    200: unknown;
+    200: CommentThreadResponse;
 };
+
+export type RestResolveCommentThreadResponse = RestResolveCommentThreadResponses[keyof RestResolveCommentThreadResponses];
 
 export type RestReopenCommentThreadData = {
     body?: never;
@@ -4057,10 +15134,12 @@ export type RestReopenCommentThreadErrors = {
 
 export type RestReopenCommentThreadResponses = {
     /**
-     * As in the full spec
+     * Reopened
      */
-    200: unknown;
+    200: CommentThreadResponse;
 };
+
+export type RestReopenCommentThreadResponse = RestReopenCommentThreadResponses[keyof RestReopenCommentThreadResponses];
 
 export type RestRemoveCommentReactionData = {
     body?: never;
@@ -4086,10 +15165,12 @@ export type RestRemoveCommentReactionErrors = {
 
 export type RestRemoveCommentReactionResponses = {
     /**
-     * As in the full spec
+     * The thread
      */
-    200: unknown;
+    200: CommentThreadResponse;
 };
+
+export type RestRemoveCommentReactionResponse = RestRemoveCommentReactionResponses[keyof RestRemoveCommentReactionResponses];
 
 export type RestAddCommentReactionData = {
     body?: never;
@@ -4115,10 +15196,12 @@ export type RestAddCommentReactionErrors = {
 
 export type RestAddCommentReactionResponses = {
     /**
-     * As in the full spec
+     * The thread
      */
-    200: unknown;
+    200: CommentThreadResponse;
 };
+
+export type RestAddCommentReactionResponse = RestAddCommentReactionResponses[keyof RestAddCommentReactionResponses];
 
 export type RestListProjectsData = {
     body?: never;
@@ -4142,13 +15225,21 @@ export type RestListProjectsErrors = {
 
 export type RestListProjectsResponses = {
     /**
-     * As in the full spec
+     * Projects
      */
-    200: unknown;
+    200: ListProjectsResponse;
 };
 
+export type RestListProjectsResponse = RestListProjectsResponses[keyof RestListProjectsResponses];
+
 export type RestCreateProjectData = {
-    body?: never;
+    body: CreateProjectRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -4169,13 +15260,21 @@ export type RestCreateProjectErrors = {
 
 export type RestCreateProjectResponses = {
     /**
-     * As in the full spec
+     * Created pages (the project's page first)
      */
-    200: unknown;
+    200: CreatePageResponse;
 };
 
+export type RestCreateProjectResponse = RestCreateProjectResponses[keyof RestCreateProjectResponses];
+
 export type RestSetProjectData = {
-    body?: never;
+    body: SetProjectRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4197,13 +15296,21 @@ export type RestSetProjectErrors = {
 
 export type RestSetProjectResponses = {
     /**
-     * As in the full spec
+     * The project's page
      */
-    200: unknown;
+    200: PageResponse;
 };
+
+export type RestSetProjectResponse = RestSetProjectResponses[keyof RestSetProjectResponses];
 
 export type RestLeaveProjectData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4225,13 +15332,21 @@ export type RestLeaveProjectErrors = {
 
 export type RestLeaveProjectResponses = {
     /**
-     * As in the full spec
+     * Left
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestLeaveProjectResponse = RestLeaveProjectResponses[keyof RestLeaveProjectResponses];
 
 export type RestJoinProjectData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4253,10 +15368,12 @@ export type RestJoinProjectErrors = {
 
 export type RestJoinProjectResponses = {
     /**
-     * As in the full spec
+     * The project's page
      */
-    200: unknown;
+    200: PageResponse;
 };
+
+export type RestJoinProjectResponse = RestJoinProjectResponses[keyof RestJoinProjectResponses];
 
 export type RestProjectHomeData = {
     body?: never;
@@ -4264,7 +15381,9 @@ export type RestProjectHomeData = {
         ws: string;
         pageId: string;
     };
-    query?: never;
+    query?: {
+        scope?: ProjectTaskScope;
+    };
     url: '/v1/w/{ws}/projects/{pageId}/home';
 };
 
@@ -4281,13 +15400,21 @@ export type RestProjectHomeErrors = {
 
 export type RestProjectHomeResponses = {
     /**
-     * As in the full spec
+     * Tasks and recent changes
      */
-    200: unknown;
+    200: ProjectHomeResponse;
 };
+
+export type RestProjectHomeResponse = RestProjectHomeResponses[keyof RestProjectHomeResponses];
 
 export type RestUnpinProjectPageData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4310,13 +15437,21 @@ export type RestUnpinProjectPageErrors = {
 
 export type RestUnpinProjectPageResponses = {
     /**
-     * As in the full spec
+     * The project's page
      */
-    200: unknown;
+    200: PageResponse;
 };
 
+export type RestUnpinProjectPageResponse = RestUnpinProjectPageResponses[keyof RestUnpinProjectPageResponses];
+
 export type RestPinProjectPageData = {
-    body?: never;
+    body: PinProjectPageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4339,13 +15474,21 @@ export type RestPinProjectPageErrors = {
 
 export type RestPinProjectPageResponses = {
     /**
-     * As in the full spec
+     * The project's page
      */
-    200: unknown;
+    200: PageResponse;
 };
 
+export type RestPinProjectPageResponse = RestPinProjectPageResponses[keyof RestPinProjectPageResponses];
+
 export type RestSaveAsTemplateData = {
-    body?: never;
+    body: SaveAsTemplateRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4367,13 +15510,21 @@ export type RestSaveAsTemplateErrors = {
 
 export type RestSaveAsTemplateResponses = {
     /**
-     * As in the full spec
+     * The saved template
      */
-    200: unknown;
+    200: TemplateResponse;
 };
 
+export type RestSaveAsTemplateResponse = RestSaveAsTemplateResponses[keyof RestSaveAsTemplateResponses];
+
 export type RestDuplicatePageData = {
-    body?: never;
+    body: DuplicatePageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4395,13 +15546,21 @@ export type RestDuplicatePageErrors = {
 
 export type RestDuplicatePageResponses = {
     /**
-     * As in the full spec
+     * The copy
      */
-    200: unknown;
+    200: CreatePageResponse;
 };
 
+export type RestDuplicatePageResponse = RestDuplicatePageResponses[keyof RestDuplicatePageResponses];
+
 export type RestCreateRowTemplateData = {
-    body?: never;
+    body: CreateRowTemplateRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         databaseId: string;
@@ -4423,13 +15582,21 @@ export type RestCreateRowTemplateErrors = {
 
 export type RestCreateRowTemplateResponses = {
     /**
-     * As in the full spec
+     * The row template
      */
-    200: unknown;
+    200: RowTemplateResponse;
 };
+
+export type RestCreateRowTemplateResponse = RestCreateRowTemplateResponses[keyof RestCreateRowTemplateResponses];
 
 export type RestDeleteRowTemplateData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         templateId: string;
@@ -4451,13 +15618,21 @@ export type RestDeleteRowTemplateErrors = {
 
 export type RestDeleteRowTemplateResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteRowTemplateResponse = RestDeleteRowTemplateResponses[keyof RestDeleteRowTemplateResponses];
+
 export type RestUpdateRowTemplateData = {
-    body?: never;
+    body: UpdateRowTemplateRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         templateId: string;
@@ -4479,10 +15654,12 @@ export type RestUpdateRowTemplateErrors = {
 
 export type RestUpdateRowTemplateResponses = {
     /**
-     * As in the full spec
+     * The row template
      */
-    200: unknown;
+    200: RowTemplateResponse;
 };
+
+export type RestUpdateRowTemplateResponse = RestUpdateRowTemplateResponses[keyof RestUpdateRowTemplateResponses];
 
 export type RestPageSharingData = {
     body?: never;
@@ -4507,13 +15684,21 @@ export type RestPageSharingErrors = {
 
 export type RestPageSharingResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
+
+export type RestPageSharingResponse = RestPageSharingResponses[keyof RestPageSharingResponses];
 
 export type RestRemovePagePermissionData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4536,13 +15721,21 @@ export type RestRemovePagePermissionErrors = {
 
 export type RestRemovePagePermissionResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
 
+export type RestRemovePagePermissionResponse = RestRemovePagePermissionResponses[keyof RestRemovePagePermissionResponses];
+
 export type RestSetPagePermissionData = {
-    body?: never;
+    body: SetPagePermissionRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4565,13 +15758,21 @@ export type RestSetPagePermissionErrors = {
 
 export type RestSetPagePermissionResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
 
+export type RestSetPagePermissionResponse = RestSetPagePermissionResponses[keyof RestSetPagePermissionResponses];
+
 export type RestSetGeneralAccessData = {
-    body?: never;
+    body: SetGeneralAccessRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4593,13 +15794,21 @@ export type RestSetGeneralAccessErrors = {
 
 export type RestSetGeneralAccessResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
 
+export type RestSetGeneralAccessResponse = RestSetGeneralAccessResponses[keyof RestSetGeneralAccessResponses];
+
 export type RestInvitePageGuestData = {
-    body?: never;
+    body: InvitePageGuestRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4621,13 +15830,21 @@ export type RestInvitePageGuestErrors = {
 
 export type RestInvitePageGuestResponses = {
     /**
-     * As in the full spec
+     * Guest + sign-in link + sharing
      */
-    200: unknown;
+    200: InvitePageGuestResponse;
 };
+
+export type RestInvitePageGuestResponse = RestInvitePageGuestResponses[keyof RestInvitePageGuestResponses];
 
 export type RestUnpublishPageData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4649,13 +15866,21 @@ export type RestUnpublishPageErrors = {
 
 export type RestUnpublishPageResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
 
+export type RestUnpublishPageResponse = RestUnpublishPageResponses[keyof RestUnpublishPageResponses];
+
 export type RestPublishPageData = {
-    body?: never;
+    body: PublishPageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -4677,10 +15902,12 @@ export type RestPublishPageErrors = {
 
 export type RestPublishPageResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: PageSharingResponse;
 };
+
+export type RestPublishPageResponse = RestPublishPageResponses[keyof RestPublishPageResponses];
 
 export type RestFileSharingData = {
     body?: never;
@@ -4705,13 +15932,21 @@ export type RestFileSharingErrors = {
 
 export type RestFileSharingResponses = {
     /**
-     * As in the full spec
+     * File sharing
      */
-    200: unknown;
+    200: FileSharingResponse;
 };
+
+export type RestFileSharingResponse = RestFileSharingResponses[keyof RestFileSharingResponses];
 
 export type RestRevokeFileLinkData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         fileId: string;
@@ -4733,13 +15968,21 @@ export type RestRevokeFileLinkErrors = {
 
 export type RestRevokeFileLinkResponses = {
     /**
-     * As in the full spec
+     * File sharing
      */
-    200: unknown;
+    200: FileSharingResponse;
 };
 
+export type RestRevokeFileLinkResponse = RestRevokeFileLinkResponses[keyof RestRevokeFileLinkResponses];
+
 export type RestCreateFileLinkData = {
-    body?: never;
+    body: CreateFileLinkRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         fileId: string;
@@ -4761,13 +16004,21 @@ export type RestCreateFileLinkErrors = {
 
 export type RestCreateFileLinkResponses = {
     /**
-     * As in the full spec
+     * File sharing
      */
-    200: unknown;
+    200: FileSharingResponse;
 };
 
+export type RestCreateFileLinkResponse = RestCreateFileLinkResponses[keyof RestCreateFileLinkResponses];
+
 export type RestShareFileData = {
-    body?: never;
+    body: ShareFileRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         fileId: string;
@@ -4789,13 +16040,21 @@ export type RestShareFileErrors = {
 
 export type RestShareFileResponses = {
     /**
-     * As in the full spec
+     * The message
      */
-    200: unknown;
+    200: MessageResponse;
 };
 
+export type RestShareFileResponse = RestShareFileResponses[keyof RestShareFileResponses];
+
 export type RestCreateUploadData = {
-    body?: never;
+    body: CreateUploadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -4816,10 +16075,12 @@ export type RestCreateUploadErrors = {
 
 export type RestCreateUploadResponses = {
     /**
-     * As in the full spec
+     * Upload
      */
-    200: unknown;
+    200: CreateUploadResponse;
 };
+
+export type RestCreateUploadResponse = RestCreateUploadResponses[keyof RestCreateUploadResponses];
 
 export type RestFileTokenData = {
     body?: never;
@@ -4843,13 +16104,15 @@ export type RestFileTokenErrors = {
 
 export type RestFileTokenResponses = {
     /**
-     * As in the full spec
+     * Token
      */
-    200: unknown;
+    200: FileTokenResponse;
 };
 
+export type RestFileTokenResponse = RestFileTokenResponses[keyof RestFileTokenResponses];
+
 export type RestUploadContentData = {
-    body?: never;
+    body: Blob | File;
     path: {
         ws: string;
         fileId: string;
@@ -4871,17 +16134,19 @@ export type RestUploadContentErrors = {
 
 export type RestUploadContentResponses = {
     /**
-     * As in the full spec
+     * The stored file
      */
-    200: unknown;
+    200: FileResponse;
 };
 
+export type RestUploadContentResponse = RestUploadContentResponses[keyof RestUploadContentResponses];
+
 export type RestUploadPartData = {
-    body?: never;
+    body: Blob | File;
     path: {
         ws: string;
         fileId: string;
-        partNumber: string;
+        partNumber: number | null;
     };
     query?: never;
     url: '/v1/w/{ws}/files/{fileId}/parts/{partNumber}';
@@ -4900,17 +16165,19 @@ export type RestUploadPartErrors = {
 
 export type RestUploadPartResponses = {
     /**
-     * As in the full spec
+     * Stored part
      */
-    200: unknown;
+    200: RestUploadPartResponse;
 };
+
+export type RestUploadPartResponse2 = RestUploadPartResponses[keyof RestUploadPartResponses];
 
 export type RestUploadPartUrlData = {
     body?: never;
     path: {
         ws: string;
         fileId: string;
-        partNumber: string;
+        partNumber: number | null;
     };
     query?: never;
     url: '/v1/w/{ws}/files/{fileId}/parts/{partNumber}/url';
@@ -4929,13 +16196,21 @@ export type RestUploadPartUrlErrors = {
 
 export type RestUploadPartUrlResponses = {
     /**
-     * As in the full spec
+     * Where to PUT the part
      */
-    200: unknown;
+    200: UploadPartUrlResponse;
 };
+
+export type RestUploadPartUrlResponse = RestUploadPartUrlResponses[keyof RestUploadPartUrlResponses];
 
 export type RestCompleteUploadData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         fileId: string;
@@ -4957,10 +16232,12 @@ export type RestCompleteUploadErrors = {
 
 export type RestCompleteUploadResponses = {
     /**
-     * As in the full spec
+     * The stored file
      */
-    200: unknown;
+    200: FileResponse;
 };
+
+export type RestCompleteUploadResponse = RestCompleteUploadResponses[keyof RestCompleteUploadResponses];
 
 export type RestFileThumbData = {
     body?: never;
@@ -4968,7 +16245,12 @@ export type RestFileThumbData = {
         ws: string;
         fileId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * File token (instead of the bearer token)
+         */
+        t?: string;
+    };
     url: '/v1/w/{ws}/files/{fileId}/thumb';
 };
 
@@ -4985,13 +16267,15 @@ export type RestFileThumbErrors = {
 
 export type RestFileThumbResponses = {
     /**
-     * As in the full spec
+     * Image
      */
-    200: unknown;
+    200: Blob | File;
 };
 
+export type RestFileThumbResponse = RestFileThumbResponses[keyof RestFileThumbResponses];
+
 export type RestUploadThumbData = {
-    body?: never;
+    body: Blob | File;
     path: {
         ws: string;
         fileId: string;
@@ -5013,13 +16297,21 @@ export type RestUploadThumbErrors = {
 
 export type RestUploadThumbResponses = {
     /**
-     * As in the full spec
+     * Stored
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestUploadThumbResponse = RestUploadThumbResponses[keyof RestUploadThumbResponses];
 
 export type RestDeleteFileData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         fileId: string;
@@ -5041,10 +16333,12 @@ export type RestDeleteFileErrors = {
 
 export type RestDeleteFileResponses = {
     /**
-     * As in the full spec
+     * Deleted (or already gone)
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteFileResponse = RestDeleteFileResponses[keyof RestDeleteFileResponses];
 
 export type RestFileContentData = {
     body?: never;
@@ -5052,7 +16346,16 @@ export type RestFileContentData = {
         ws: string;
         fileId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * File token (instead of the bearer token)
+         */
+        t?: string;
+        /**
+         * Serve as an attachment
+         */
+        download?: '1';
+    };
     url: '/v1/w/{ws}/files/{fileId}';
 };
 
@@ -5069,10 +16372,16 @@ export type RestFileContentErrors = {
 
 export type RestFileContentResponses = {
     /**
-     * As in the full spec
+     * Content
      */
-    200: unknown;
+    200: Blob | File;
+    /**
+     * Partial content
+     */
+    206: unknown;
 };
+
+export type RestFileContentResponse = RestFileContentResponses[keyof RestFileContentResponses];
 
 export type RestFileInfoData = {
     body?: never;
@@ -5097,10 +16406,12 @@ export type RestFileInfoErrors = {
 
 export type RestFileInfoResponses = {
     /**
-     * As in the full spec
+     * File
      */
-    200: unknown;
+    200: FileInfoResponse;
 };
+
+export type RestFileInfoResponse = RestFileInfoResponses[keyof RestFileInfoResponses];
 
 export type RestCrmOverviewData = {
     body?: never;
@@ -5124,13 +16435,15 @@ export type RestCrmOverviewErrors = {
 
 export type RestCrmOverviewResponses = {
     /**
-     * As in the full spec
+     * Sales
      */
-    200: unknown;
+    200: CrmOverviewResponse;
 };
 
+export type RestCrmOverviewResponse = RestCrmOverviewResponses[keyof RestCrmOverviewResponses];
+
 export type RestCrmSettingsData = {
-    body?: never;
+    body: CrmSettingsRequest;
     path: {
         ws: string;
     };
@@ -5151,10 +16464,12 @@ export type RestCrmSettingsErrors = {
 
 export type RestCrmSettingsResponses = {
     /**
-     * As in the full spec
+     * Sales
      */
-    200: unknown;
+    200: CrmOverviewResponse;
 };
+
+export type RestCrmSettingsResponse = RestCrmSettingsResponses[keyof RestCrmSettingsResponses];
 
 export type RestListPipelinesData = {
     body?: never;
@@ -5178,13 +16493,21 @@ export type RestListPipelinesErrors = {
 
 export type RestListPipelinesResponses = {
     /**
-     * As in the full spec
+     * Pipelines
      */
-    200: unknown;
+    200: ListPipelinesResponse;
 };
 
+export type RestListPipelinesResponse = RestListPipelinesResponses[keyof RestListPipelinesResponses];
+
 export type RestCreatePipelineData = {
-    body?: never;
+    body: CreatePipelineRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -5205,13 +16528,21 @@ export type RestCreatePipelineErrors = {
 
 export type RestCreatePipelineResponses = {
     /**
-     * As in the full spec
+     * The pipeline
      */
-    200: unknown;
+    200: PipelineResponse;
 };
 
+export type RestCreatePipelineResponse = RestCreatePipelineResponses[keyof RestCreatePipelineResponses];
+
 export type RestUpdatePipelineData = {
-    body?: never;
+    body: UpdatePipelineRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -5233,13 +16564,21 @@ export type RestUpdatePipelineErrors = {
 
 export type RestUpdatePipelineResponses = {
     /**
-     * As in the full spec
+     * The pipeline
      */
-    200: unknown;
+    200: UpdatePipelineResponse;
 };
 
+export type RestUpdatePipelineResponse = RestUpdatePipelineResponses[keyof RestUpdatePipelineResponses];
+
 export type RestMoveDealData = {
-    body?: never;
+    body: MoveDealRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         rowId: string;
@@ -5261,10 +16600,12 @@ export type RestMoveDealErrors = {
 
 export type RestMoveDealResponses = {
     /**
-     * As in the full spec
+     * The deal
      */
-    200: unknown;
+    200: RowResponse;
 };
+
+export type RestMoveDealResponse = RestMoveDealResponses[keyof RestMoveDealResponses];
 
 export type RestCompanyStatsData = {
     body?: never;
@@ -5288,10 +16629,12 @@ export type RestCompanyStatsErrors = {
 
 export type RestCompanyStatsResponses = {
     /**
-     * As in the full spec
+     * Per Companies row
      */
-    200: unknown;
+    200: CompanyStatsResponse;
 };
+
+export type RestCompanyStatsResponse = RestCompanyStatsResponses[keyof RestCompanyStatsResponses];
 
 export type RestContactStatsData = {
     body?: never;
@@ -5315,17 +16658,21 @@ export type RestContactStatsErrors = {
 
 export type RestContactStatsResponses = {
     /**
-     * As in the full spec
+     * Per contact
      */
-    200: unknown;
+    200: ContactStatsResponse;
 };
+
+export type RestContactStatsResponse = RestContactStatsResponses[keyof RestContactStatsResponses];
 
 export type RestDeleteCrmTagData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        name: string;
+    };
     url: '/v1/w/{ws}/crm/tags';
 };
 
@@ -5342,10 +16689,12 @@ export type RestDeleteCrmTagErrors = {
 
 export type RestDeleteCrmTagResponses = {
     /**
-     * As in the full spec
+     * Tags
      */
-    200: unknown;
+    200: CrmTagsResponse;
 };
+
+export type RestDeleteCrmTagResponse = RestDeleteCrmTagResponses[keyof RestDeleteCrmTagResponses];
 
 export type RestCrmTagsData = {
     body?: never;
@@ -5369,13 +16718,15 @@ export type RestCrmTagsErrors = {
 
 export type RestCrmTagsResponses = {
     /**
-     * As in the full spec
+     * Tags
      */
-    200: unknown;
+    200: CrmTagsResponse;
 };
 
+export type RestCrmTagsResponse = RestCrmTagsResponses[keyof RestCrmTagsResponses];
+
 export type RestUpdateCrmTagData = {
-    body?: never;
+    body: UpdateTagRequest;
     path: {
         ws: string;
     };
@@ -5396,10 +16747,12 @@ export type RestUpdateCrmTagErrors = {
 
 export type RestUpdateCrmTagResponses = {
     /**
-     * As in the full spec
+     * Tags
      */
-    200: unknown;
+    200: CrmTagsResponse;
 };
+
+export type RestUpdateCrmTagResponse = RestUpdateCrmTagResponses[keyof RestUpdateCrmTagResponses];
 
 export type RestCrmTemplatesData = {
     body?: never;
@@ -5423,10 +16776,12 @@ export type RestCrmTemplatesErrors = {
 
 export type RestCrmTemplatesResponses = {
     /**
-     * As in the full spec
+     * Templates
      */
-    200: unknown;
+    200: CrmTemplatesResponse;
 };
+
+export type RestCrmTemplatesResponse = RestCrmTemplatesResponses[keyof RestCrmTemplatesResponses];
 
 export type RestDeleteCrmTemplateData = {
     body?: never;
@@ -5451,13 +16806,15 @@ export type RestDeleteCrmTemplateErrors = {
 
 export type RestDeleteCrmTemplateResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteCrmTemplateResponse = RestDeleteCrmTemplateResponses[keyof RestDeleteCrmTemplateResponses];
+
 export type RestSavePipelineTemplateData = {
-    body?: never;
+    body: SaveTemplateRequest;
     path: {
         ws: string;
         pageId: string;
@@ -5479,10 +16836,12 @@ export type RestSavePipelineTemplateErrors = {
 
 export type RestSavePipelineTemplateResponses = {
     /**
-     * As in the full spec
+     * The template
      */
-    200: unknown;
+    200: CrmTemplateResponse;
 };
+
+export type RestSavePipelineTemplateResponse = RestSavePipelineTemplateResponses[keyof RestSavePipelineTemplateResponses];
 
 export type RestExportPipelineData = {
     body?: never;
@@ -5507,10 +16866,12 @@ export type RestExportPipelineErrors = {
 
 export type RestExportPipelineResponses = {
     /**
-     * As in the full spec
+     * The file
      */
-    200: unknown;
+    200: PipelineExportResponse;
 };
+
+export type RestExportPipelineResponse = RestExportPipelineResponses[keyof RestExportPipelineResponses];
 
 export type RestDealRolesData = {
     body?: never;
@@ -5535,13 +16896,15 @@ export type RestDealRolesErrors = {
 
 export type RestDealRolesResponses = {
     /**
-     * As in the full spec
+     * By contact
      */
-    200: unknown;
+    200: DealRolesResponse;
 };
 
+export type RestDealRolesResponse = RestDealRolesResponses[keyof RestDealRolesResponses];
+
 export type RestSetDealRoleData = {
-    body?: never;
+    body: SetDealRoleRequest;
     path: {
         ws: string;
         rowId: string;
@@ -5564,10 +16927,12 @@ export type RestSetDealRoleErrors = {
 
 export type RestSetDealRoleResponses = {
     /**
-     * As in the full spec
+     * By contact
      */
-    200: unknown;
+    200: DealRolesResponse;
 };
+
+export type RestSetDealRoleResponse = RestSetDealRoleResponses[keyof RestSetDealRoleResponses];
 
 export type RestContactRolesData = {
     body?: never;
@@ -5592,10 +16957,12 @@ export type RestContactRolesErrors = {
 
 export type RestContactRolesResponses = {
     /**
-     * As in the full spec
+     * Roles
      */
-    200: unknown;
+    200: ContactRolesResponse;
 };
+
+export type RestContactRolesResponse = RestContactRolesResponses[keyof RestContactRolesResponses];
 
 export type RestContactContextData = {
     body?: never;
@@ -5620,10 +16987,12 @@ export type RestContactContextErrors = {
 
 export type RestContactContextResponses = {
     /**
-     * As in the full spec
+     * The card
      */
-    200: unknown;
+    200: MailContextResponse;
 };
+
+export type RestContactContextResponse = RestContactContextResponses[keyof RestContactContextResponses];
 
 export type RestPipelineCardsData = {
     body?: never;
@@ -5648,17 +17017,29 @@ export type RestPipelineCardsErrors = {
 
 export type RestPipelineCardsResponses = {
     /**
-     * As in the full spec
+     * Per deal
      */
-    200: unknown;
+    200: PipelineCardsResponse;
 };
+
+export type RestPipelineCardsResponse = RestPipelineCardsResponses[keyof RestPipelineCardsResponses];
 
 export type RestListActivitiesData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        dealId?: string;
+        pipelineId?: string;
+        contactId?: string;
+        ownerId?: string;
+        state?: 'open' | 'done' | 'overdue';
+        limit?: number;
+        kind?: ActivityKind;
+        scope?: 'all';
+        cursor?: number | null;
+    };
     url: '/v1/w/{ws}/crm/activities';
 };
 
@@ -5675,13 +17056,21 @@ export type RestListActivitiesErrors = {
 
 export type RestListActivitiesResponses = {
     /**
-     * As in the full spec
+     * Activities
      */
-    200: unknown;
+    200: ListActivitiesResponse;
 };
 
+export type RestListActivitiesResponse = RestListActivitiesResponses[keyof RestListActivitiesResponses];
+
 export type RestCreateActivityData = {
-    body?: never;
+    body: CreateActivityRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -5702,13 +17091,21 @@ export type RestCreateActivityErrors = {
 
 export type RestCreateActivityResponses = {
     /**
-     * As in the full spec
+     * The activity
      */
-    200: unknown;
+    200: ActivityResponse;
 };
+
+export type RestCreateActivityResponse = RestCreateActivityResponses[keyof RestCreateActivityResponses];
 
 export type RestDeleteActivityData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         activityId: string;
@@ -5730,13 +17127,21 @@ export type RestDeleteActivityErrors = {
 
 export type RestDeleteActivityResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteActivityResponse = RestDeleteActivityResponses[keyof RestDeleteActivityResponses];
+
 export type RestUpdateActivityData = {
-    body?: never;
+    body: UpdateActivityRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         activityId: string;
@@ -5758,13 +17163,15 @@ export type RestUpdateActivityErrors = {
 
 export type RestUpdateActivityResponses = {
     /**
-     * As in the full spec
+     * The activity
      */
-    200: unknown;
+    200: ActivityResponse;
 };
 
+export type RestUpdateActivityResponse = RestUpdateActivityResponses[keyof RestUpdateActivityResponses];
+
 export type RestUpdateCrmContactData = {
-    body?: never;
+    body: CrmContactRequest;
     path: {
         ws: string;
         contactId: string;
@@ -5786,13 +17193,21 @@ export type RestUpdateCrmContactErrors = {
 
 export type RestUpdateCrmContactResponses = {
     /**
-     * As in the full spec
+     * The contact
      */
-    200: unknown;
+    200: MailContact;
 };
 
+export type RestUpdateCrmContactResponse = RestUpdateCrmContactResponses[keyof RestUpdateCrmContactResponses];
+
 export type RestMergeCrmContactsData = {
-    body?: never;
+    body: MergeContactsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         contactId: string;
@@ -5814,10 +17229,12 @@ export type RestMergeCrmContactsErrors = {
 
 export type RestMergeCrmContactsResponses = {
     /**
-     * As in the full spec
+     * The kept contact
      */
-    200: unknown;
+    200: MailContact;
 };
+
+export type RestMergeCrmContactsResponse = RestMergeCrmContactsResponses[keyof RestMergeCrmContactsResponses];
 
 export type RestAnonymizeCrmContactData = {
     body?: never;
@@ -5842,17 +17259,22 @@ export type RestAnonymizeCrmContactErrors = {
 
 export type RestAnonymizeCrmContactResponses = {
     /**
-     * As in the full spec
+     * The contact
      */
-    200: unknown;
+    200: MailContact;
 };
+
+export type RestAnonymizeCrmContactResponse = RestAnonymizeCrmContactResponses[keyof RestAnonymizeCrmContactResponses];
 
 export type RestClosingDealsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        from: string;
+        to: string;
+    };
     url: '/v1/w/{ws}/crm/closing';
 };
 
@@ -5869,13 +17291,15 @@ export type RestClosingDealsErrors = {
 
 export type RestClosingDealsResponses = {
     /**
-     * As in the full spec
+     * Deals
      */
-    200: unknown;
+    200: ClosingDealsResponse;
 };
 
+export type RestClosingDealsResponse = RestClosingDealsResponses[keyof RestClosingDealsResponses];
+
 export type RestLinkDealMeetingData = {
-    body?: never;
+    body: LinkDealMeetingRequest;
     path: {
         ws: string;
         rowId: string;
@@ -5897,13 +17321,15 @@ export type RestLinkDealMeetingErrors = {
 
 export type RestLinkDealMeetingResponses = {
     /**
-     * As in the full spec
+     * The meeting activity
      */
-    200: unknown;
+    200: ActivityResponse;
 };
 
+export type RestLinkDealMeetingResponse = RestLinkDealMeetingResponses[keyof RestLinkDealMeetingResponses];
+
 export type RestCheckCrmImportData = {
-    body?: never;
+    body: CrmImportRequest;
     path: {
         ws: string;
     };
@@ -5924,13 +17350,21 @@ export type RestCheckCrmImportErrors = {
 
 export type RestCheckCrmImportResponses = {
     /**
-     * As in the full spec
+     * What the import would do
      */
-    200: unknown;
+    200: CrmImportCheckResponse;
 };
 
+export type RestCheckCrmImportResponse = RestCheckCrmImportResponses[keyof RestCheckCrmImportResponses];
+
 export type RestStartCrmImportData = {
-    body?: never;
+    body: CrmImportRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -5951,10 +17385,12 @@ export type RestStartCrmImportErrors = {
 
 export type RestStartCrmImportResponses = {
     /**
-     * As in the full spec
+     * The import
      */
-    200: unknown;
+    200: CrmImportJobResponse;
 };
+
+export type RestStartCrmImportResponse = RestStartCrmImportResponses[keyof RestStartCrmImportResponses];
 
 export type RestCrmImportData = {
     body?: never;
@@ -5979,10 +17415,12 @@ export type RestCrmImportErrors = {
 
 export type RestCrmImportResponses = {
     /**
-     * As in the full spec
+     * The import
      */
-    200: unknown;
+    200: CrmImportJobResponse;
 };
+
+export type RestCrmImportResponse = RestCrmImportResponses[keyof RestCrmImportResponses];
 
 export type RestLeadSourcesData = {
     body?: never;
@@ -6006,13 +17444,15 @@ export type RestLeadSourcesErrors = {
 
 export type RestLeadSourcesResponses = {
     /**
-     * As in the full spec
+     * Sources of the pipelines I manage
      */
-    200: unknown;
+    200: LeadSourcesResponse;
 };
 
+export type RestLeadSourcesResponse = RestLeadSourcesResponses[keyof RestLeadSourcesResponses];
+
 export type RestCreateLeadSourceData = {
-    body?: never;
+    body: CreateLeadSourceRequest;
     path: {
         ws: string;
     };
@@ -6033,10 +17473,12 @@ export type RestCreateLeadSourceErrors = {
 
 export type RestCreateLeadSourceResponses = {
     /**
-     * As in the full spec
+     * The source, with its URL this once
      */
-    200: unknown;
+    200: LeadSourceResponse;
 };
+
+export type RestCreateLeadSourceResponse = RestCreateLeadSourceResponses[keyof RestCreateLeadSourceResponses];
 
 export type RestDeleteLeadSourceData = {
     body?: never;
@@ -6061,13 +17503,15 @@ export type RestDeleteLeadSourceErrors = {
 
 export type RestDeleteLeadSourceResponses = {
     /**
-     * As in the full spec
+     * Deleted, with its log
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteLeadSourceResponse = RestDeleteLeadSourceResponses[keyof RestDeleteLeadSourceResponses];
+
 export type RestUpdateLeadSourceData = {
-    body?: never;
+    body: UpdateLeadSourceRequest;
     path: {
         ws: string;
         sourceId: string;
@@ -6089,10 +17533,12 @@ export type RestUpdateLeadSourceErrors = {
 
 export type RestUpdateLeadSourceResponses = {
     /**
-     * As in the full spec
+     * The source
      */
-    200: unknown;
+    200: LeadSourceResponse;
 };
+
+export type RestUpdateLeadSourceResponse = RestUpdateLeadSourceResponses[keyof RestUpdateLeadSourceResponses];
 
 export type RestRevokeLeadSecretData = {
     body?: never;
@@ -6117,10 +17563,12 @@ export type RestRevokeLeadSecretErrors = {
 
 export type RestRevokeLeadSecretResponses = {
     /**
-     * As in the full spec
+     * The source, without a URL
      */
-    200: unknown;
+    200: LeadSourceResponse;
 };
+
+export type RestRevokeLeadSecretResponse = RestRevokeLeadSecretResponses[keyof RestRevokeLeadSecretResponses];
 
 export type RestRotateLeadSecretData = {
     body?: never;
@@ -6145,10 +17593,12 @@ export type RestRotateLeadSecretErrors = {
 
 export type RestRotateLeadSecretResponses = {
     /**
-     * As in the full spec
+     * The source, with its new URL this once
      */
-    200: unknown;
+    200: LeadSourceResponse;
 };
+
+export type RestRotateLeadSecretResponse = RestRotateLeadSecretResponses[keyof RestRotateLeadSecretResponses];
 
 export type RestLeadCapturesData = {
     body?: never;
@@ -6173,13 +17623,15 @@ export type RestLeadCapturesErrors = {
 
 export type RestLeadCapturesResponses = {
     /**
-     * As in the full spec
+     * The newest captures
      */
-    200: unknown;
+    200: LeadCapturesResponse;
 };
 
+export type RestLeadCapturesResponse = RestLeadCapturesResponses[keyof RestLeadCapturesResponses];
+
 export type RestTestLeadSourceData = {
-    body?: never;
+    body: TestLeadRequest;
     path: {
         ws: string;
         sourceId: string;
@@ -6201,10 +17653,12 @@ export type RestTestLeadSourceErrors = {
 
 export type RestTestLeadSourceResponses = {
     /**
-     * As in the full spec
+     * What such a post would do
      */
-    200: unknown;
+    200: LeadPreview;
 };
+
+export type RestTestLeadSourceResponse = RestTestLeadSourceResponses[keyof RestTestLeadSourceResponses];
 
 export type RestSalesHomeData = {
     body?: never;
@@ -6228,13 +17682,15 @@ export type RestSalesHomeErrors = {
 
 export type RestSalesHomeResponses = {
     /**
-     * As in the full spec
+     * Sales home
      */
-    200: unknown;
+    200: SalesHomeResponse;
 };
 
+export type RestSalesHomeResponse = RestSalesHomeResponses[keyof RestSalesHomeResponses];
+
 export type RestSetSalesHomeData = {
-    body?: never;
+    body: SalesHomeRequest;
     path: {
         ws: string;
     };
@@ -6255,13 +17711,15 @@ export type RestSetSalesHomeErrors = {
 
 export type RestSetSalesHomeResponses = {
     /**
-     * As in the full spec
+     * Sales home
      */
-    200: unknown;
+    200: SalesHomeResponse;
 };
 
+export type RestSetSalesHomeResponse = RestSetSalesHomeResponses[keyof RestSetSalesHomeResponses];
+
 export type RestSetPipelineVisibilityData = {
-    body?: never;
+    body: SetPipelineVisibilityRequest;
     path: {
         ws: string;
         pageId: string;
@@ -6283,17 +17741,28 @@ export type RestSetPipelineVisibilityErrors = {
 
 export type RestSetPipelineVisibilityResponses = {
     /**
-     * As in the full spec
+     * The pipeline
      */
-    200: unknown;
+    200: UpdatePipelineResponse;
 };
+
+export type RestSetPipelineVisibilityResponse = RestSetPipelineVisibilityResponses[keyof RestSetPipelineVisibilityResponses];
 
 export type RestListDealsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        pipelineId?: string;
+        stageId?: string;
+        ownerId?: string;
+        outcome?: 'open' | 'won' | 'lost';
+        q?: string;
+        contactId?: string;
+        limit?: number;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/deals';
 };
 
@@ -6310,13 +17779,21 @@ export type RestListDealsErrors = {
 
 export type RestListDealsResponses = {
     /**
-     * As in the full spec
+     * Deals
      */
-    200: unknown;
+    200: ListDealsResponse;
 };
 
+export type RestListDealsResponse = RestListDealsResponses[keyof RestListDealsResponses];
+
 export type RestCreateDealData = {
-    body?: never;
+    body: CreateDealRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -6337,10 +17814,12 @@ export type RestCreateDealErrors = {
 
 export type RestCreateDealResponses = {
     /**
-     * As in the full spec
+     * The deal
      */
-    200: unknown;
+    200: DealResponse;
 };
+
+export type RestCreateDealResponse = RestCreateDealResponses[keyof RestCreateDealResponses];
 
 export type RestGetDealData = {
     body?: never;
@@ -6365,13 +17844,21 @@ export type RestGetDealErrors = {
 
 export type RestGetDealResponses = {
     /**
-     * As in the full spec
+     * The deal
      */
-    200: unknown;
+    200: DealResponse;
 };
 
+export type RestGetDealResponse = RestGetDealResponses[keyof RestGetDealResponses];
+
 export type RestUpdateDealData = {
-    body?: never;
+    body: UpdateDealRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         rowId: string;
@@ -6393,17 +17880,23 @@ export type RestUpdateDealErrors = {
 
 export type RestUpdateDealResponses = {
     /**
-     * As in the full spec
+     * The deal
      */
-    200: unknown;
+    200: DealResponse;
 };
+
+export type RestUpdateDealResponse = RestUpdateDealResponses[keyof RestUpdateDealResponses];
 
 export type RestFindContactsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        q?: string;
+        ids?: string;
+        limit?: number;
+    };
     url: '/v1/w/{ws}/crm/contacts';
 };
 
@@ -6420,10 +17913,12 @@ export type RestFindContactsErrors = {
 
 export type RestFindContactsResponses = {
     /**
-     * As in the full spec
+     * Contacts
      */
-    200: unknown;
+    200: FindContactsResponse;
 };
+
+export type RestFindContactsResponse = RestFindContactsResponses[keyof RestFindContactsResponses];
 
 export type RestListSequencesData = {
     body?: never;
@@ -6447,13 +17942,21 @@ export type RestListSequencesErrors = {
 
 export type RestListSequencesResponses = {
     /**
-     * As in the full spec
+     * Sequences
      */
-    200: unknown;
+    200: ListSequencesResponse;
 };
 
+export type RestListSequencesResponse = RestListSequencesResponses[keyof RestListSequencesResponses];
+
 export type RestCreateSequenceData = {
-    body?: never;
+    body: CreateSequenceRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -6474,13 +17977,15 @@ export type RestCreateSequenceErrors = {
 
 export type RestCreateSequenceResponses = {
     /**
-     * As in the full spec
+     * The sequence
      */
-    200: unknown;
+    200: SequenceResponse;
 };
 
+export type RestCreateSequenceResponse = RestCreateSequenceResponses[keyof RestCreateSequenceResponses];
+
 export type RestSetSequencesOnData = {
-    body?: never;
+    body: SequencesSettingsRequest;
     path: {
         ws: string;
     };
@@ -6501,10 +18006,12 @@ export type RestSetSequencesOnErrors = {
 
 export type RestSetSequencesOnResponses = {
     /**
-     * As in the full spec
+     * Sequences
      */
-    200: unknown;
+    200: ListSequencesResponse;
 };
+
+export type RestSetSequencesOnResponse = RestSetSequencesOnResponses[keyof RestSetSequencesOnResponses];
 
 export type RestGetSequenceData = {
     body?: never;
@@ -6529,13 +18036,15 @@ export type RestGetSequenceErrors = {
 
 export type RestGetSequenceResponses = {
     /**
-     * As in the full spec
+     * The sequence
      */
-    200: unknown;
+    200: SequenceResponse;
 };
 
+export type RestGetSequenceResponse = RestGetSequenceResponses[keyof RestGetSequenceResponses];
+
 export type RestUpdateSequenceData = {
-    body?: never;
+    body: UpdateSequenceRequest;
     path: {
         ws: string;
         sequenceId: string;
@@ -6557,13 +18066,15 @@ export type RestUpdateSequenceErrors = {
 
 export type RestUpdateSequenceResponses = {
     /**
-     * As in the full spec
+     * The sequence
      */
-    200: unknown;
+    200: SequenceResponse;
 };
 
+export type RestUpdateSequenceResponse = RestUpdateSequenceResponses[keyof RestUpdateSequenceResponses];
+
 export type RestSetSequenceStatusData = {
-    body?: never;
+    body: SequenceStatusRequest;
     path: {
         ws: string;
         sequenceId: string;
@@ -6585,10 +18096,12 @@ export type RestSetSequenceStatusErrors = {
 
 export type RestSetSequenceStatusResponses = {
     /**
-     * As in the full spec
+     * The sequence
      */
-    200: unknown;
+    200: SequenceResponse;
 };
+
+export type RestSetSequenceStatusResponse = RestSetSequenceStatusResponses[keyof RestSetSequenceStatusResponses];
 
 export type RestListEnrolmentsData = {
     body?: never;
@@ -6596,7 +18109,11 @@ export type RestListEnrolmentsData = {
         ws: string;
         sequenceId: string;
     };
-    query?: never;
+    query?: {
+        state?: EnrolmentState;
+        limit?: number;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/sequences/{sequenceId}/enrolments';
 };
 
@@ -6613,13 +18130,21 @@ export type RestListEnrolmentsErrors = {
 
 export type RestListEnrolmentsResponses = {
     /**
-     * As in the full spec
+     * People
      */
-    200: unknown;
+    200: ListEnrolmentsResponse;
 };
 
+export type RestListEnrolmentsResponse = RestListEnrolmentsResponses[keyof RestListEnrolmentsResponses];
+
 export type RestEnrolInSequenceData = {
-    body?: never;
+    body: EnrolRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         sequenceId: string;
@@ -6641,10 +18166,12 @@ export type RestEnrolInSequenceErrors = {
 
 export type RestEnrolInSequenceResponses = {
     /**
-     * As in the full spec
+     * How many, and who was left out
      */
-    200: unknown;
+    200: EnrolResponse;
 };
+
+export type RestEnrolInSequenceResponse = RestEnrolInSequenceResponses[keyof RestEnrolInSequenceResponses];
 
 export type RestStopEnrolmentData = {
     body?: never;
@@ -6670,10 +18197,12 @@ export type RestStopEnrolmentErrors = {
 
 export type RestStopEnrolmentResponses = {
     /**
-     * As in the full spec
+     * The sequence
      */
-    200: unknown;
+    200: SequenceResponse;
 };
+
+export type RestStopEnrolmentResponse = RestStopEnrolmentResponses[keyof RestStopEnrolmentResponses];
 
 export type RestListSequenceEventsData = {
     body?: never;
@@ -6681,7 +18210,10 @@ export type RestListSequenceEventsData = {
         ws: string;
         sequenceId: string;
     };
-    query?: never;
+    query?: {
+        limit?: number;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/sequences/{sequenceId}/events';
 };
 
@@ -6698,10 +18230,12 @@ export type RestListSequenceEventsErrors = {
 
 export type RestListSequenceEventsResponses = {
     /**
-     * As in the full spec
+     * Events
      */
-    200: unknown;
+    200: ListSequenceEventsResponse;
 };
+
+export type RestListSequenceEventsResponse = RestListSequenceEventsResponses[keyof RestListSequenceEventsResponses];
 
 export type RestGetInboxData = {
     body?: never;
@@ -6725,13 +18259,15 @@ export type RestGetInboxErrors = {
 
 export type RestGetInboxResponses = {
     /**
-     * As in the full spec
+     * The inbox
      */
-    200: unknown;
+    200: InboxOverview;
 };
 
+export type RestGetInboxResponse = RestGetInboxResponses[keyof RestGetInboxResponses];
+
 export type RestSetInboxOnData = {
-    body?: never;
+    body: InboxSettingsRequest;
     path: {
         ws: string;
     };
@@ -6752,17 +18288,29 @@ export type RestSetInboxOnErrors = {
 
 export type RestSetInboxOnResponses = {
     /**
-     * As in the full spec
+     * The inbox
      */
-    200: unknown;
+    200: InboxOverview;
 };
+
+export type RestSetInboxOnResponse = RestSetInboxOnResponses[keyof RestSetInboxOnResponses];
 
 export type RestListConversationsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        box?: InboxBox;
+        status?: ConversationStatus;
+        channelId?: string;
+        contactId?: string;
+        dealId?: string;
+        tag?: string;
+        assigneeId?: string;
+        limit?: number;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/conversations';
 };
 
@@ -6779,13 +18327,15 @@ export type RestListConversationsErrors = {
 
 export type RestListConversationsResponses = {
     /**
-     * As in the full spec
+     * Conversations
      */
-    200: unknown;
+    200: ListConversationsResponse;
 };
 
+export type RestListConversationsResponse = RestListConversationsResponses[keyof RestListConversationsResponses];
+
 export type RestBulkConversationsData = {
-    body?: never;
+    body: BulkConversationsRequest;
     path: {
         ws: string;
     };
@@ -6806,17 +18356,22 @@ export type RestBulkConversationsErrors = {
 
 export type RestBulkConversationsResponses = {
     /**
-     * As in the full spec
+     * What changed
      */
-    200: unknown;
+    200: BulkConversationsResponse;
 };
+
+export type RestBulkConversationsResponse = RestBulkConversationsResponses[keyof RestBulkConversationsResponses];
 
 export type RestSearchConversationsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        q: string;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/search';
 };
 
@@ -6833,10 +18388,12 @@ export type RestSearchConversationsErrors = {
 
 export type RestSearchConversationsResponses = {
     /**
-     * As in the full spec
+     * Hits
      */
-    200: unknown;
+    200: SearchConversationsResponse;
 };
+
+export type RestSearchConversationsResponse = RestSearchConversationsResponses[keyof RestSearchConversationsResponses];
 
 export type RestDeleteConversationData = {
     body?: never;
@@ -6861,10 +18418,12 @@ export type RestDeleteConversationErrors = {
 
 export type RestDeleteConversationResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteConversationResponse = RestDeleteConversationResponses[keyof RestDeleteConversationResponses];
 
 export type RestGetConversationData = {
     body?: never;
@@ -6889,13 +18448,15 @@ export type RestGetConversationErrors = {
 
 export type RestGetConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestGetConversationResponse = RestGetConversationResponses[keyof RestGetConversationResponses];
+
 export type RestUpdateConversationData = {
-    body?: never;
+    body: UpdateConversationRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -6917,10 +18478,12 @@ export type RestUpdateConversationErrors = {
 
 export type RestUpdateConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
+
+export type RestUpdateConversationResponse = RestUpdateConversationResponses[keyof RestUpdateConversationResponses];
 
 export type RestListConversationItemsData = {
     body?: never;
@@ -6928,7 +18491,10 @@ export type RestListConversationItemsData = {
         ws: string;
         conversationId: string;
     };
-    query?: never;
+    query?: {
+        before?: number;
+        limit?: number;
+    };
     url: '/v1/w/{ws}/crm/inbox/conversations/{conversationId}/items';
 };
 
@@ -6945,13 +18511,15 @@ export type RestListConversationItemsErrors = {
 
 export type RestListConversationItemsResponses = {
     /**
-     * As in the full spec
+     * Items
      */
-    200: unknown;
+    200: ListConversationItemsResponse;
 };
 
+export type RestListConversationItemsResponse = RestListConversationItemsResponses[keyof RestListConversationItemsResponses];
+
 export type RestSendConversationItemData = {
-    body?: never;
+    body: SendConversationRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -6973,13 +18541,15 @@ export type RestSendConversationItemErrors = {
 
 export type RestSendConversationItemResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: ConversationItemResponse;
 };
 
+export type RestSendConversationItemResponse = RestSendConversationItemResponses[keyof RestSendConversationItemResponses];
+
 export type RestAssignConversationData = {
-    body?: never;
+    body: AssignConversationRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -7001,13 +18571,15 @@ export type RestAssignConversationErrors = {
 
 export type RestAssignConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestAssignConversationResponse = RestAssignConversationResponses[keyof RestAssignConversationResponses];
+
 export type RestSetConversationStatusData = {
-    body?: never;
+    body: ConversationStatusRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -7029,13 +18601,15 @@ export type RestSetConversationStatusErrors = {
 
 export type RestSetConversationStatusResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestSetConversationStatusResponse = RestSetConversationStatusResponses[keyof RestSetConversationStatusResponses];
+
 export type RestSetConversationParticipantsData = {
-    body?: never;
+    body: ConversationParticipantsRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -7057,13 +18631,15 @@ export type RestSetConversationParticipantsErrors = {
 
 export type RestSetConversationParticipantsResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestSetConversationParticipantsResponse = RestSetConversationParticipantsResponses[keyof RestSetConversationParticipantsResponses];
+
 export type RestReadConversationData = {
-    body?: never;
+    body: ReadConversationRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -7085,13 +18661,15 @@ export type RestReadConversationErrors = {
 
 export type RestReadConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestReadConversationResponse = RestReadConversationResponses[keyof RestReadConversationResponses];
+
 export type RestBlockConversationData = {
-    body?: never;
+    body: BlockConversationRequest;
     path: {
         ws: string;
         conversationId: string;
@@ -7113,17 +18691,19 @@ export type RestBlockConversationErrors = {
 
 export type RestBlockConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation
      */
-    200: unknown;
+    200: ConversationResponse;
 };
 
+export type RestBlockConversationResponse = RestBlockConversationResponses[keyof RestBlockConversationResponses];
+
 export type RestReactConversationItemData = {
-    body?: never;
+    body: ReactConversationRequest;
     path: {
         ws: string;
         conversationId: string;
-        seq: string;
+        seq: number;
     };
     query?: never;
     url: '/v1/w/{ws}/crm/inbox/conversations/{conversationId}/items/{seq}/reactions';
@@ -7142,6 +18722,64 @@ export type RestReactConversationItemErrors = {
 
 export type RestReactConversationItemResponses = {
     /**
+     * The item
+     */
+    200: ConversationItemResponse;
+};
+
+export type RestReactConversationItemResponse = RestReactConversationItemResponses[keyof RestReactConversationItemResponses];
+
+export type RestForwardConversationItemData = {
+    body?: never;
+    path: {
+        ws: string;
+        conversationId: string;
+        seq: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/crm/inbox/conversations/{conversationId}/items/{seq}/forward';
+};
+
+export type RestForwardConversationItemErrors = {
+    /**
+     * `missing_scope` (`details.needed`), or the bot can't see it
+     */
+    403: unknown;
+    /**
+     * `rate_limited`: over 300 requests or 60 writes a minute for this app in this workspace.
+     */
+    429: unknown;
+};
+
+export type RestForwardConversationItemResponses = {
+    /**
+     * As in the full spec
+     */
+    200: unknown;
+};
+
+export type RestForwardTargetsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/crm/inbox/forward-targets';
+};
+
+export type RestForwardTargetsErrors = {
+    /**
+     * `missing_scope` (`details.needed`), or the bot can't see it
+     */
+    403: unknown;
+    /**
+     * `rate_limited`: over 300 requests or 60 writes a minute for this app in this workspace.
+     */
+    429: unknown;
+};
+
+export type RestForwardTargetsResponses = {
+    /**
      * As in the full spec
      */
     200: unknown;
@@ -7152,7 +18790,7 @@ export type RestRetryConversationMediaData = {
     path: {
         ws: string;
         conversationId: string;
-        seq: string;
+        seq: number;
         mediaId: string;
     };
     query?: never;
@@ -7172,17 +18810,21 @@ export type RestRetryConversationMediaErrors = {
 
 export type RestRetryConversationMediaResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: ConversationItemResponse;
 };
+
+export type RestRetryConversationMediaResponse = RestRetryConversationMediaResponses[keyof RestRetryConversationMediaResponses];
 
 export type RestStartConversationChannelsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        contactId: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/start';
 };
 
@@ -7199,13 +18841,15 @@ export type RestStartConversationChannelsErrors = {
 
 export type RestStartConversationChannelsResponses = {
     /**
-     * As in the full spec
+     * Channels
      */
-    200: unknown;
+    200: StartChannelsResponse;
 };
 
+export type RestStartConversationChannelsResponse = RestStartConversationChannelsResponses[keyof RestStartConversationChannelsResponses];
+
 export type RestStartConversationData = {
-    body?: never;
+    body: StartConversationRequest;
     path: {
         ws: string;
     };
@@ -7226,10 +18870,12 @@ export type RestStartConversationErrors = {
 
 export type RestStartConversationResponses = {
     /**
-     * As in the full spec
+     * The conversation and the message
      */
-    200: unknown;
+    200: StartConversationResponse;
 };
+
+export type RestStartConversationResponse = RestStartConversationResponses[keyof RestStartConversationResponses];
 
 export type RestGetInboxNotifyData = {
     body?: never;
@@ -7253,13 +18899,15 @@ export type RestGetInboxNotifyErrors = {
 
 export type RestGetInboxNotifyResponses = {
     /**
-     * As in the full spec
+     * Mine
      */
-    200: unknown;
+    200: InboxNotifyPrefsResponse;
 };
 
+export type RestGetInboxNotifyResponse = RestGetInboxNotifyResponses[keyof RestGetInboxNotifyResponses];
+
 export type RestSetInboxNotifyData = {
-    body?: never;
+    body: InboxNotifyPrefs;
     path: {
         ws: string;
     };
@@ -7280,10 +18928,12 @@ export type RestSetInboxNotifyErrors = {
 
 export type RestSetInboxNotifyResponses = {
     /**
-     * As in the full spec
+     * Mine
      */
-    200: unknown;
+    200: InboxNotifyPrefsResponse;
 };
+
+export type RestSetInboxNotifyResponse = RestSetInboxNotifyResponses[keyof RestSetInboxNotifyResponses];
 
 export type RestListSavedRepliesData = {
     body?: never;
@@ -7307,13 +18957,15 @@ export type RestListSavedRepliesErrors = {
 
 export type RestListSavedRepliesResponses = {
     /**
-     * As in the full spec
+     * Saved replies
      */
-    200: unknown;
+    200: SavedRepliesResponse;
 };
 
+export type RestListSavedRepliesResponse = RestListSavedRepliesResponses[keyof RestListSavedRepliesResponses];
+
 export type RestCreateSavedReplyData = {
-    body?: never;
+    body: CreateSavedReplyRequest;
     path: {
         ws: string;
     };
@@ -7334,10 +18986,12 @@ export type RestCreateSavedReplyErrors = {
 
 export type RestCreateSavedReplyResponses = {
     /**
-     * As in the full spec
+     * The reply
      */
-    200: unknown;
+    200: SavedReplyResponse;
 };
+
+export type RestCreateSavedReplyResponse = RestCreateSavedReplyResponses[keyof RestCreateSavedReplyResponses];
 
 export type RestDeleteSavedReplyData = {
     body?: never;
@@ -7362,13 +19016,15 @@ export type RestDeleteSavedReplyErrors = {
 
 export type RestDeleteSavedReplyResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteSavedReplyResponse = RestDeleteSavedReplyResponses[keyof RestDeleteSavedReplyResponses];
+
 export type RestUpdateSavedReplyData = {
-    body?: never;
+    body: UpdateSavedReplyRequest;
     path: {
         ws: string;
         replyId: string;
@@ -7390,10 +19046,12 @@ export type RestUpdateSavedReplyErrors = {
 
 export type RestUpdateSavedReplyResponses = {
     /**
-     * As in the full spec
+     * The reply
      */
-    200: unknown;
+    200: SavedReplyResponse;
 };
+
+export type RestUpdateSavedReplyResponse = RestUpdateSavedReplyResponses[keyof RestUpdateSavedReplyResponses];
 
 export type RestListInboxChannelsData = {
     body?: never;
@@ -7417,13 +19075,15 @@ export type RestListInboxChannelsErrors = {
 
 export type RestListInboxChannelsResponses = {
     /**
-     * As in the full spec
+     * Channels
      */
-    200: unknown;
+    200: InboxChannelsResponse;
 };
 
+export type RestListInboxChannelsResponse = RestListInboxChannelsResponses[keyof RestListInboxChannelsResponses];
+
 export type RestCreateInboxChannelData = {
-    body?: never;
+    body: CreateInboxChannelRequest;
     path: {
         ws: string;
     };
@@ -7444,10 +19104,12 @@ export type RestCreateInboxChannelErrors = {
 
 export type RestCreateInboxChannelResponses = {
     /**
-     * As in the full spec
+     * The channel
      */
-    200: unknown;
+    200: InboxChannelResponse;
 };
+
+export type RestCreateInboxChannelResponse = RestCreateInboxChannelResponses[keyof RestCreateInboxChannelResponses];
 
 export type RestDeleteInboxChannelData = {
     body?: never;
@@ -7472,13 +19134,15 @@ export type RestDeleteInboxChannelErrors = {
 
 export type RestDeleteInboxChannelResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteInboxChannelResponse = RestDeleteInboxChannelResponses[keyof RestDeleteInboxChannelResponses];
+
 export type RestUpdateInboxChannelData = {
-    body?: never;
+    body: UpdateInboxChannelRequest;
     path: {
         ws: string;
         channelId: string;
@@ -7500,13 +19164,15 @@ export type RestUpdateInboxChannelErrors = {
 
 export type RestUpdateInboxChannelResponses = {
     /**
-     * As in the full spec
+     * The channel
      */
-    200: unknown;
+    200: InboxChannelResponse;
 };
 
+export type RestUpdateInboxChannelResponse = RestUpdateInboxChannelResponses[keyof RestUpdateInboxChannelResponses];
+
 export type RestRotateInboxChannelData = {
-    body?: never;
+    body: RotateInboxChannelRequest;
     path: {
         ws: string;
         channelId: string;
@@ -7528,10 +19194,12 @@ export type RestRotateInboxChannelErrors = {
 
 export type RestRotateInboxChannelResponses = {
     /**
-     * As in the full spec
+     * The channel
      */
-    200: unknown;
+    200: InboxChannelResponse;
 };
+
+export type RestRotateInboxChannelResponse = RestRotateInboxChannelResponses[keyof RestRotateInboxChannelResponses];
 
 export type RestGetWhatsAppNumberData = {
     body?: never;
@@ -7556,10 +19224,12 @@ export type RestGetWhatsAppNumberErrors = {
 
 export type RestGetWhatsAppNumberResponses = {
     /**
-     * As in the full spec
+     * The number
      */
-    200: unknown;
+    200: WhatsAppNumberResponse;
 };
+
+export type RestGetWhatsAppNumberResponse = RestGetWhatsAppNumberResponses[keyof RestGetWhatsAppNumberResponses];
 
 export type RestCancelWhatsAppPairingData = {
     body?: never;
@@ -7584,10 +19254,12 @@ export type RestCancelWhatsAppPairingErrors = {
 
 export type RestCancelWhatsAppPairingResponses = {
     /**
-     * As in the full spec
+     * Stopped
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestCancelWhatsAppPairingResponse = RestCancelWhatsAppPairingResponses[keyof RestCancelWhatsAppPairingResponses];
 
 export type RestGetWhatsAppPairingData = {
     body?: never;
@@ -7612,13 +19284,15 @@ export type RestGetWhatsAppPairingErrors = {
 
 export type RestGetWhatsAppPairingResponses = {
     /**
-     * As in the full spec
+     * How far it got
      */
-    200: unknown;
+    200: WhatsAppPairingResponse;
 };
 
+export type RestGetWhatsAppPairingResponse = RestGetWhatsAppPairingResponses[keyof RestGetWhatsAppPairingResponses];
+
 export type RestPairWhatsAppNumberData = {
-    body?: never;
+    body: PairWhatsAppRequest;
     path: {
         ws: string;
         channelId: string;
@@ -7640,10 +19314,12 @@ export type RestPairWhatsAppNumberErrors = {
 
 export type RestPairWhatsAppNumberResponses = {
     /**
-     * As in the full spec
+     * How far it got
      */
-    200: unknown;
+    200: WhatsAppPairingResponse;
 };
+
+export type RestPairWhatsAppNumberResponse = RestPairWhatsAppNumberResponses[keyof RestPairWhatsAppNumberResponses];
 
 export type RestDisconnectWhatsAppNumberData = {
     body?: never;
@@ -7668,17 +19344,21 @@ export type RestDisconnectWhatsAppNumberErrors = {
 
 export type RestDisconnectWhatsAppNumberResponses = {
     /**
-     * As in the full spec
+     * The number
      */
-    200: unknown;
+    200: WhatsAppNumberResponse;
 };
+
+export type RestDisconnectWhatsAppNumberResponse = RestDisconnectWhatsAppNumberResponses[keyof RestDisconnectWhatsAppNumberResponses];
 
 export type RestListScheduledRepliesData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        conversationId: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/scheduled';
 };
 
@@ -7695,13 +19375,15 @@ export type RestListScheduledRepliesErrors = {
 
 export type RestListScheduledRepliesResponses = {
     /**
-     * As in the full spec
+     * Scheduled replies
      */
-    200: unknown;
+    200: ScheduledRepliesResponse;
 };
 
+export type RestListScheduledRepliesResponse = RestListScheduledRepliesResponses[keyof RestListScheduledRepliesResponses];
+
 export type RestCreateScheduledReplyData = {
-    body?: never;
+    body: CreateScheduledReplyRequest;
     path: {
         ws: string;
     };
@@ -7722,10 +19404,12 @@ export type RestCreateScheduledReplyErrors = {
 
 export type RestCreateScheduledReplyResponses = {
     /**
-     * As in the full spec
+     * The scheduled reply
      */
-    200: unknown;
+    200: ScheduledReplyResponse;
 };
+
+export type RestCreateScheduledReplyResponse = RestCreateScheduledReplyResponses[keyof RestCreateScheduledReplyResponses];
 
 export type RestDeleteScheduledReplyData = {
     body?: never;
@@ -7750,13 +19434,15 @@ export type RestDeleteScheduledReplyErrors = {
 
 export type RestDeleteScheduledReplyResponses = {
     /**
-     * As in the full spec
+     * Canceled
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteScheduledReplyResponse = RestDeleteScheduledReplyResponses[keyof RestDeleteScheduledReplyResponses];
+
 export type RestUpdateScheduledReplyData = {
-    body?: never;
+    body: UpdateScheduledReplyRequest;
     path: {
         ws: string;
         scheduledId: string;
@@ -7778,17 +19464,23 @@ export type RestUpdateScheduledReplyErrors = {
 
 export type RestUpdateScheduledReplyResponses = {
     /**
-     * As in the full spec
+     * The scheduled reply
      */
-    200: unknown;
+    200: ScheduledReplyResponse;
 };
+
+export type RestUpdateScheduledReplyResponse = RestUpdateScheduledReplyResponses[keyof RestUpdateScheduledReplyResponses];
 
 export type RestInboxSurveyData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        from?: number | null;
+        to?: number | null;
+        channelId?: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/survey';
 };
 
@@ -7805,17 +19497,23 @@ export type RestInboxSurveyErrors = {
 
 export type RestInboxSurveyResponses = {
     /**
-     * As in the full spec
+     * The numbers
      */
-    200: unknown;
+    200: InboxSurveySummary;
 };
+
+export type RestInboxSurveyResponse = RestInboxSurveyResponses[keyof RestInboxSurveyResponses];
 
 export type RestInboxMetricsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        period?: ReportPeriod;
+        channelId?: string;
+        tag?: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/metrics';
 };
 
@@ -7832,10 +19530,12 @@ export type RestInboxMetricsErrors = {
 
 export type RestInboxMetricsResponses = {
     /**
-     * As in the full spec
+     * The numbers
      */
-    200: unknown;
+    200: InboxMetricsResponse;
 };
+
+export type RestInboxMetricsResponse = RestInboxMetricsResponses[keyof RestInboxMetricsResponses];
 
 export type RestInboxTeamData = {
     body?: never;
@@ -7859,17 +19559,21 @@ export type RestInboxTeamErrors = {
 
 export type RestInboxTeamResponses = {
     /**
-     * As in the full spec
+     * The team
      */
-    200: unknown;
+    200: InboxTeamResponse;
 };
+
+export type RestInboxTeamResponse = RestInboxTeamResponses[keyof RestInboxTeamResponses];
 
 export type RestInboxSummaryData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        day?: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/summary';
 };
 
@@ -7886,10 +19590,12 @@ export type RestInboxSummaryErrors = {
 
 export type RestInboxSummaryResponses = {
     /**
-     * As in the full spec
+     * The day
      */
-    200: unknown;
+    200: InboxSummaryResponse;
 };
+
+export type RestInboxSummaryResponse = RestInboxSummaryResponses[keyof RestInboxSummaryResponses];
 
 export type RestListInboxDigestsData = {
     body?: never;
@@ -7913,13 +19619,15 @@ export type RestListInboxDigestsErrors = {
 
 export type RestListInboxDigestsResponses = {
     /**
-     * As in the full spec
+     * The reports
      */
-    200: unknown;
+    200: InboxDigestsResponse;
 };
 
+export type RestListInboxDigestsResponse = RestListInboxDigestsResponses[keyof RestListInboxDigestsResponses];
+
 export type RestCreateInboxDigestData = {
-    body?: never;
+    body: CreateInboxDigestRequest;
     path: {
         ws: string;
     };
@@ -7940,10 +19648,12 @@ export type RestCreateInboxDigestErrors = {
 
 export type RestCreateInboxDigestResponses = {
     /**
-     * As in the full spec
+     * The report
      */
-    200: unknown;
+    200: InboxDigestResponse;
 };
+
+export type RestCreateInboxDigestResponse = RestCreateInboxDigestResponses[keyof RestCreateInboxDigestResponses];
 
 export type RestDeleteInboxDigestData = {
     body?: never;
@@ -7968,13 +19678,15 @@ export type RestDeleteInboxDigestErrors = {
 
 export type RestDeleteInboxDigestResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteInboxDigestResponse = RestDeleteInboxDigestResponses[keyof RestDeleteInboxDigestResponses];
+
 export type RestUpdateInboxDigestData = {
-    body?: never;
+    body: UpdateInboxDigestRequest;
     path: {
         ws: string;
         reportId: string;
@@ -7996,10 +19708,12 @@ export type RestUpdateInboxDigestErrors = {
 
 export type RestUpdateInboxDigestResponses = {
     /**
-     * As in the full spec
+     * The report
      */
-    200: unknown;
+    200: InboxDigestResponse;
 };
+
+export type RestUpdateInboxDigestResponse = RestUpdateInboxDigestResponses[keyof RestUpdateInboxDigestResponses];
 
 export type RestLeaveInboxDigestData = {
     body?: never;
@@ -8024,10 +19738,12 @@ export type RestLeaveInboxDigestErrors = {
 
 export type RestLeaveInboxDigestResponses = {
     /**
-     * As in the full spec
+     * Done
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestLeaveInboxDigestResponse = RestLeaveInboxDigestResponses[keyof RestLeaveInboxDigestResponses];
 
 export type RestGetInboxViewData = {
     body?: never;
@@ -8051,13 +19767,15 @@ export type RestGetInboxViewErrors = {
 
 export type RestGetInboxViewResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxViewResponse;
 };
 
+export type RestGetInboxViewResponse = RestGetInboxViewResponses[keyof RestGetInboxViewResponses];
+
 export type RestSetInboxViewData = {
-    body?: never;
+    body: InboxView;
     path: {
         ws: string;
     };
@@ -8078,17 +19796,21 @@ export type RestSetInboxViewErrors = {
 
 export type RestSetInboxViewResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxViewResponse;
 };
+
+export type RestSetInboxViewResponse = RestSetInboxViewResponses[keyof RestSetInboxViewResponses];
 
 export type RestListInboxTasksData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        conversationId: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/tasks';
 };
 
@@ -8105,13 +19827,15 @@ export type RestListInboxTasksErrors = {
 
 export type RestListInboxTasksResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxTasksResponse;
 };
 
+export type RestListInboxTasksResponse = RestListInboxTasksResponses[keyof RestListInboxTasksResponses];
+
 export type RestCreateInboxTaskData = {
-    body?: never;
+    body: CreateInboxTaskRequest;
     path: {
         ws: string;
     };
@@ -8132,13 +19856,15 @@ export type RestCreateInboxTaskErrors = {
 
 export type RestCreateInboxTaskResponses = {
     /**
-     * As in the full spec
+     * The task
      */
-    200: unknown;
+    200: InboxTaskResponse;
 };
 
+export type RestCreateInboxTaskResponse = RestCreateInboxTaskResponses[keyof RestCreateInboxTaskResponses];
+
 export type RestCreateInboxDraftData = {
-    body?: never;
+    body: CreateInboxDraftRequest;
     path: {
         ws: string;
     };
@@ -8159,10 +19885,12 @@ export type RestCreateInboxDraftErrors = {
 
 export type RestCreateInboxDraftResponses = {
     /**
-     * As in the full spec
+     * The draft
      */
-    200: unknown;
+    200: InboxDraftResponse;
 };
+
+export type RestCreateInboxDraftResponse = RestCreateInboxDraftResponses[keyof RestCreateInboxDraftResponses];
 
 export type RestGetInboxDraftData = {
     body?: never;
@@ -8187,10 +19915,12 @@ export type RestGetInboxDraftErrors = {
 
 export type RestGetInboxDraftResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxDraftResponse;
 };
+
+export type RestGetInboxDraftResponse = RestGetInboxDraftResponses[keyof RestGetInboxDraftResponses];
 
 export type RestGetInboxContactSettingsData = {
     body?: never;
@@ -8214,13 +19944,15 @@ export type RestGetInboxContactSettingsErrors = {
 
 export type RestGetInboxContactSettingsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxContactSettingsResponse;
 };
 
+export type RestGetInboxContactSettingsResponse = RestGetInboxContactSettingsResponses[keyof RestGetInboxContactSettingsResponses];
+
 export type RestSetInboxContactSettingsData = {
-    body?: never;
+    body: InboxContactSettings;
     path: {
         ws: string;
     };
@@ -8241,17 +19973,21 @@ export type RestSetInboxContactSettingsErrors = {
 
 export type RestSetInboxContactSettingsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxContactSettingsResponse;
 };
+
+export type RestSetInboxContactSettingsResponse = RestSetInboxContactSettingsResponses[keyof RestSetInboxContactSettingsResponses];
 
 export type RestInboxContactHintsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        conversationId: string;
+    };
     url: '/v1/w/{ws}/crm/inbox/contact-hints';
 };
 
@@ -8268,10 +20004,12 @@ export type RestInboxContactHintsErrors = {
 
 export type RestInboxContactHintsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: InboxContactHints;
 };
+
+export type RestInboxContactHintsResponse = RestInboxContactHintsResponses[keyof RestInboxContactHintsResponses];
 
 export type RestGetSalesAiData = {
     body?: never;
@@ -8295,13 +20033,15 @@ export type RestGetSalesAiErrors = {
 
 export type RestGetSalesAiResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiOverview;
 };
 
+export type RestGetSalesAiResponse = RestGetSalesAiResponses[keyof RestGetSalesAiResponses];
+
 export type RestSetSalesAiOnData = {
-    body?: never;
+    body: SalesAiSwitchRequest;
     path: {
         ws: string;
     };
@@ -8322,13 +20062,15 @@ export type RestSetSalesAiOnErrors = {
 
 export type RestSetSalesAiOnResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiOverview;
 };
 
+export type RestSetSalesAiOnResponse = RestSetSalesAiOnResponses[keyof RestSetSalesAiOnResponses];
+
 export type RestSetSalesAiStoppedData = {
-    body?: never;
+    body: SalesAiStopRequest;
     path: {
         ws: string;
     };
@@ -8349,10 +20091,12 @@ export type RestSetSalesAiStoppedErrors = {
 
 export type RestSetSalesAiStoppedResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiOverview;
 };
+
+export type RestSetSalesAiStoppedResponse = RestSetSalesAiStoppedResponses[keyof RestSetSalesAiStoppedResponses];
 
 export type RestListSalesAgentsData = {
     body?: never;
@@ -8376,10 +20120,12 @@ export type RestListSalesAgentsErrors = {
 
 export type RestListSalesAgentsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentsResponse;
 };
+
+export type RestListSalesAgentsResponse = RestListSalesAgentsResponses[keyof RestListSalesAgentsResponses];
 
 export type RestGetSalesAgentData = {
     body?: never;
@@ -8404,13 +20150,15 @@ export type RestGetSalesAgentErrors = {
 
 export type RestGetSalesAgentResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentResponse;
 };
 
+export type RestGetSalesAgentResponse = RestGetSalesAgentResponses[keyof RestGetSalesAgentResponses];
+
 export type RestSaveSalesAgentData = {
-    body?: never;
+    body: SaveSalesAgentRequest;
     path: {
         ws: string;
         agentId: string;
@@ -8432,13 +20180,15 @@ export type RestSaveSalesAgentErrors = {
 
 export type RestSaveSalesAgentResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentResponse;
 };
 
+export type RestSaveSalesAgentResponse = RestSaveSalesAgentResponses[keyof RestSaveSalesAgentResponses];
+
 export type RestPublishSalesAgentData = {
-    body?: never;
+    body: PublishSalesAgentRequest;
     path: {
         ws: string;
         agentId: string;
@@ -8460,10 +20210,12 @@ export type RestPublishSalesAgentErrors = {
 
 export type RestPublishSalesAgentResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentResponse;
 };
+
+export type RestPublishSalesAgentResponse = RestPublishSalesAgentResponses[keyof RestPublishSalesAgentResponses];
 
 export type RestUnpublishSalesAgentData = {
     body?: never;
@@ -8488,13 +20240,15 @@ export type RestUnpublishSalesAgentErrors = {
 
 export type RestUnpublishSalesAgentResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentResponse;
 };
 
+export type RestUnpublishSalesAgentResponse = RestUnpublishSalesAgentResponses[keyof RestUnpublishSalesAgentResponses];
+
 export type RestRestoreSalesAgentData = {
-    body?: never;
+    body: RestoreSalesAgentRequest;
     path: {
         ws: string;
         agentId: string;
@@ -8516,10 +20270,12 @@ export type RestRestoreSalesAgentErrors = {
 
 export type RestRestoreSalesAgentResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentResponse;
 };
+
+export type RestRestoreSalesAgentResponse = RestRestoreSalesAgentResponses[keyof RestRestoreSalesAgentResponses];
 
 export type RestListSalesAgentVersionsData = {
     body?: never;
@@ -8544,17 +20300,22 @@ export type RestListSalesAgentVersionsErrors = {
 
 export type RestListSalesAgentVersionsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAgentVersionsResponse;
 };
+
+export type RestListSalesAgentVersionsResponse = RestListSalesAgentVersionsResponses[keyof RestListSalesAgentVersionsResponses];
 
 export type RestListSalesAiRunsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        agentId?: string;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/ai/runs';
 };
 
@@ -8571,10 +20332,12 @@ export type RestListSalesAiRunsErrors = {
 
 export type RestListSalesAiRunsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiRunsResponse;
 };
+
+export type RestListSalesAiRunsResponse = RestListSalesAiRunsResponses[keyof RestListSalesAiRunsResponses];
 
 export type RestGetSalesAiDealRunsData = {
     body?: never;
@@ -8599,13 +20362,15 @@ export type RestGetSalesAiDealRunsErrors = {
 
 export type RestGetSalesAiDealRunsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiDealRuns;
 };
 
+export type RestGetSalesAiDealRunsResponse = RestGetSalesAiDealRunsResponses[keyof RestGetSalesAiDealRunsResponses];
+
 export type RestStartSalesAiRunData = {
-    body?: never;
+    body: StartSalesAiRunRequest;
     path: {
         ws: string;
         dealId: string;
@@ -8627,10 +20392,12 @@ export type RestStartSalesAiRunErrors = {
 
 export type RestStartSalesAiRunResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: StartSalesAiRunResponse;
 };
+
+export type RestStartSalesAiRunResponse = RestStartSalesAiRunResponses[keyof RestStartSalesAiRunResponses];
 
 export type RestGetSalesAiUsageData = {
     body?: never;
@@ -8654,13 +20421,15 @@ export type RestGetSalesAiUsageErrors = {
 
 export type RestGetSalesAiUsageResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiUsage;
 };
 
+export type RestGetSalesAiUsageResponse = RestGetSalesAiUsageResponses[keyof RestGetSalesAiUsageResponses];
+
 export type RestSetSalesAiCapData = {
-    body?: never;
+    body: SalesAiCapRequest;
     path: {
         ws: string;
     };
@@ -8681,10 +20450,12 @@ export type RestSetSalesAiCapErrors = {
 
 export type RestSetSalesAiCapResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiUsage;
 };
+
+export type RestSetSalesAiCapResponse = RestSetSalesAiCapResponses[keyof RestSetSalesAiCapResponses];
 
 export type RestGetSalesAskData = {
     body?: never;
@@ -8708,13 +20479,15 @@ export type RestGetSalesAskErrors = {
 
 export type RestGetSalesAskResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAskAgent;
 };
 
+export type RestGetSalesAskResponse = RestGetSalesAskResponses[keyof RestGetSalesAskResponses];
+
 export type RestUpdateSalesAskData = {
-    body?: never;
+    body: UpdateSalesAskRequest;
     path: {
         ws: string;
     };
@@ -8735,17 +20508,23 @@ export type RestUpdateSalesAskErrors = {
 
 export type RestUpdateSalesAskResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAskAgent;
 };
+
+export type RestUpdateSalesAskResponse = RestUpdateSalesAskResponses[keyof RestUpdateSalesAskResponses];
 
 export type RestListSalesAiProposalsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        state?: 'waiting' | 'decided';
+        dealId?: string;
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/crm/ai/proposals';
 };
 
@@ -8762,10 +20541,12 @@ export type RestListSalesAiProposalsErrors = {
 
 export type RestListSalesAiProposalsResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiProposalsResponse;
 };
+
+export type RestListSalesAiProposalsResponse = RestListSalesAiProposalsResponses[keyof RestListSalesAiProposalsResponses];
 
 export type RestGetSalesAiProposalData = {
     body?: never;
@@ -8790,13 +20571,15 @@ export type RestGetSalesAiProposalErrors = {
 
 export type RestGetSalesAiProposalResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiProposalResponse;
 };
 
+export type RestGetSalesAiProposalResponse = RestGetSalesAiProposalResponses[keyof RestGetSalesAiProposalResponses];
+
 export type RestAcceptSalesAiProposalData = {
-    body?: never;
+    body: AcceptSalesAiProposalRequest;
     path: {
         ws: string;
         proposalId: string;
@@ -8818,10 +20601,12 @@ export type RestAcceptSalesAiProposalErrors = {
 
 export type RestAcceptSalesAiProposalResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiProposalResponse;
 };
+
+export type RestAcceptSalesAiProposalResponse = RestAcceptSalesAiProposalResponses[keyof RestAcceptSalesAiProposalResponses];
 
 export type RestRejectSalesAiProposalData = {
     body?: never;
@@ -8846,10 +20631,12 @@ export type RestRejectSalesAiProposalErrors = {
 
 export type RestRejectSalesAiProposalResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesAiProposalResponse;
 };
+
+export type RestRejectSalesAiProposalResponse = RestRejectSalesAiProposalResponses[keyof RestRejectSalesAiProposalResponses];
 
 export type RestDraftConversationReplyData = {
     body?: never;
@@ -8874,17 +20661,24 @@ export type RestDraftConversationReplyErrors = {
 
 export type RestDraftConversationReplyResponses = {
     /**
-     * As in the full spec
+     * It
      */
-    200: unknown;
+    200: SalesDraftReplyResponse;
 };
+
+export type RestDraftConversationReplyResponse = RestDraftConversationReplyResponses[keyof RestDraftConversationReplyResponses];
 
 export type RestSalesReportData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        period?: ReportPeriod;
+        pipelineId?: string;
+        unit?: ReportUnit;
+        year?: ReportYear;
+    };
     url: '/v1/w/{ws}/crm/reports/sales';
 };
 
@@ -8901,17 +20695,24 @@ export type RestSalesReportErrors = {
 
 export type RestSalesReportResponses = {
     /**
-     * As in the full spec
+     * The report
      */
-    200: unknown;
+    200: SalesReportResponse;
 };
+
+export type RestSalesReportResponse = RestSalesReportResponses[keyof RestSalesReportResponses];
 
 export type RestActivitiesReportData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        period?: ReportPeriod;
+        pipelineId?: string;
+        unit?: ReportUnit;
+        year?: ReportYear;
+    };
     url: '/v1/w/{ws}/crm/reports/activities';
 };
 
@@ -8928,17 +20729,22 @@ export type RestActivitiesReportErrors = {
 
 export type RestActivitiesReportResponses = {
     /**
-     * As in the full spec
+     * The report
      */
-    200: unknown;
+    200: ActivitiesReportResponse;
 };
+
+export type RestActivitiesReportResponse = RestActivitiesReportResponses[keyof RestActivitiesReportResponses];
 
 export type RestSalesTargetsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query: {
+        month: string;
+        unit: ReportUnit;
+    };
     url: '/v1/w/{ws}/crm/reports/targets';
 };
 
@@ -8955,13 +20761,15 @@ export type RestSalesTargetsErrors = {
 
 export type RestSalesTargetsResponses = {
     /**
-     * As in the full spec
+     * Targets
      */
-    200: unknown;
+    200: SalesTargetsResponse;
 };
 
+export type RestSalesTargetsResponse = RestSalesTargetsResponses[keyof RestSalesTargetsResponses];
+
 export type RestSetSalesTargetsData = {
-    body?: never;
+    body: SetSalesTargetsRequest;
     path: {
         ws: string;
     };
@@ -8982,10 +20790,12 @@ export type RestSetSalesTargetsErrors = {
 
 export type RestSetSalesTargetsResponses = {
     /**
-     * As in the full spec
+     * Targets
      */
-    200: unknown;
+    200: SalesTargetsResponse;
 };
+
+export type RestSetSalesTargetsResponse = RestSetSalesTargetsResponses[keyof RestSetSalesTargetsResponses];
 
 export type RestCrmCatalogData = {
     body?: never;
@@ -9009,13 +20819,21 @@ export type RestCrmCatalogErrors = {
 
 export type RestCrmCatalogResponses = {
     /**
-     * As in the full spec
+     * Products
      */
-    200: unknown;
+    200: CatalogResponse;
 };
+
+export type RestCrmCatalogResponse = RestCrmCatalogResponses[keyof RestCrmCatalogResponses];
 
 export type RestCreateCrmCatalogData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -9036,10 +20854,12 @@ export type RestCreateCrmCatalogErrors = {
 
 export type RestCreateCrmCatalogResponses = {
     /**
-     * As in the full spec
+     * Products
      */
-    200: unknown;
+    200: CatalogResponse;
 };
+
+export type RestCreateCrmCatalogResponse = RestCreateCrmCatalogResponses[keyof RestCreateCrmCatalogResponses];
 
 export type RestDeleteCatalogFeedData = {
     body?: never;
@@ -9063,10 +20883,12 @@ export type RestDeleteCatalogFeedErrors = {
 
 export type RestDeleteCatalogFeedResponses = {
     /**
-     * As in the full spec
+     * Removed
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteCatalogFeedResponse = RestDeleteCatalogFeedResponses[keyof RestDeleteCatalogFeedResponses];
 
 export type RestCatalogFeedData = {
     body?: never;
@@ -9090,13 +20912,15 @@ export type RestCatalogFeedErrors = {
 
 export type RestCatalogFeedResponses = {
     /**
-     * As in the full spec
+     * The feed
      */
-    200: unknown;
+    200: CatalogFeedResponse;
 };
 
+export type RestCatalogFeedResponse = RestCatalogFeedResponses[keyof RestCatalogFeedResponses];
+
 export type RestSetCatalogFeedData = {
-    body?: never;
+    body: CatalogFeedRequest;
     path: {
         ws: string;
     };
@@ -9117,10 +20941,12 @@ export type RestSetCatalogFeedErrors = {
 
 export type RestSetCatalogFeedResponses = {
     /**
-     * As in the full spec
+     * The feed
      */
-    200: unknown;
+    200: CatalogFeedResponse;
 };
+
+export type RestSetCatalogFeedResponse = RestSetCatalogFeedResponses[keyof RestSetCatalogFeedResponses];
 
 export type RestSyncCatalogFeedData = {
     body?: never;
@@ -9144,17 +20970,21 @@ export type RestSyncCatalogFeedErrors = {
 
 export type RestSyncCatalogFeedResponses = {
     /**
-     * As in the full spec
+     * The feed
      */
-    200: unknown;
+    200: CatalogFeedResponse;
 };
+
+export type RestSyncCatalogFeedResponse = RestSyncCatalogFeedResponses[keyof RestSyncCatalogFeedResponses];
 
 export type RestListProposalsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        dealId?: string;
+    };
     url: '/v1/w/{ws}/crm/proposals';
 };
 
@@ -9171,13 +21001,21 @@ export type RestListProposalsErrors = {
 
 export type RestListProposalsResponses = {
     /**
-     * As in the full spec
+     * Proposals
      */
-    200: unknown;
+    200: ListProposalsResponse;
 };
 
+export type RestListProposalsResponse = RestListProposalsResponses[keyof RestListProposalsResponses];
+
 export type RestCreateProposalData = {
-    body?: never;
+    body: CreateProposalRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -9198,10 +21036,12 @@ export type RestCreateProposalErrors = {
 
 export type RestCreateProposalResponses = {
     /**
-     * As in the full spec
+     * The proposal and its page
      */
-    200: unknown;
+    200: CreateProposalResponse;
 };
+
+export type RestCreateProposalResponse = RestCreateProposalResponses[keyof RestCreateProposalResponses];
 
 export type RestProposalSettingsData = {
     body?: never;
@@ -9225,13 +21065,15 @@ export type RestProposalSettingsErrors = {
 
 export type RestProposalSettingsResponses = {
     /**
-     * As in the full spec
+     * Settings
      */
-    200: unknown;
+    200: ProposalSettings;
 };
 
+export type RestProposalSettingsResponse = RestProposalSettingsResponses[keyof RestProposalSettingsResponses];
+
 export type RestSetProposalSettingsData = {
-    body?: never;
+    body: ProposalSettingsRequest;
     path: {
         ws: string;
     };
@@ -9252,10 +21094,12 @@ export type RestSetProposalSettingsErrors = {
 
 export type RestSetProposalSettingsResponses = {
     /**
-     * As in the full spec
+     * Settings
      */
-    200: unknown;
+    200: ProposalSettings;
 };
+
+export type RestSetProposalSettingsResponse = RestSetProposalSettingsResponses[keyof RestSetProposalSettingsResponses];
 
 export type RestProposalTemplatesData = {
     body?: never;
@@ -9279,10 +21123,12 @@ export type RestProposalTemplatesErrors = {
 
 export type RestProposalTemplatesResponses = {
     /**
-     * As in the full spec
+     * Templates
      */
-    200: unknown;
+    200: ProposalTemplatesResponse;
 };
+
+export type RestProposalTemplatesResponse = RestProposalTemplatesResponses[keyof RestProposalTemplatesResponses];
 
 export type RestDeleteProposalTemplateData = {
     body?: never;
@@ -9307,10 +21153,12 @@ export type RestDeleteProposalTemplateErrors = {
 
 export type RestDeleteProposalTemplateResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteProposalTemplateResponse = RestDeleteProposalTemplateResponses[keyof RestDeleteProposalTemplateResponses];
 
 export type RestGetProposalData = {
     body?: never;
@@ -9335,13 +21183,21 @@ export type RestGetProposalErrors = {
 
 export type RestGetProposalResponses = {
     /**
-     * As in the full spec
+     * The proposal
      */
-    200: unknown;
+    200: ProposalResponse;
 };
 
+export type RestGetProposalResponse = RestGetProposalResponses[keyof RestGetProposalResponses];
+
 export type RestUpdateProposalData = {
-    body?: never;
+    body: UpdateProposalRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -9363,13 +21219,21 @@ export type RestUpdateProposalErrors = {
 
 export type RestUpdateProposalResponses = {
     /**
-     * As in the full spec
+     * The proposal
      */
-    200: unknown;
+    200: ProposalResponse;
 };
 
+export type RestUpdateProposalResponse = RestUpdateProposalResponses[keyof RestUpdateProposalResponses];
+
 export type RestSaveProposalTemplateData = {
-    body?: never;
+    body: SaveProposalTemplateRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -9391,13 +21255,21 @@ export type RestSaveProposalTemplateErrors = {
 
 export type RestSaveProposalTemplateResponses = {
     /**
-     * As in the full spec
+     * Templates
      */
-    200: unknown;
+    200: ProposalTemplatesResponse;
 };
 
+export type RestSaveProposalTemplateResponse = RestSaveProposalTemplateResponses[keyof RestSaveProposalTemplateResponses];
+
 export type RestSendProposalData = {
-    body?: never;
+    body: SendProposalRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         pageId: string;
@@ -9419,10 +21291,12 @@ export type RestSendProposalErrors = {
 
 export type RestSendProposalResponses = {
     /**
-     * As in the full spec
+     * The proposal
      */
-    200: unknown;
+    200: ProposalResponse;
 };
+
+export type RestSendProposalResponse = RestSendProposalResponses[keyof RestSendProposalResponses];
 
 export type RestRevokeProposalLinkData = {
     body?: never;
@@ -9447,10 +21321,12 @@ export type RestRevokeProposalLinkErrors = {
 
 export type RestRevokeProposalLinkResponses = {
     /**
-     * As in the full spec
+     * The proposal
      */
-    200: unknown;
+    200: ProposalResponse;
 };
+
+export type RestRevokeProposalLinkResponse = RestRevokeProposalLinkResponses[keyof RestRevokeProposalLinkResponses];
 
 export type RestCreateProposalLinkData = {
     body?: never;
@@ -9475,17 +21351,31 @@ export type RestCreateProposalLinkErrors = {
 
 export type RestCreateProposalLinkResponses = {
     /**
-     * As in the full spec
+     * The proposal
      */
-    200: unknown;
+    200: ProposalResponse;
 };
+
+export type RestCreateProposalLinkResponse = RestCreateProposalLinkResponses[keyof RestCreateProposalLinkResponses];
 
 export type RestListDriveData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        view?: DriveView;
+        folderId?: string;
+        q?: string;
+        type?: DriveTypeFilter;
+        /**
+         * "me", "notMe" or a user id
+         */
+        owner?: string;
+        sort?: DriveSort;
+        dir?: 'asc' | 'desc';
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/drive/items';
 };
 
@@ -9502,13 +21392,21 @@ export type RestListDriveErrors = {
 
 export type RestListDriveResponses = {
     /**
-     * As in the full spec
+     * Entries
      */
-    200: unknown;
+    200: ListDriveResponse;
 };
 
+export type RestListDriveResponse = RestListDriveResponses[keyof RestListDriveResponses];
+
 export type RestCreateDriveItemData = {
-    body?: never;
+    body: CreateDriveItemRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -9529,10 +21427,12 @@ export type RestCreateDriveItemErrors = {
 
 export type RestCreateDriveItemResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
+
+export type RestCreateDriveItemResponse = RestCreateDriveItemResponses[keyof RestCreateDriveItemResponses];
 
 export type RestGetDriveItemData = {
     body?: never;
@@ -9540,7 +21440,9 @@ export type RestGetDriveItemData = {
         ws: string;
         itemId: string;
     };
-    query?: never;
+    query?: {
+        via?: 'link';
+    };
     url: '/v1/w/{ws}/drive/items/{itemId}';
 };
 
@@ -9557,13 +21459,21 @@ export type RestGetDriveItemErrors = {
 
 export type RestGetDriveItemResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
 
+export type RestGetDriveItemResponse = RestGetDriveItemResponses[keyof RestGetDriveItemResponses];
+
 export type RestUpdateDriveItemData = {
-    body?: never;
+    body: UpdateDriveItemRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         itemId: string;
@@ -9585,13 +21495,21 @@ export type RestUpdateDriveItemErrors = {
 
 export type RestUpdateDriveItemResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
 
+export type RestUpdateDriveItemResponse = RestUpdateDriveItemResponses[keyof RestUpdateDriveItemResponses];
+
 export type RestCopyDriveItemData = {
-    body?: never;
+    body: CopyDriveItemRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         itemId: string;
@@ -9613,10 +21531,12 @@ export type RestCopyDriveItemErrors = {
 
 export type RestCopyDriveItemResponses = {
     /**
-     * As in the full spec
+     * The copy
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
+
+export type RestCopyDriveItemResponse = RestCopyDriveItemResponses[keyof RestCopyDriveItemResponses];
 
 export type RestDriveVersionsData = {
     body?: never;
@@ -9641,13 +21561,21 @@ export type RestDriveVersionsErrors = {
 
 export type RestDriveVersionsResponses = {
     /**
-     * As in the full spec
+     * Versions
      */
-    200: unknown;
+    200: DriveVersionsResponse;
 };
 
+export type RestDriveVersionsResponse = RestDriveVersionsResponses[keyof RestDriveVersionsResponses];
+
 export type RestAddDriveVersionData = {
-    body?: never;
+    body: AddDriveVersionRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         itemId: string;
@@ -9669,10 +21597,12 @@ export type RestAddDriveVersionErrors = {
 
 export type RestAddDriveVersionResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
+
+export type RestAddDriveVersionResponse = RestAddDriveVersionResponses[keyof RestAddDriveVersionResponses];
 
 export type RestDeleteDriveVersionData = {
     body?: never;
@@ -9698,13 +21628,15 @@ export type RestDeleteDriveVersionErrors = {
 
 export type RestDeleteDriveVersionResponses = {
     /**
-     * As in the full spec
+     * Versions
      */
-    200: unknown;
+    200: DriveVersionsResponse;
 };
 
+export type RestDeleteDriveVersionResponse = RestDeleteDriveVersionResponses[keyof RestDeleteDriveVersionResponses];
+
 export type RestUpdateDriveVersionData = {
-    body?: never;
+    body: UpdateDriveVersionRequest;
     path: {
         ws: string;
         itemId: string;
@@ -9727,13 +21659,21 @@ export type RestUpdateDriveVersionErrors = {
 
 export type RestUpdateDriveVersionResponses = {
     /**
-     * As in the full spec
+     * Versions
      */
-    200: unknown;
+    200: DriveVersionsResponse;
 };
+
+export type RestUpdateDriveVersionResponse = RestUpdateDriveVersionResponses[keyof RestUpdateDriveVersionResponses];
 
 export type RestRestoreDriveVersionData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         itemId: string;
@@ -9756,10 +21696,12 @@ export type RestRestoreDriveVersionErrors = {
 
 export type RestRestoreDriveVersionResponses = {
     /**
-     * As in the full spec
+     * The item
      */
-    200: unknown;
+    200: DriveItemResponse;
 };
+
+export type RestRestoreDriveVersionResponse = RestRestoreDriveVersionResponses[keyof RestRestoreDriveVersionResponses];
 
 export type RestDriveSharingData = {
     body?: never;
@@ -9784,13 +21726,21 @@ export type RestDriveSharingErrors = {
 
 export type RestDriveSharingResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: DriveSharingResponse;
 };
 
+export type RestDriveSharingResponse = RestDriveSharingResponses[keyof RestDriveSharingResponses];
+
 export type RestUpdateDriveSharingData = {
-    body?: never;
+    body: UpdateDriveSharingRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         itemId: string;
@@ -9812,10 +21762,12 @@ export type RestUpdateDriveSharingErrors = {
 
 export type RestUpdateDriveSharingResponses = {
     /**
-     * As in the full spec
+     * Sharing
      */
-    200: unknown;
+    200: DriveSharingResponse;
 };
+
+export type RestUpdateDriveSharingResponse = RestUpdateDriveSharingResponses[keyof RestUpdateDriveSharingResponses];
 
 export type RestEmptyDriveTrashData = {
     body?: never;
@@ -9839,13 +21791,13 @@ export type RestEmptyDriveTrashErrors = {
 
 export type RestEmptyDriveTrashResponses = {
     /**
-     * As in the full spec
+     * Emptying
      */
-    200: unknown;
+    202: unknown;
 };
 
 export type RestTrashDriveItemsData = {
-    body?: never;
+    body: TrashDriveItemsRequest;
     path: {
         ws: string;
     };
@@ -9866,13 +21818,15 @@ export type RestTrashDriveItemsErrors = {
 
 export type RestTrashDriveItemsResponses = {
     /**
-     * As in the full spec
+     * In the trash
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestTrashDriveItemsResponse = RestTrashDriveItemsResponses[keyof RestTrashDriveItemsResponses];
+
 export type RestRestoreDriveItemsData = {
-    body?: never;
+    body: TrashDriveItemsRequest;
     path: {
         ws: string;
     };
@@ -9893,13 +21847,15 @@ export type RestRestoreDriveItemsErrors = {
 
 export type RestRestoreDriveItemsResponses = {
     /**
-     * As in the full spec
+     * Restored
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestRestoreDriveItemsResponse = RestRestoreDriveItemsResponses[keyof RestRestoreDriveItemsResponses];
+
 export type RestDeleteDriveItemsData = {
-    body?: never;
+    body: TrashDriveItemsRequest;
     path: {
         ws: string;
     };
@@ -9920,10 +21876,12 @@ export type RestDeleteDriveItemsErrors = {
 
 export type RestDeleteDriveItemsResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteDriveItemsResponse = RestDeleteDriveItemsResponses[keyof RestDeleteDriveItemsResponses];
 
 export type RestDriveStorageData = {
     body?: never;
@@ -9947,17 +21905,21 @@ export type RestDriveStorageErrors = {
 
 export type RestDriveStorageResponses = {
     /**
-     * As in the full spec
+     * Storage
      */
-    200: unknown;
+    200: DriveStorageResponse;
 };
+
+export type RestDriveStorageResponse = RestDriveStorageResponses[keyof RestDriveStorageResponses];
 
 export type RestDriveChangesData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/drive/changes';
 };
 
@@ -9974,10 +21936,12 @@ export type RestDriveChangesErrors = {
 
 export type RestDriveChangesResponses = {
     /**
-     * As in the full spec
+     * Changes
      */
-    200: unknown;
+    200: DriveChangesResponse;
 };
+
+export type RestDriveChangesResponse = RestDriveChangesResponses[keyof RestDriveChangesResponses];
 
 export type RestCurrentViewsData = {
     body?: never;
@@ -10001,13 +21965,15 @@ export type RestCurrentViewsErrors = {
 
 export type RestCurrentViewsResponses = {
     /**
-     * As in the full spec
+     * The stack, if any
      */
-    200: unknown;
+    200: CurrentViewsResponse;
 };
 
+export type RestCurrentViewsResponse = RestCurrentViewsResponses[keyof RestCurrentViewsResponses];
+
 export type RestSubmitViewData = {
-    body?: never;
+    body: ViewSubmitRequest;
     path: {
         ws: string;
         viewId: string;
@@ -10029,13 +21995,15 @@ export type RestSubmitViewErrors = {
 
 export type RestSubmitViewResponses = {
     /**
-     * As in the full spec
+     * The stack now, or errors
      */
-    200: unknown;
+    200: ViewSubmitResponse;
 };
 
+export type RestSubmitViewResponse = RestSubmitViewResponses[keyof RestSubmitViewResponses];
+
 export type RestCloseViewData = {
-    body?: never;
+    body: ViewCloseRequest;
     path: {
         ws: string;
         viewId: string;
@@ -10057,13 +22025,15 @@ export type RestCloseViewErrors = {
 
 export type RestCloseViewResponses = {
     /**
-     * As in the full spec
+     * The stack now
      */
-    200: unknown;
+    200: ViewStackResponse;
 };
 
+export type RestCloseViewResponse = RestCloseViewResponses[keyof RestCloseViewResponses];
+
 export type RestViewActionData = {
-    body?: never;
+    body: ViewActionRequest;
     path: {
         ws: string;
         viewId: string;
@@ -10085,10 +22055,12 @@ export type RestViewActionErrors = {
 
 export type RestViewActionResponses = {
     /**
-     * As in the full spec
+     * Sent
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestViewActionResponse = RestViewActionResponses[keyof RestViewActionResponses];
 
 export type RestPageMailLinkData = {
     body?: never;
@@ -10113,17 +22085,22 @@ export type RestPageMailLinkErrors = {
 
 export type RestPageMailLinkResponses = {
     /**
-     * As in the full spec
+     * The link
      */
-    200: unknown;
+    200: PageMailLinkResponse;
 };
+
+export type RestPageMailLinkResponse = RestPageMailLinkResponses[keyof RestPageMailLinkResponses];
 
 export type RestListEventsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        from?: number | null;
+        to?: number | null;
+    };
     url: '/v1/w/{ws}/calendar/events';
 };
 
@@ -10140,13 +22117,21 @@ export type RestListEventsErrors = {
 
 export type RestListEventsResponses = {
     /**
-     * As in the full spec
+     * Events
      */
-    200: unknown;
+    200: ListEventsResponse;
 };
 
+export type RestListEventsResponse = RestListEventsResponses[keyof RestListEventsResponses];
+
 export type RestCreateEventData = {
-    body?: never;
+    body: CreateEventRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -10167,18 +22152,29 @@ export type RestCreateEventErrors = {
 
 export type RestCreateEventResponses = {
     /**
-     * As in the full spec
+     * The event
      */
-    200: unknown;
+    200: EventResponse;
 };
+
+export type RestCreateEventResponse = RestCreateEventResponses[keyof RestCreateEventResponses];
 
 export type RestDeleteEventData = {
     body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         eventId: string;
     };
-    query?: never;
+    query?: {
+        fromMailboxId?: string;
+        following?: number | null;
+    };
     url: '/v1/w/{ws}/calendar/events/{eventId}';
 };
 
@@ -10195,10 +22191,12 @@ export type RestDeleteEventErrors = {
 
 export type RestDeleteEventResponses = {
     /**
-     * As in the full spec
+     * Cancelled
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteEventResponse = RestDeleteEventResponses[keyof RestDeleteEventResponses];
 
 export type RestGetEventData = {
     body?: never;
@@ -10223,13 +22221,21 @@ export type RestGetEventErrors = {
 
 export type RestGetEventResponses = {
     /**
-     * As in the full spec
+     * The event
      */
-    200: unknown;
+    200: EventResponse;
 };
 
+export type RestGetEventResponse = RestGetEventResponses[keyof RestGetEventResponses];
+
 export type RestUpdateEventData = {
-    body?: never;
+    body: UpdateEventRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         eventId: string;
@@ -10251,13 +22257,21 @@ export type RestUpdateEventErrors = {
 
 export type RestUpdateEventResponses = {
     /**
-     * As in the full spec
+     * The event
      */
-    200: unknown;
+    200: EventResponse;
 };
 
+export type RestUpdateEventResponse = RestUpdateEventResponses[keyof RestUpdateEventResponses];
+
 export type RestRsvpEventData = {
-    body?: never;
+    body: RsvpRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
         eventId: string;
@@ -10279,17 +22293,21 @@ export type RestRsvpEventErrors = {
 
 export type RestRsvpEventResponses = {
     /**
-     * As in the full spec
+     * The event
      */
-    200: unknown;
+    200: EventResponse;
 };
+
+export type RestRsvpEventResponse = RestRsvpEventResponses[keyof RestRsvpEventResponses];
 
 export type RestSyncEventsData = {
     body?: never;
     path: {
         ws: string;
     };
-    query?: never;
+    query?: {
+        cursor?: string;
+    };
     url: '/v1/w/{ws}/calendar/sync';
 };
 
@@ -10306,10 +22324,12 @@ export type RestSyncEventsErrors = {
 
 export type RestSyncEventsResponses = {
     /**
-     * As in the full spec
+     * Changes
      */
-    200: unknown;
+    200: SyncEventsResponse;
 };
+
+export type RestSyncEventsResponse = RestSyncEventsResponses[keyof RestSyncEventsResponses];
 
 export type RestCalendarFeedData = {
     body?: never;
@@ -10333,10 +22353,12 @@ export type RestCalendarFeedErrors = {
 
 export type RestCalendarFeedResponses = {
     /**
-     * As in the full spec
+     * The link
      */
-    200: unknown;
+    200: CalendarFeedResponse;
 };
+
+export type RestCalendarFeedResponse = RestCalendarFeedResponses[keyof RestCalendarFeedResponses];
 
 export type RestResetCalendarFeedData = {
     body?: never;
@@ -10360,10 +22382,12 @@ export type RestResetCalendarFeedErrors = {
 
 export type RestResetCalendarFeedResponses = {
     /**
-     * As in the full spec
+     * The new link
      */
-    200: unknown;
+    200: CalendarFeedResponse;
 };
+
+export type RestResetCalendarFeedResponse = RestResetCalendarFeedResponses[keyof RestResetCalendarFeedResponses];
 
 export type RestDeleteCalDavPasswordData = {
     body?: never;
@@ -10387,13 +22411,15 @@ export type RestDeleteCalDavPasswordErrors = {
 
 export type RestDeleteCalDavPasswordResponses = {
     /**
-     * As in the full spec
+     * Revoked
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteCalDavPasswordResponse = RestDeleteCalDavPasswordResponses[keyof RestDeleteCalDavPasswordResponses];
+
 export type RestCreateCalDavPasswordData = {
-    body?: never;
+    body?: CreateAppPasswordRequest;
     path: {
         ws: string;
     };
@@ -10414,10 +22440,12 @@ export type RestCreateCalDavPasswordErrors = {
 
 export type RestCreateCalDavPasswordResponses = {
     /**
-     * As in the full spec
+     * Server, user name and password
      */
-    200: unknown;
+    200: CalDavPasswordResponse;
 };
+
+export type RestCreateCalDavPasswordResponse = RestCreateCalDavPasswordResponses[keyof RestCreateCalDavPasswordResponses];
 
 export type RestListCalendarsData = {
     body?: never;
@@ -10441,13 +22469,15 @@ export type RestListCalendarsErrors = {
 
 export type RestListCalendarsResponses = {
     /**
-     * As in the full spec
+     * Calendars
      */
-    200: unknown;
+    200: ListCalendarsResponse;
 };
 
+export type RestListCalendarsResponse = RestListCalendarsResponses[keyof RestListCalendarsResponses];
+
 export type RestCreateCalendarData = {
-    body?: never;
+    body: CreateCalendarRequest;
     path: {
         ws: string;
     };
@@ -10468,13 +22498,15 @@ export type RestCreateCalendarErrors = {
 
 export type RestCreateCalendarResponses = {
     /**
-     * As in the full spec
+     * Calendar
      */
-    200: unknown;
+    200: CalendarResponse;
 };
 
+export type RestCreateCalendarResponse = RestCreateCalendarResponses[keyof RestCreateCalendarResponses];
+
 export type RestSetHiddenCalendarsData = {
-    body?: never;
+    body: SetHiddenCalendarsRequest;
     path: {
         ws: string;
     };
@@ -10495,10 +22527,12 @@ export type RestSetHiddenCalendarsErrors = {
 
 export type RestSetHiddenCalendarsResponses = {
     /**
-     * As in the full spec
+     * Calendars
      */
-    200: unknown;
+    200: ListCalendarsResponse;
 };
+
+export type RestSetHiddenCalendarsResponse = RestSetHiddenCalendarsResponses[keyof RestSetHiddenCalendarsResponses];
 
 export type RestDeleteCalendarData = {
     body?: never;
@@ -10506,7 +22540,9 @@ export type RestDeleteCalendarData = {
         ws: string;
         calendarId: string;
     };
-    query?: never;
+    query?: {
+        fromMailboxId?: string;
+    };
     url: '/v1/w/{ws}/calendar/calendars/{calendarId}';
 };
 
@@ -10523,13 +22559,15 @@ export type RestDeleteCalendarErrors = {
 
 export type RestDeleteCalendarResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
 
+export type RestDeleteCalendarResponse = RestDeleteCalendarResponses[keyof RestDeleteCalendarResponses];
+
 export type RestUpdateCalendarData = {
-    body?: never;
+    body: UpdateCalendarRequest;
     path: {
         ws: string;
         calendarId: string;
@@ -10551,10 +22589,12 @@ export type RestUpdateCalendarErrors = {
 
 export type RestUpdateCalendarResponses = {
     /**
-     * As in the full spec
+     * Calendars
      */
-    200: unknown;
+    200: ListCalendarsResponse;
 };
+
+export type RestUpdateCalendarResponse = RestUpdateCalendarResponses[keyof RestUpdateCalendarResponses];
 
 export type RestListBookingPagesData = {
     body?: never;
@@ -10578,13 +22618,15 @@ export type RestListBookingPagesErrors = {
 
 export type RestListBookingPagesResponses = {
     /**
-     * As in the full spec
+     * Pages
      */
-    200: unknown;
+    200: ListBookingPagesResponse;
 };
 
+export type RestListBookingPagesResponse = RestListBookingPagesResponses[keyof RestListBookingPagesResponses];
+
 export type RestCreateBookingPageData = {
-    body?: never;
+    body: CreateBookingPageRequest;
     path: {
         ws: string;
     };
@@ -10605,10 +22647,12 @@ export type RestCreateBookingPageErrors = {
 
 export type RestCreateBookingPageResponses = {
     /**
-     * As in the full spec
+     * The page
      */
-    200: unknown;
+    200: BookingPageResponse;
 };
+
+export type RestCreateBookingPageResponse = RestCreateBookingPageResponses[keyof RestCreateBookingPageResponses];
 
 export type RestDeleteBookingPageData = {
     body?: never;
@@ -10633,10 +22677,12 @@ export type RestDeleteBookingPageErrors = {
 
 export type RestDeleteBookingPageResponses = {
     /**
-     * As in the full spec
+     * Deleted
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestDeleteBookingPageResponse = RestDeleteBookingPageResponses[keyof RestDeleteBookingPageResponses];
 
 export type RestGetBookingPageData = {
     body?: never;
@@ -10661,13 +22707,15 @@ export type RestGetBookingPageErrors = {
 
 export type RestGetBookingPageResponses = {
     /**
-     * As in the full spec
+     * The page
      */
-    200: unknown;
+    200: BookingPageResponse;
 };
 
+export type RestGetBookingPageResponse = RestGetBookingPageResponses[keyof RestGetBookingPageResponses];
+
 export type RestUpdateBookingPageData = {
-    body?: never;
+    body: UpdateBookingPageRequest;
     path: {
         ws: string;
         pageId: string;
@@ -10689,10 +22737,12 @@ export type RestUpdateBookingPageErrors = {
 
 export type RestUpdateBookingPageResponses = {
     /**
-     * As in the full spec
+     * The page
      */
-    200: unknown;
+    200: BookingPageResponse;
 };
+
+export type RestUpdateBookingPageResponse = RestUpdateBookingPageResponses[keyof RestUpdateBookingPageResponses];
 
 export type RestResetBookingPageLinkData = {
     body?: never;
@@ -10717,10 +22767,12 @@ export type RestResetBookingPageLinkErrors = {
 
 export type RestResetBookingPageLinkResponses = {
     /**
-     * As in the full spec
+     * The page
      */
-    200: unknown;
+    200: BookingPageResponse;
 };
+
+export type RestResetBookingPageLinkResponse = RestResetBookingPageLinkResponses[keyof RestResetBookingPageLinkResponses];
 
 export type RestCalendarSettingsData = {
     body?: never;
@@ -10744,13 +22796,15 @@ export type RestCalendarSettingsErrors = {
 
 export type RestCalendarSettingsResponses = {
     /**
-     * As in the full spec
+     * Settings
      */
-    200: unknown;
+    200: CalendarSettingsResponse;
 };
 
+export type RestCalendarSettingsResponse = RestCalendarSettingsResponses[keyof RestCalendarSettingsResponses];
+
 export type RestUpdateCalendarSettingsData = {
-    body?: never;
+    body: UpdateCalendarSettingsRequest;
     path: {
         ws: string;
     };
@@ -10771,10 +22825,12 @@ export type RestUpdateCalendarSettingsErrors = {
 
 export type RestUpdateCalendarSettingsResponses = {
     /**
-     * As in the full spec
+     * Settings
      */
-    200: unknown;
+    200: CalendarSettingsResponse;
 };
+
+export type RestUpdateCalendarSettingsResponse = RestUpdateCalendarSettingsResponses[keyof RestUpdateCalendarSettingsResponses];
 
 export type RestMeetSwapCandidatesData = {
     body?: never;
@@ -10798,13 +22854,21 @@ export type RestMeetSwapCandidatesErrors = {
 
 export type RestMeetSwapCandidatesResponses = {
     /**
-     * As in the full spec
+     * Candidates
      */
-    200: unknown;
+    200: MeetSwapCandidatesResponse;
 };
 
+export type RestMeetSwapCandidatesResponse = RestMeetSwapCandidatesResponses[keyof RestMeetSwapCandidatesResponses];
+
 export type RestStartMeetSwapData = {
-    body?: never;
+    body: StartMeetSwapRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -10825,10 +22889,12 @@ export type RestStartMeetSwapErrors = {
 
 export type RestStartMeetSwapResponses = {
     /**
-     * As in the full spec
+     * The run
      */
-    200: unknown;
+    200: MeetSwapRunResponseId;
 };
+
+export type RestStartMeetSwapResponse = RestStartMeetSwapResponses[keyof RestStartMeetSwapResponses];
 
 export type RestCancelMeetSwapData = {
     body?: never;
@@ -10853,13 +22919,21 @@ export type RestCancelMeetSwapErrors = {
 
 export type RestCancelMeetSwapResponses = {
     /**
-     * As in the full spec
+     * The run
      */
-    200: unknown;
+    200: MeetSwapRunResponse;
 };
 
+export type RestCancelMeetSwapResponse = RestCancelMeetSwapResponses[keyof RestCancelMeetSwapResponses];
+
 export type RestRestoreMeetSwapData = {
-    body?: never;
+    body: RestoreMeetSwapRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
     path: {
         ws: string;
     };
@@ -10880,10 +22954,12 @@ export type RestRestoreMeetSwapErrors = {
 
 export type RestRestoreMeetSwapResponses = {
     /**
-     * As in the full spec
+     * The restore run
      */
-    200: unknown;
+    200: MeetSwapRunResponseId;
 };
+
+export type RestRestoreMeetSwapResponse = RestRestoreMeetSwapResponses[keyof RestRestoreMeetSwapResponses];
 
 export type RestMeetSwapRunData = {
     body?: never;
@@ -10908,13 +22984,15 @@ export type RestMeetSwapRunErrors = {
 
 export type RestMeetSwapRunResponses = {
     /**
-     * As in the full spec
+     * The run
      */
-    200: unknown;
+    200: MeetSwapRunResponse;
 };
 
+export type RestMeetSwapRunResponse = RestMeetSwapRunResponses[keyof RestMeetSwapRunResponses];
+
 export type RestAnswerMeetPromptData = {
-    body?: never;
+    body: MeetPromptRequest;
     path: {
         ws: string;
     };
@@ -10935,10 +23013,12 @@ export type RestAnswerMeetPromptErrors = {
 
 export type RestAnswerMeetPromptResponses = {
     /**
-     * As in the full spec
+     * Answered
      */
-    200: unknown;
+    204: void;
 };
+
+export type RestAnswerMeetPromptResponse = RestAnswerMeetPromptResponses[keyof RestAnswerMeetPromptResponses];
 
 export type RestPauseMeetPolicyData = {
     body?: never;
@@ -10963,10 +23043,12 @@ export type RestPauseMeetPolicyErrors = {
 
 export type RestPauseMeetPolicyResponses = {
     /**
-     * As in the full spec
+     * The run
      */
-    200: unknown;
+    200: MeetPolicyRunResponse;
 };
+
+export type RestPauseMeetPolicyResponse = RestPauseMeetPolicyResponses[keyof RestPauseMeetPolicyResponses];
 
 export type RestResumeMeetPolicyData = {
     body?: never;
@@ -10991,10 +23073,12 @@ export type RestResumeMeetPolicyErrors = {
 
 export type RestResumeMeetPolicyResponses = {
     /**
-     * As in the full spec
+     * The run
      */
-    200: unknown;
+    200: MeetPolicyRunResponse;
 };
+
+export type RestResumeMeetPolicyResponse = RestResumeMeetPolicyResponses[keyof RestResumeMeetPolicyResponses];
 
 export type RestMeetPolicyRunData = {
     body?: never;
@@ -11019,7 +23103,9218 @@ export type RestMeetPolicyRunErrors = {
 
 export type RestMeetPolicyRunResponses = {
     /**
-     * As in the full spec
+     * The run
+     */
+    200: MeetPolicyRunResponse;
+};
+
+export type RestMeetPolicyRunResponse = RestMeetPolicyRunResponses[keyof RestMeetPolicyRunResponses];
+
+export type DeleteMessageData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}';
+};
+
+export type DeleteMessageResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DeleteMessageResponse = DeleteMessageResponses[keyof DeleteMessageResponses];
+
+export type GetMessageData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}';
+};
+
+export type GetMessageResponses = {
+    /**
+     * The message
+     */
+    200: MessageResponse;
+};
+
+export type GetMessageResponse = GetMessageResponses[keyof GetMessageResponses];
+
+export type EditMessageData = {
+    body: EditMessageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}';
+};
+
+export type EditMessageResponses = {
+    /**
+     * Updated
+     */
+    200: MessageResponse;
+};
+
+export type EditMessageResponse = EditMessageResponses[keyof EditMessageResponses];
+
+export type ThreadFollowData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/follow';
+};
+
+export type ThreadFollowResponses = {
+    /**
+     * Follow state
+     */
+    200: ThreadFollowResponse;
+};
+
+export type ThreadFollowResponse2 = ThreadFollowResponses[keyof ThreadFollowResponses];
+
+export type SetThreadFollowData = {
+    body: SetThreadFollowRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/follow';
+};
+
+export type SetThreadFollowResponses = {
+    /**
+     * Follow state
+     */
+    200: ThreadFollowResponse;
+};
+
+export type SetThreadFollowResponse = SetThreadFollowResponses[keyof SetThreadFollowResponses];
+
+export type ShareMessageData = {
+    body: ShareMessageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/share';
+};
+
+export type ShareMessageResponses = {
+    /**
+     * The new messages
+     */
+    200: ShareMessageResponse;
+};
+
+export type ShareMessageResponse2 = ShareMessageResponses[keyof ShareMessageResponses];
+
+export type MessageSearchData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query: {
+        q: string;
+        limit?: number;
+        tz?: string;
+        thread?: string;
+    };
+    url: '/v1/w/{ws}/search';
+};
+
+export type MessageSearchResponses = {
+    /**
+     * Matches
+     */
+    200: SearchMessagesResponse;
+};
+
+export type MessageSearchResponse = MessageSearchResponses[keyof MessageSearchResponses];
+
+export type ListPinsData = {
+    body?: never;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/pins';
+};
+
+export type ListPinsResponses = {
+    /**
+     * Pinned messages
+     */
+    200: ListPinsResponse;
+};
+
+export type ListPinsResponse2 = ListPinsResponses[keyof ListPinsResponses];
+
+export type UnpinMessageData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/pin';
+};
+
+export type UnpinMessageResponses = {
+    /**
+     * The message
+     */
+    200: MessageResponse;
+};
+
+export type UnpinMessageResponse = UnpinMessageResponses[keyof UnpinMessageResponses];
+
+export type PinMessageData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/pin';
+};
+
+export type PinMessageResponses = {
+    /**
+     * The message (pinnedBy/pinnedAt set)
+     */
+    200: MessageResponse;
+};
+
+export type PinMessageResponse = PinMessageResponses[keyof PinMessageResponses];
+
+export type LinkPreviewsData = {
+    body: LinkPreviewsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/link-previews';
+};
+
+export type LinkPreviewsResponses = {
+    /**
+     * One preview per understood link, in order
+     */
+    200: LinkPreviewsResponse;
+};
+
+export type LinkPreviewsResponse2 = LinkPreviewsResponses[keyof LinkPreviewsResponses];
+
+export type HideUnfurlData = {
+    body: HideUnfurlRequest;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/unfurls/hide';
+};
+
+export type HideUnfurlResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type HideUnfurlResponse = HideUnfurlResponses[keyof HideUnfurlResponses];
+
+export type SummarizeThreadData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/summary';
+};
+
+export type SummarizeThreadResponses = {
+    /**
+     * started | running | unchanged
+     */
+    202: SummarizeThreadResponse;
+};
+
+export type SummarizeThreadResponse2 = SummarizeThreadResponses[keyof SummarizeThreadResponses];
+
+export type MarkThreadReadData = {
+    body: ThreadReadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        rootId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/threads/{rootId}/read';
+};
+
+export type MarkThreadReadResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type MarkThreadReadResponse = MarkThreadReadResponses[keyof MarkThreadReadResponses];
+
+export type MarkThreadUnreadData = {
+    body: ThreadReadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        rootId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/threads/{rootId}/unread';
+};
+
+export type MarkThreadUnreadResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type MarkThreadUnreadResponse = MarkThreadUnreadResponses[keyof MarkThreadUnreadResponses];
+
+export type ListScheduledData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        channelId?: string;
+    };
+    url: '/v1/w/{ws}/scheduled';
+};
+
+export type ListScheduledResponses = {
+    /**
+     * Scheduled messages
+     */
+    200: ListScheduledResponse;
+};
+
+export type ListScheduledResponse2 = ListScheduledResponses[keyof ListScheduledResponses];
+
+export type CreateScheduledData = {
+    body: CreateScheduledRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/scheduled';
+};
+
+export type CreateScheduledResponses = {
+    /**
+     * The scheduled message
+     */
+    200: ScheduledResponse;
+};
+
+export type CreateScheduledResponse = CreateScheduledResponses[keyof CreateScheduledResponses];
+
+export type DeleteScheduledData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        scheduledId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/scheduled/{scheduledId}';
+};
+
+export type DeleteScheduledResponses = {
+    /**
+     * Cancelled
+     */
+    204: void;
+};
+
+export type DeleteScheduledResponse = DeleteScheduledResponses[keyof DeleteScheduledResponses];
+
+export type UpdateScheduledData = {
+    body: UpdateScheduledRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        scheduledId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/scheduled/{scheduledId}';
+};
+
+export type UpdateScheduledResponses = {
+    /**
+     * The scheduled message
+     */
+    200: ScheduledResponse;
+};
+
+export type UpdateScheduledResponse = UpdateScheduledResponses[keyof UpdateScheduledResponses];
+
+export type SendScheduledNowData = {
+    body?: never;
+    path: {
+        ws: string;
+        scheduledId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/scheduled/{scheduledId}/send';
+};
+
+export type SendScheduledNowResponses = {
+    /**
+     * The posted message
+     */
+    200: MessageResponse;
+};
+
+export type SendScheduledNowResponse = SendScheduledNowResponses[keyof SendScheduledNowResponses];
+
+export type ListDraftsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        channelId?: string;
+    };
+    url: '/v1/w/{ws}/drafts';
+};
+
+export type ListDraftsResponses = {
+    /**
+     * Drafts
+     */
+    200: ListDraftsResponse;
+};
+
+export type ListDraftsResponse2 = ListDraftsResponses[keyof ListDraftsResponses];
+
+export type SaveDraftData = {
+    body: SaveDraftRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/drafts';
+};
+
+export type SaveDraftResponses = {
+    /**
+     * The draft the server keeps
+     */
+    200: SaveDraftResponse;
+};
+
+export type SaveDraftResponse2 = SaveDraftResponses[keyof SaveDraftResponses];
+
+export type DeleteDraftData = {
+    body?: never;
+    path: {
+        ws: string;
+        draftId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/drafts/{draftId}';
+};
+
+export type DeleteDraftResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteDraftResponse = DeleteDraftResponses[keyof DeleteDraftResponses];
+
+export type FrequentEmojiData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/emoji/frequent';
+};
+
+export type FrequentEmojiResponses = {
+    /**
+     * Emoji
+     */
+    200: FrequentEmojiResponse;
+};
+
+export type FrequentEmojiResponse2 = FrequentEmojiResponses[keyof FrequentEmojiResponses];
+
+export type RecordEmojiData = {
+    body: RecordEmojiRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/emoji/frequent';
+};
+
+export type RecordEmojiResponses = {
+    /**
+     * Recorded
+     */
+    204: void;
+};
+
+export type RecordEmojiResponse = RecordEmojiResponses[keyof RecordEmojiResponses];
+
+export type SetSkinToneData = {
+    body: SetSkinToneRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/emoji/skin-tone';
+};
+
+export type SetSkinToneResponses = {
+    /**
+     * Saved
+     */
+    204: void;
+};
+
+export type SetSkinToneResponse = SetSkinToneResponses[keyof SetSkinToneResponses];
+
+export type JoinChannelData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/join';
+};
+
+export type JoinChannelResponses = {
+    /**
+     * Channel
+     */
+    200: ChannelResponse;
+};
+
+export type JoinChannelResponse = JoinChannelResponses[keyof JoinChannelResponses];
+
+export type MarkReadData = {
+    body: MarkReadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/read';
+};
+
+export type MarkReadResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type MarkReadResponse = MarkReadResponses[keyof MarkReadResponses];
+
+export type MarkUnreadData = {
+    body: MarkUnreadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/unread';
+};
+
+export type MarkUnreadResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type MarkUnreadResponse = MarkUnreadResponses[keyof MarkUnreadResponses];
+
+export type ListBookmarksData = {
+    body?: never;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/bookmarks';
+};
+
+export type ListBookmarksResponses = {
+    /**
+     * Bookmarks
+     */
+    200: ListBookmarksResponse;
+};
+
+export type ListBookmarksResponse2 = ListBookmarksResponses[keyof ListBookmarksResponses];
+
+export type AddBookmarkData = {
+    body: BookmarkRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/bookmarks';
+};
+
+export type AddBookmarkResponses = {
+    /**
+     * The bookmark
+     */
+    200: BookmarkResponse;
+};
+
+export type AddBookmarkResponse = AddBookmarkResponses[keyof AddBookmarkResponses];
+
+export type DeleteBookmarkData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+        bookmarkId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/bookmarks/{bookmarkId}';
+};
+
+export type DeleteBookmarkResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteBookmarkResponse = DeleteBookmarkResponses[keyof DeleteBookmarkResponses];
+
+export type UpdateBookmarkData = {
+    body: BookmarkRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+        bookmarkId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/bookmarks/{bookmarkId}';
+};
+
+export type UpdateBookmarkResponses = {
+    /**
+     * The bookmark
+     */
+    200: BookmarkResponse;
+};
+
+export type UpdateBookmarkResponse = UpdateBookmarkResponses[keyof UpdateBookmarkResponses];
+
+export type MoveBookmarkData = {
+    body: MoveBookmarkRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+        bookmarkId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/bookmarks/{bookmarkId}/move';
+};
+
+export type MoveBookmarkResponses = {
+    /**
+     * The bookmark
+     */
+    200: BookmarkResponse;
+};
+
+export type MoveBookmarkResponse = MoveBookmarkResponses[keyof MoveBookmarkResponses];
+
+export type DeleteChannelCanvasData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/canvas';
+};
+
+export type DeleteChannelCanvasResponses = {
+    /**
+     * Moved to the trash
+     */
+    204: void;
+};
+
+export type DeleteChannelCanvasResponse = DeleteChannelCanvasResponses[keyof DeleteChannelCanvasResponses];
+
+export type UpdateChannelCanvasData = {
+    body: UpdateChannelCanvasRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/canvas';
+};
+
+export type UpdateChannelCanvasResponses = {
+    /**
+     * The channel
+     */
+    200: ChannelResponse;
+};
+
+export type UpdateChannelCanvasResponse = UpdateChannelCanvasResponses[keyof UpdateChannelCanvasResponses];
+
+export type CreateChannelCanvasData = {
+    body: CreateChannelCanvasRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/canvas';
+};
+
+export type CreateChannelCanvasResponses = {
+    /**
+     * The channel and its canvas page
+     */
+    200: ChannelCanvasResponse;
+};
+
+export type CreateChannelCanvasResponse = CreateChannelCanvasResponses[keyof CreateChannelCanvasResponses];
+
+export type ListChannelMembersData = {
+    body?: never;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/members';
+};
+
+export type ListChannelMembersResponses = {
+    /**
+     * Members
+     */
+    200: ListChannelMembersResponse;
+};
+
+export type ListChannelMembersResponse2 = ListChannelMembersResponses[keyof ListChannelMembersResponses];
+
+export type AddChannelMembersData = {
+    body: AddChannelMembersRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/members';
+};
+
+export type AddChannelMembersResponses = {
+    /**
+     * Channel (new member count)
+     */
+    200: ChannelResponse;
+};
+
+export type AddChannelMembersResponse = AddChannelMembersResponses[keyof AddChannelMembersResponses];
+
+export type RemoveChannelMemberData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/members/{userId}';
+};
+
+export type RemoveChannelMemberResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RemoveChannelMemberResponse = RemoveChannelMemberResponses[keyof RemoveChannelMemberResponses];
+
+export type UpdateChannelData = {
+    body: UpdateChannelRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}';
+};
+
+export type UpdateChannelResponses = {
+    /**
+     * Updated
+     */
+    200: ChannelResponse;
+};
+
+export type UpdateChannelResponse = UpdateChannelResponses[keyof UpdateChannelResponses];
+
+export type LeaveChannelData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/leave';
+};
+
+export type LeaveChannelResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type LeaveChannelResponse = LeaveChannelResponses[keyof LeaveChannelResponses];
+
+export type UpdateMembershipData = {
+    body: UpdateMembershipRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/membership';
+};
+
+export type UpdateMembershipResponses = {
+    /**
+     * Membership
+     */
+    200: MembershipResponse;
+};
+
+export type UpdateMembershipResponse = UpdateMembershipResponses[keyof UpdateMembershipResponses];
+
+export type MoveSidebarItemsData = {
+    body: MoveSidebarItemsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sidebar/moves';
+};
+
+export type MoveSidebarItemsResponses = {
+    /**
+     * New placements
+     */
+    200: MoveSidebarItemsResponse;
+};
+
+export type MoveSidebarItemsResponse2 = MoveSidebarItemsResponses[keyof MoveSidebarItemsResponses];
+
+export type CreateSidebarFolderData = {
+    body: CreateSidebarFolderRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sidebar/folders';
+};
+
+export type CreateSidebarFolderResponses = {
+    /**
+     * Folder
+     */
+    200: SidebarFolderResponse;
+};
+
+export type CreateSidebarFolderResponse = CreateSidebarFolderResponses[keyof CreateSidebarFolderResponses];
+
+export type DeleteSidebarFolderData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        folderId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sidebar/folders/{folderId}';
+};
+
+export type DeleteSidebarFolderResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DeleteSidebarFolderResponse = DeleteSidebarFolderResponses[keyof DeleteSidebarFolderResponses];
+
+export type UpdateSidebarFolderData = {
+    body: UpdateSidebarFolderRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        folderId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sidebar/folders/{folderId}';
+};
+
+export type UpdateSidebarFolderResponses = {
+    /**
+     * Folder
+     */
+    200: SidebarFolderResponse;
+};
+
+export type UpdateSidebarFolderResponse = UpdateSidebarFolderResponses[keyof UpdateSidebarFolderResponses];
+
+export type ListLaterData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/later';
+};
+
+export type ListLaterResponses = {
+    /**
+     * Items
+     */
+    200: ListLaterResponse;
+};
+
+export type ListLaterResponse2 = ListLaterResponses[keyof ListLaterResponses];
+
+export type SaveLaterData = {
+    body: SaveLaterRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/later';
+};
+
+export type SaveLaterResponses = {
+    /**
+     * The item
+     */
+    200: LaterItemResponse;
+};
+
+export type SaveLaterResponse = SaveLaterResponses[keyof SaveLaterResponses];
+
+export type DeleteLaterData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/later/{itemId}';
+};
+
+export type DeleteLaterResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteLaterResponse = DeleteLaterResponses[keyof DeleteLaterResponses];
+
+export type UpdateLaterData = {
+    body: UpdateLaterRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/later/{itemId}';
+};
+
+export type UpdateLaterResponses = {
+    /**
+     * The item
+     */
+    200: LaterItemResponse;
+};
+
+export type UpdateLaterResponse = UpdateLaterResponses[keyof UpdateLaterResponses];
+
+export type JoinableWorkspacesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/workspaces/joinable';
+};
+
+export type JoinableWorkspacesResponses = {
+    /**
+     * Joinable workspaces
+     */
+    200: JoinableWorkspacesResponse;
+};
+
+export type JoinableWorkspacesResponse2 = JoinableWorkspacesResponses[keyof JoinableWorkspacesResponses];
+
+export type JoinWorkspaceData = {
+    body?: never;
+    path: {
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/join';
+};
+
+export type JoinWorkspaceResponses = {
+    /**
+     * Joined
+     */
+    200: JoinWorkspaceResponse;
+};
+
+export type JoinWorkspaceResponse2 = JoinWorkspaceResponses[keyof JoinWorkspaceResponses];
+
+export type EventsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        after?: number | null;
+        limit?: number;
+    };
+    url: '/v1/w/{ws}/events';
+};
+
+export type EventsResponses = {
+    /**
+     * Events page
+     */
+    200: EventsResponse;
+};
+
+export type EventsResponse2 = EventsResponses[keyof EventsResponses];
+
+export type ListMembersData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members';
+};
+
+export type ListMembersResponses = {
+    /**
+     * Members
+     */
+    200: ListMembersResponse;
+};
+
+export type ListMembersResponse2 = ListMembersResponses[keyof ListMembersResponses];
+
+export type ListInvitesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/invites';
+};
+
+export type ListInvitesResponses = {
+    /**
+     * Pending invites
+     */
+    200: ListInvitesResponse;
+};
+
+export type ListInvitesResponse2 = ListInvitesResponses[keyof ListInvitesResponses];
+
+export type CreateInvitesData = {
+    body: CreateInvitesRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/invites';
+};
+
+export type CreateInvitesResponses = {
+    /**
+     * Invites (tokens are shown once)
+     */
+    200: CreateInvitesResponse;
+};
+
+export type CreateInvitesResponse2 = CreateInvitesResponses[keyof CreateInvitesResponses];
+
+export type AcceptInviteData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/invites/{token}/accept';
+};
+
+export type AcceptInviteResponses = {
+    /**
+     * Joined
+     */
+    200: AcceptInviteResponse;
+};
+
+export type AcceptInviteResponse2 = AcceptInviteResponses[keyof AcceptInviteResponses];
+
+export type RevokeInviteData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        inviteId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/invites/{inviteId}';
+};
+
+export type RevokeInviteResponses = {
+    /**
+     * Revoked (or already gone)
+     */
+    204: void;
+};
+
+export type RevokeInviteResponse = RevokeInviteResponses[keyof RevokeInviteResponses];
+
+export type ResendInviteData = {
+    body?: never;
+    path: {
+        ws: string;
+        inviteId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/invites/{inviteId}/resend';
+};
+
+export type ResendInviteResponses = {
+    /**
+     * The new invite (token shown once)
+     */
+    200: InviteResponse;
+};
+
+export type ResendInviteResponse = ResendInviteResponses[keyof ResendInviteResponses];
+
+export type InviteGuestData = {
+    body: InviteGuestRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/guests';
+};
+
+export type InviteGuestResponses = {
+    /**
+     * Guest member + sign-in link
+     */
+    200: InviteGuestResponse;
+};
+
+export type InviteGuestResponse2 = InviteGuestResponses[keyof InviteGuestResponses];
+
+export type ListPendingGuestsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/guests/pending';
+};
+
+export type ListPendingGuestsResponses = {
+    /**
+     * Pending guests
+     */
+    200: ListPendingGuestsResponse;
+};
+
+export type ListPendingGuestsResponse2 = ListPendingGuestsResponses[keyof ListPendingGuestsResponses];
+
+export type ResendGuestInviteData = {
+    body: ResendGuestInviteRequest;
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/guests/{userId}/invite';
+};
+
+export type ResendGuestInviteResponses = {
+    /**
+     * The new invite (token shown once)
+     */
+    200: InviteResponse;
+};
+
+export type ResendGuestInviteResponse = ResendGuestInviteResponses[keyof ResendGuestInviteResponses];
+
+export type ChangeRoleData = {
+    body: ChangeRoleRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members/{userId}/role';
+};
+
+export type ChangeRoleResponses = {
+    /**
+     * Updated member
+     */
+    200: MemberResponse;
+};
+
+export type ChangeRoleResponse = ChangeRoleResponses[keyof ChangeRoleResponses];
+
+export type DeactivateMemberData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members/{userId}/deactivate';
+};
+
+export type DeactivateMemberResponses = {
+    /**
+     * Deactivated member
+     */
+    200: MemberResponse;
+};
+
+export type DeactivateMemberResponse = DeactivateMemberResponses[keyof DeactivateMemberResponses];
+
+export type ReactivateMemberData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members/{userId}/reactivate';
+};
+
+export type ReactivateMemberResponses = {
+    /**
+     * Reactivated member
+     */
+    200: MemberResponse;
+};
+
+export type ReactivateMemberResponse = ReactivateMemberResponses[keyof ReactivateMemberResponses];
+
+export type UpdateAccessData = {
+    body: UpdateAccessRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members/{userId}/access';
+};
+
+export type UpdateAccessResponses = {
+    /**
+     * Updated member
+     */
+    200: MemberResponse;
+};
+
+export type UpdateAccessResponse = UpdateAccessResponses[keyof UpdateAccessResponses];
+
+export type ListUserGroupsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/usergroups';
+};
+
+export type ListUserGroupsResponses = {
+    /**
+     * User groups
+     */
+    200: ListUserGroupsResponse;
+};
+
+export type ListUserGroupsResponse2 = ListUserGroupsResponses[keyof ListUserGroupsResponses];
+
+export type CreateUserGroupData = {
+    body: CreateUserGroupRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/usergroups';
+};
+
+export type CreateUserGroupResponses = {
+    /**
+     * The group
+     */
+    200: UserGroupResponse;
+};
+
+export type CreateUserGroupResponse = CreateUserGroupResponses[keyof CreateUserGroupResponses];
+
+export type UpdateUserGroupData = {
+    body: UpdateUserGroupRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/usergroups/{groupId}';
+};
+
+export type UpdateUserGroupResponses = {
+    /**
+     * The group
+     */
+    200: UserGroupResponse;
+};
+
+export type UpdateUserGroupResponse = UpdateUserGroupResponses[keyof UpdateUserGroupResponses];
+
+export type JoinUserGroupChannelsData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/usergroups/{groupId}/channels/join';
+};
+
+export type JoinUserGroupChannelsResponses = {
+    /**
+     * Channels joined
+     */
+    200: JoinGroupChannelsResponse;
+};
+
+export type JoinUserGroupChannelsResponse = JoinUserGroupChannelsResponses[keyof JoinUserGroupChannelsResponses];
+
+export type SetUserGroupPolicyData = {
+    body: UserGroupPolicyRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/usergroups-policy';
+};
+
+export type SetUserGroupPolicyResponses = {
+    /**
+     * Saved
+     */
+    204: void;
+};
+
+export type SetUserGroupPolicyResponse = SetUserGroupPolicyResponses[keyof SetUserGroupPolicyResponses];
+
+export type CreateAgentData = {
+    body: CreateAgentRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents';
+};
+
+export type CreateAgentResponses = {
+    /**
+     * Agent member (+ token for external agents)
+     */
+    200: CreateAgentResponse;
+};
+
+export type CreateAgentResponse2 = CreateAgentResponses[keyof CreateAgentResponses];
+
+export type DeleteAgentData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}';
+};
+
+export type DeleteAgentResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteAgentResponse = DeleteAgentResponses[keyof DeleteAgentResponses];
+
+export type UpdateAgentData = {
+    body: UpdateAgentRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}';
+};
+
+export type UpdateAgentResponses = {
+    /**
+     * Updated agent
+     */
+    200: MemberResponse;
+};
+
+export type UpdateAgentResponse = UpdateAgentResponses[keyof UpdateAgentResponses];
+
+export type AgentSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/settings';
+};
+
+export type AgentSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: AgentSettingsResponse;
+};
+
+export type AgentSettingsResponse2 = AgentSettingsResponses[keyof AgentSettingsResponses];
+
+export type AgentHistoryData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: {
+        before?: number;
+    };
+    url: '/v1/w/{ws}/agents/{agentId}/history';
+};
+
+export type AgentHistoryResponses = {
+    /**
+     * Changes
+     */
+    200: AgentHistoryResponse;
+};
+
+export type AgentHistoryResponse2 = AgentHistoryResponses[keyof AgentHistoryResponses];
+
+export type PauseAgentData = {
+    body: PauseAgentRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/pause';
+};
+
+export type PauseAgentResponses = {
+    /**
+     * The agent
+     */
+    200: MemberResponse;
+};
+
+export type PauseAgentResponse = PauseAgentResponses[keyof PauseAgentResponses];
+
+export type ResumeAgentData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/resume';
+};
+
+export type ResumeAgentResponses = {
+    /**
+     * The agent
+     */
+    200: MemberResponse;
+};
+
+export type ResumeAgentResponse = ResumeAgentResponses[keyof ResumeAgentResponses];
+
+export type DuplicateAgentData = {
+    body: DuplicateAgentRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/duplicate';
+};
+
+export type DuplicateAgentResponses = {
+    /**
+     * The copy (+ token for external agents)
+     */
+    200: CreateAgentResponse;
+};
+
+export type DuplicateAgentResponse = DuplicateAgentResponses[keyof DuplicateAgentResponses];
+
+export type SetAgentEditorsData = {
+    body: SetAgentEditorsRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/editors';
+};
+
+export type SetAgentEditorsResponses = {
+    /**
+     * Settings
+     */
+    200: AgentSettingsResponse;
+};
+
+export type SetAgentEditorsResponse = SetAgentEditorsResponses[keyof SetAgentEditorsResponses];
+
+export type SetAgentReachData = {
+    body: SetAgentReachRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/reach';
+};
+
+export type SetAgentReachResponses = {
+    /**
+     * Settings
+     */
+    200: AgentSettingsResponse;
+};
+
+export type SetAgentReachResponse = SetAgentReachResponses[keyof SetAgentReachResponses];
+
+export type SetAgentOwnerData = {
+    body: SetAgentOwnerRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/owner';
+};
+
+export type SetAgentOwnerResponses = {
+    /**
+     * The agent
+     */
+    200: MemberResponse;
+};
+
+export type SetAgentOwnerResponse = SetAgentOwnerResponses[keyof SetAgentOwnerResponses];
+
+export type RestoreAgentData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/restore';
+};
+
+export type RestoreAgentResponses = {
+    /**
+     * The agent
+     */
+    200: MemberResponse;
+};
+
+export type RestoreAgentResponse = RestoreAgentResponses[keyof RestoreAgentResponses];
+
+export type DeletedAgentsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/deleted-agents';
+};
+
+export type DeletedAgentsResponses = {
+    /**
+     * Deleted agents
+     */
+    200: DeletedAgentsResponse;
+};
+
+export type DeletedAgentsResponse2 = DeletedAgentsResponses[keyof DeletedAgentsResponses];
+
+export type ListActivityData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        all?: string;
+        before?: string;
+    };
+    url: '/v1/w/{ws}/activity';
+};
+
+export type ListActivityResponses = {
+    /**
+     * Activity
+     */
+    200: ListActivityResponse;
+};
+
+export type ListActivityResponse2 = ListActivityResponses[keyof ListActivityResponses];
+
+export type MarkActivityReadData = {
+    body: MarkActivityReadRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/activity/read';
+};
+
+export type MarkActivityReadResponses = {
+    /**
+     * Unread count
+     */
+    200: MarkActivityReadResponse;
+};
+
+export type MarkActivityReadResponse2 = MarkActivityReadResponses[keyof MarkActivityReadResponses];
+
+export type MarkActivityUnreadData = {
+    body: MarkActivityUnreadRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/activity/unread';
+};
+
+export type MarkActivityUnreadResponses = {
+    /**
+     * Unread count
+     */
+    200: MarkActivityReadResponse;
+};
+
+export type MarkActivityUnreadResponse = MarkActivityUnreadResponses[keyof MarkActivityUnreadResponses];
+
+export type GetActivityPrefsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/activity/prefs';
+};
+
+export type GetActivityPrefsResponses = {
+    /**
+     * Activity prefs
+     */
+    200: ActivityPrefsResponse;
+};
+
+export type GetActivityPrefsResponse = GetActivityPrefsResponses[keyof GetActivityPrefsResponses];
+
+export type UpdateActivityPrefsData = {
+    body: UpdateActivityPrefsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/activity/prefs';
+};
+
+export type UpdateActivityPrefsResponses = {
+    /**
+     * Activity prefs
+     */
+    200: ActivityPrefsResponse;
+};
+
+export type UpdateActivityPrefsResponse = UpdateActivityPrefsResponses[keyof UpdateActivityPrefsResponses];
+
+export type ListSharedFilesData = {
+    body?: never;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: {
+        kind?: SharedFilesKind;
+        q?: string;
+        type?: DriveTypeFilter;
+        from?: string;
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/v1/w/{ws}/channels/{channelId}/files';
+};
+
+export type ListSharedFilesResponses = {
+    /**
+     * Shared files
+     */
+    200: ListSharedFilesResponse;
+};
+
+export type ListSharedFilesResponse2 = ListSharedFilesResponses[keyof ListSharedFilesResponses];
+
+export type SharedFilesSummaryData = {
+    body?: never;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/files/summary';
+};
+
+export type SharedFilesSummaryResponses = {
+    /**
+     * Summary
+     */
+    200: SharedFilesSummary;
+};
+
+export type SharedFilesSummaryResponse = SharedFilesSummaryResponses[keyof SharedFilesSummaryResponses];
+
+export type UnfurlLinkData = {
+    body: UnfurlLinkRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/unfurl';
+};
+
+export type UnfurlLinkResponses = {
+    /**
+     * The preview
+     */
+    200: UnfurlLinkResponse;
+};
+
+export type UnfurlLinkResponse2 = UnfurlLinkResponses[keyof UnfurlLinkResponses];
+
+export type ListTemplatesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        locale?: Locale;
+    };
+    url: '/v1/w/{ws}/templates';
+};
+
+export type ListTemplatesResponses = {
+    /**
+     * Templates
+     */
+    200: ListTemplatesResponse;
+};
+
+export type ListTemplatesResponse2 = ListTemplatesResponses[keyof ListTemplatesResponses];
+
+export type DeleteTemplateData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        templateId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/templates/{templateId}';
+};
+
+export type DeleteTemplateResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DeleteTemplateResponse = DeleteTemplateResponses[keyof DeleteTemplateResponses];
+
+export type UpdateTemplateData = {
+    body: UpdateTemplateRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        templateId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/templates/{templateId}';
+};
+
+export type UpdateTemplateResponses = {
+    /**
+     * The template
+     */
+    200: TemplateResponse;
+};
+
+export type UpdateTemplateResponse = UpdateTemplateResponses[keyof UpdateTemplateResponses];
+
+export type UpdateTemplateSettingsData = {
+    body: UpdateTemplateSettingsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/template-settings';
+};
+
+export type UpdateTemplateSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: TemplateSettingsResponse;
+};
+
+export type UpdateTemplateSettingsResponse = UpdateTemplateSettingsResponses[keyof UpdateTemplateSettingsResponses];
+
+export type SaveAgentHtmlData = {
+    body: SaveAgentHtmlRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/me/html';
+};
+
+export type SaveAgentHtmlResponses = {
+    /**
+     * The saved page
+     */
+    200: SaveAgentHtmlResponse;
+};
+
+export type SaveAgentHtmlResponse2 = SaveAgentHtmlResponses[keyof SaveAgentHtmlResponses];
+
+export type ListHtmlVersionsData = {
+    body?: never;
+    path: {
+        ws: string;
+        htmlId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/html/{htmlId}/versions';
+};
+
+export type ListHtmlVersionsResponses = {
+    /**
+     * Versions
+     */
+    200: HtmlVersionsResponse;
+};
+
+export type ListHtmlVersionsResponse = ListHtmlVersionsResponses[keyof ListHtmlVersionsResponses];
+
+export type StickersData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/stickers';
+};
+
+export type StickersResponses = {
+    /**
+     * Library
+     */
+    200: StickerLibraryResponse;
+};
+
+export type StickersResponse = StickersResponses[keyof StickersResponses];
+
+export type UpdateMyStickersData = {
+    body: UpdateMyStickersRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/stickers/mine';
+};
+
+export type UpdateMyStickersResponses = {
+    /**
+     * My packs
+     */
+    200: MyStickersResponse;
+};
+
+export type UpdateMyStickersResponse = UpdateMyStickersResponses[keyof UpdateMyStickersResponses];
+
+export type UpdateMediaSettingsData = {
+    body: UpdateMediaSettingsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/stickers/settings';
+};
+
+export type UpdateMediaSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: MediaSettingsResponse;
+};
+
+export type UpdateMediaSettingsResponse = UpdateMediaSettingsResponses[keyof UpdateMediaSettingsResponses];
+
+export type CreateStickerPackData = {
+    body: CreateStickerPackRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sticker-packs';
+};
+
+export type CreateStickerPackResponses = {
+    /**
+     * Pack
+     */
+    200: StickerPackResponse;
+};
+
+export type CreateStickerPackResponse = CreateStickerPackResponses[keyof CreateStickerPackResponses];
+
+export type DeleteStickerPackData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        packId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sticker-packs/{packId}';
+};
+
+export type DeleteStickerPackResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DeleteStickerPackResponse = DeleteStickerPackResponses[keyof DeleteStickerPackResponses];
+
+export type GetStickerPackData = {
+    body?: never;
+    path: {
+        ws: string;
+        packId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sticker-packs/{packId}';
+};
+
+export type GetStickerPackResponses = {
+    /**
+     * Pack
+     */
+    200: StickerPackResponse;
+};
+
+export type GetStickerPackResponse = GetStickerPackResponses[keyof GetStickerPackResponses];
+
+export type UpdateStickerPackData = {
+    body: UpdateStickerPackRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        packId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sticker-packs/{packId}';
+};
+
+export type UpdateStickerPackResponses = {
+    /**
+     * Pack
+     */
+    200: StickerPackResponse;
+};
+
+export type UpdateStickerPackResponse = UpdateStickerPackResponses[keyof UpdateStickerPackResponses];
+
+export type CreateStickerData = {
+    body: CreateStickerRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        packId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sticker-packs/{packId}/stickers';
+};
+
+export type CreateStickerResponses = {
+    /**
+     * Sticker
+     */
+    200: StickerResponse;
+};
+
+export type CreateStickerResponse = CreateStickerResponses[keyof CreateStickerResponses];
+
+export type DeleteStickerData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        stickerId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/stickers/{stickerId}';
+};
+
+export type DeleteStickerResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DeleteStickerResponse = DeleteStickerResponses[keyof DeleteStickerResponses];
+
+export type GifConfigData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/gifs/config';
+};
+
+export type GifConfigResponses = {
+    /**
+     * Config
+     */
+    200: GifConfigResponse;
+};
+
+export type GifConfigResponse2 = GifConfigResponses[keyof GifConfigResponses];
+
+export type CalendarMeetingsSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/calendar-meetings';
+};
+
+export type CalendarMeetingsSettingsResponses = {
+    /**
+     * Policy
+     */
+    200: CalendarMeetingsSettingsResponse;
+};
+
+export type CalendarMeetingsSettingsResponse2 = CalendarMeetingsSettingsResponses[keyof CalendarMeetingsSettingsResponses];
+
+export type UpdateCalendarMeetingsSettingsData = {
+    body: UpdateCalendarMeetingsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/calendar-meetings';
+};
+
+export type UpdateCalendarMeetingsSettingsResponses = {
+    /**
+     * Policy
+     */
+    200: UpdateCalendarMeetingsResponse;
+};
+
+export type UpdateCalendarMeetingsSettingsResponse = UpdateCalendarMeetingsSettingsResponses[keyof UpdateCalendarMeetingsSettingsResponses];
+
+export type JoinHuddleData = {
+    body?: JoinHuddleRequest;
+    path: {
+        ws: string;
+        channelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/channels/{channelId}/huddle';
+};
+
+export type JoinHuddleResponses = {
+    /**
+     * Joined
+     */
+    200: JoinHuddleResponse;
+};
+
+export type JoinHuddleResponse2 = JoinHuddleResponses[keyof JoinHuddleResponses];
+
+export type GetHuddleData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}';
+};
+
+export type GetHuddleResponses = {
+    /**
+     * Huddle
+     */
+    200: HuddleResponse;
+};
+
+export type GetHuddleResponse = GetHuddleResponses[keyof GetHuddleResponses];
+
+export type UpdateHuddleData = {
+    body: UpdateHuddleRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/me';
+};
+
+export type UpdateHuddleResponses = {
+    /**
+     * Huddle
+     */
+    200: HuddleResponse;
+};
+
+export type UpdateHuddleResponse = UpdateHuddleResponses[keyof UpdateHuddleResponses];
+
+export type HuddleHeartbeatData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/heartbeat';
+};
+
+export type HuddleHeartbeatResponses = {
+    /**
+     * Noted
+     */
+    204: void;
+};
+
+export type HuddleHeartbeatResponse = HuddleHeartbeatResponses[keyof HuddleHeartbeatResponses];
+
+export type RingHuddleData = {
+    body: RingHuddleRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/ring';
+};
+
+export type RingHuddleResponses = {
+    /**
+     * Rung
+     */
+    204: void;
+};
+
+export type RingHuddleResponse = RingHuddleResponses[keyof RingHuddleResponses];
+
+export type DeclineHuddleData = {
+    body: DeclineHuddleRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/decline';
+};
+
+export type DeclineHuddleResponses = {
+    /**
+     * Declined
+     */
+    204: void;
+};
+
+export type DeclineHuddleResponse = DeclineHuddleResponses[keyof DeclineHuddleResponses];
+
+export type PostHuddleCaptionData = {
+    body: PostCaptionRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/captions';
+};
+
+export type PostHuddleCaptionResponses = {
+    /**
+     * Caption
+     */
+    200: CaptionResponse;
+};
+
+export type PostHuddleCaptionResponse = PostHuddleCaptionResponses[keyof PostHuddleCaptionResponses];
+
+export type PostHuddleCaptionAudioData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/captions/audio';
+};
+
+export type PostHuddleCaptionAudioResponses = {
+    /**
+     * Caption (absent when the clip held no speech)
+     */
+    200: CaptionResponse;
+};
+
+export type PostHuddleCaptionAudioResponse = PostHuddleCaptionAudioResponses[keyof PostHuddleCaptionAudioResponses];
+
+export type PostHuddleRecordingData = {
+    body: PostRecordingRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/recording';
+};
+
+export type PostHuddleRecordingResponses = {
+    /**
+     * Posted
+     */
+    200: PostRecordingResponse;
+};
+
+export type PostHuddleRecordingResponse = PostHuddleRecordingResponses[keyof PostHuddleRecordingResponses];
+
+export type LeaveHuddleData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/leave';
+};
+
+export type LeaveHuddleResponses = {
+    /**
+     * Left
+     */
+    204: void;
+};
+
+export type LeaveHuddleResponse = LeaveHuddleResponses[keyof LeaveHuddleResponses];
+
+export type ListHuddlesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        code?: MeetingCode;
+    };
+    url: '/v1/w/{ws}/huddles';
+};
+
+export type ListHuddlesResponses = {
+    /**
+     * Overview
+     */
+    200: HuddlesOverviewResponse;
+};
+
+export type ListHuddlesResponse = ListHuddlesResponses[keyof ListHuddlesResponses];
+
+export type DeleteHuddleRecordData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/record';
+};
+
+export type DeleteHuddleRecordResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteHuddleRecordResponse = DeleteHuddleRecordResponses[keyof DeleteHuddleRecordResponses];
+
+export type GetHuddleRecordData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/record';
+};
+
+export type GetHuddleRecordResponses = {
+    /**
+     * Record
+     */
+    200: HuddleRecordResponse;
+};
+
+export type GetHuddleRecordResponse = GetHuddleRecordResponses[keyof GetHuddleRecordResponses];
+
+export type HideHuddleRecordData = {
+    body: HideHuddleRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/hidden';
+};
+
+export type HideHuddleRecordResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type HideHuddleRecordResponse = HideHuddleRecordResponses[keyof HideHuddleRecordResponses];
+
+export type ListHuddleInviteesData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/invitees';
+};
+
+export type ListHuddleInviteesResponses = {
+    /**
+     * Invitees
+     */
+    200: HuddleInviteesResponse;
+};
+
+export type ListHuddleInviteesResponse = ListHuddleInviteesResponses[keyof ListHuddleInviteesResponses];
+
+export type ShareHuddleRecordData = {
+    body: ShareHuddleRecordRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/invitees';
+};
+
+export type ShareHuddleRecordResponses = {
+    /**
+     * Invitees
+     */
+    200: HuddleInviteesResponse;
+};
+
+export type ShareHuddleRecordResponse = ShareHuddleRecordResponses[keyof ShareHuddleRecordResponses];
+
+export type UnshareHuddleRecordData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/invitees/{userId}';
+};
+
+export type UnshareHuddleRecordResponses = {
+    /**
+     * Invitees
+     */
+    200: HuddleInviteesResponse;
+};
+
+export type UnshareHuddleRecordResponse = UnshareHuddleRecordResponses[keyof UnshareHuddleRecordResponses];
+
+export type ShareHuddleData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/link';
+};
+
+export type ShareHuddleResponses = {
+    /**
+     * Meeting
+     */
+    200: MeetingResponse;
+};
+
+export type ShareHuddleResponse = ShareHuddleResponses[keyof ShareHuddleResponses];
+
+export type HuddleLobbyData = {
+    body: LobbyDecisionRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/lobby';
+};
+
+export type HuddleLobbyResponses = {
+    /**
+     * Huddle
+     */
+    200: HuddleResponse;
+};
+
+export type HuddleLobbyResponse = HuddleLobbyResponses[keyof HuddleLobbyResponses];
+
+export type ModerateHuddleData = {
+    body: ModerateHuddleRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/moderate';
+};
+
+export type ModerateHuddleResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type ModerateHuddleResponse = ModerateHuddleResponses[keyof ModerateHuddleResponses];
+
+export type HuddleChatData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: {
+        after?: number | null;
+    };
+    url: '/v1/w/{ws}/huddles/{huddleId}/chat';
+};
+
+export type HuddleChatResponses = {
+    /**
+     * Messages
+     */
+    200: ChatResponse;
+};
+
+export type HuddleChatResponse = HuddleChatResponses[keyof HuddleChatResponses];
+
+export type PostHuddleChatData = {
+    body: PostChatRequest;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/chat';
+};
+
+export type PostHuddleChatResponses = {
+    /**
+     * The new message
+     */
+    200: ChatResponse;
+};
+
+export type PostHuddleChatResponse = PostHuddleChatResponses[keyof PostHuddleChatResponses];
+
+export type HuddleConversationData = {
+    body?: never;
+    path: {
+        ws: string;
+        huddleId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/huddles/{huddleId}/conversation';
+};
+
+export type HuddleConversationResponses = {
+    /**
+     * Conversation
+     */
+    200: HuddleConversationResponse;
+};
+
+export type HuddleConversationResponse2 = HuddleConversationResponses[keyof HuddleConversationResponses];
+
+export type ListMeetingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings';
+};
+
+export type ListMeetingsResponses = {
+    /**
+     * Meetings
+     */
+    200: ListMeetingsResponse;
+};
+
+export type ListMeetingsResponse2 = ListMeetingsResponses[keyof ListMeetingsResponses];
+
+export type CreateMeetingData = {
+    body: CreateMeetingRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings';
+};
+
+export type CreateMeetingResponses = {
+    /**
+     * Meeting
+     */
+    200: MeetingResponse;
+};
+
+export type CreateMeetingResponse = CreateMeetingResponses[keyof CreateMeetingResponses];
+
+export type JoinMeetingData = {
+    body?: JoinHuddleRequest;
+    path: {
+        ws: string;
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings/{code}/join';
+};
+
+export type JoinMeetingResponses = {
+    /**
+     * Joined
+     */
+    200: JoinHuddleResponse;
+};
+
+export type JoinMeetingResponse = JoinMeetingResponses[keyof JoinMeetingResponses];
+
+export type RevokeMeetingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings/revoke';
+};
+
+export type RevokeMeetingsResponses = {
+    /**
+     * Revoked
+     */
+    200: RevokeMeetingsResponse;
+};
+
+export type RevokeMeetingsResponse2 = RevokeMeetingsResponses[keyof RevokeMeetingsResponses];
+
+export type UpdateMeetingData = {
+    body: UpdateMeetingRequest;
+    path: {
+        ws: string;
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings/{code}';
+};
+
+export type UpdateMeetingResponses = {
+    /**
+     * Meeting
+     */
+    200: MeetingResponse;
+};
+
+export type UpdateMeetingResponse = UpdateMeetingResponses[keyof UpdateMeetingResponses];
+
+export type MeetingConversationData = {
+    body?: never;
+    path: {
+        ws: string;
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/meetings/{code}/conversation';
+};
+
+export type MeetingConversationResponses = {
+    /**
+     * Conversation
+     */
+    200: HuddleConversationResponse;
+};
+
+export type MeetingConversationResponse = MeetingConversationResponses[keyof MeetingConversationResponses];
+
+export type MeetingInfoData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}';
+};
+
+export type MeetingInfoResponses = {
+    /**
+     * Meeting
+     */
+    200: PublicMeeting;
+};
+
+export type MeetingInfoResponse = MeetingInfoResponses[keyof MeetingInfoResponses];
+
+export type MeetingJoinData = {
+    body: MeetingJoinRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/join';
+};
+
+export type MeetingJoinResponses = {
+    /**
+     * Where I stand
+     */
+    200: MeetingStateResponse;
+};
+
+export type MeetingJoinResponse = MeetingJoinResponses[keyof MeetingJoinResponses];
+
+export type MeetingStateData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+    };
+    query?: {
+        after?: number | null;
+        captionsAfter?: string;
+    };
+    url: '/v1/meet/{code}/state';
+};
+
+export type MeetingStateResponses = {
+    /**
+     * Where I stand
+     */
+    200: MeetingStateResponse;
+};
+
+export type MeetingStateResponse2 = MeetingStateResponses[keyof MeetingStateResponses];
+
+export type MeetingUpdateMeData = {
+    body: UpdateHuddleRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/me';
+};
+
+export type MeetingUpdateMeResponses = {
+    /**
+     * Huddle
+     */
+    200: HuddleResponse;
+};
+
+export type MeetingUpdateMeResponse = MeetingUpdateMeResponses[keyof MeetingUpdateMeResponses];
+
+export type MeetingCaptionData = {
+    body: PostCaptionRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/captions';
+};
+
+export type MeetingCaptionResponses = {
+    /**
+     * Caption (absent when nobody wants captions)
+     */
+    200: CaptionResponse;
+};
+
+export type MeetingCaptionResponse = MeetingCaptionResponses[keyof MeetingCaptionResponses];
+
+export type MeetingCaptionAudioData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/captions/audio';
+};
+
+export type MeetingCaptionAudioResponses = {
+    /**
+     * Caption (absent when the clip held no speech)
+     */
+    200: CaptionResponse;
+};
+
+export type MeetingCaptionAudioResponse = MeetingCaptionAudioResponses[keyof MeetingCaptionAudioResponses];
+
+export type MeetingLeaveData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/leave';
+};
+
+export type MeetingLeaveResponses = {
+    /**
+     * Left
+     */
+    204: void;
+};
+
+export type MeetingLeaveResponse = MeetingLeaveResponses[keyof MeetingLeaveResponses];
+
+export type MeetingDiagnosticData = {
+    body: ClientDiagnosticRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/diagnostics';
+};
+
+export type MeetingDiagnosticResponses = {
+    /**
+     * Logged (other contexts are dropped)
+     */
+    204: void;
+};
+
+export type MeetingDiagnosticResponse = MeetingDiagnosticResponses[keyof MeetingDiagnosticResponses];
+
+export type MeetingChatData = {
+    body: PostChatRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/chat';
+};
+
+export type MeetingChatResponses = {
+    /**
+     * The new message
+     */
+    200: ChatResponse;
+};
+
+export type MeetingChatResponse = MeetingChatResponses[keyof MeetingChatResponses];
+
+export type MeetingMessagesData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+    };
+    query?: {
+        after?: number | null;
+        threadRootId?: string;
+        limit?: number;
+    };
+    url: '/v1/meet/{code}/messages';
+};
+
+export type MeetingMessagesResponses = {
+    /**
+     * Messages
+     */
+    200: MeetingMessagesResponse;
+};
+
+export type MeetingMessagesResponse2 = MeetingMessagesResponses[keyof MeetingMessagesResponses];
+
+export type PostMeetingMessageData = {
+    body: PostMeetingMessageRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/messages';
+};
+
+export type PostMeetingMessageResponses = {
+    /**
+     * The new message
+     */
+    200: MeetingMessageResponse;
+};
+
+export type PostMeetingMessageResponse = PostMeetingMessageResponses[keyof PostMeetingMessageResponses];
+
+export type DeleteMeetingMessageData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/messages/{messageId}';
+};
+
+export type DeleteMeetingMessageResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMeetingMessageResponse = DeleteMeetingMessageResponses[keyof DeleteMeetingMessageResponses];
+
+export type EditMeetingMessageData = {
+    body: EditMeetingMessageRequest;
+    path: {
+        code: MeetingCode;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/messages/{messageId}';
+};
+
+export type EditMeetingMessageResponses = {
+    /**
+     * The message
+     */
+    200: MeetingMessageResponse;
+};
+
+export type EditMeetingMessageResponse = EditMeetingMessageResponses[keyof EditMeetingMessageResponses];
+
+export type AddMeetingReactionData = {
+    body: MeetingReactionRequest;
+    path: {
+        code: MeetingCode;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/messages/{messageId}/reactions';
+};
+
+export type AddMeetingReactionResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type AddMeetingReactionResponse = AddMeetingReactionResponses[keyof AddMeetingReactionResponses];
+
+export type RemoveMeetingReactionData = {
+    body?: never;
+    path: {
+        code: MeetingCode;
+        messageId: string;
+        emoji: string;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/messages/{messageId}/reactions/{emoji}';
+};
+
+export type RemoveMeetingReactionResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RemoveMeetingReactionResponse = RemoveMeetingReactionResponses[keyof RemoveMeetingReactionResponses];
+
+export type MeetingLobbyData = {
+    body: LobbyDecisionRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/lobby';
+};
+
+export type MeetingLobbyResponses = {
+    /**
+     * Huddle
+     */
+    200: HuddleResponse;
+};
+
+export type MeetingLobbyResponse = MeetingLobbyResponses[keyof MeetingLobbyResponses];
+
+export type MeetingModerateData = {
+    body: ModerateHuddleRequest;
+    path: {
+        code: MeetingCode;
+    };
+    query?: never;
+    url: '/v1/meet/{code}/moderate';
+};
+
+export type MeetingModerateResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type MeetingModerateResponse = MeetingModerateResponses[keyof MeetingModerateResponses];
+
+export type SharingSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/sharing';
+};
+
+export type SharingSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SharingSettingsResponse;
+};
+
+export type SharingSettingsResponse2 = SharingSettingsResponses[keyof SharingSettingsResponses];
+
+export type UpdateSharingSettingsData = {
+    body: UpdateSharingSettingsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/sharing';
+};
+
+export type UpdateSharingSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SharingSettingsResponse;
+};
+
+export type UpdateSharingSettingsResponse = UpdateSharingSettingsResponses[keyof UpdateSharingSettingsResponses];
+
+export type ListMailTemplatesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/templates';
+};
+
+export type ListMailTemplatesResponses = {
+    /**
+     * Templates
+     */
+    200: ListMailTemplatesResponse;
+};
+
+export type ListMailTemplatesResponse2 = ListMailTemplatesResponses[keyof ListMailTemplatesResponses];
+
+export type CreateMailTemplateData = {
+    body: SaveMailTemplateRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/templates';
+};
+
+export type CreateMailTemplateResponses = {
+    /**
+     * The template
+     */
+    200: MailTemplateResponse;
+};
+
+export type CreateMailTemplateResponse = CreateMailTemplateResponses[keyof CreateMailTemplateResponses];
+
+export type DeleteMailTemplateData = {
+    body?: never;
+    path: {
+        ws: string;
+        templateId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/templates/{templateId}';
+};
+
+export type DeleteMailTemplateResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailTemplateResponse = DeleteMailTemplateResponses[keyof DeleteMailTemplateResponses];
+
+export type UpdateMailTemplateData = {
+    body: SaveMailTemplateRequest;
+    path: {
+        ws: string;
+        templateId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/templates/{templateId}';
+};
+
+export type UpdateMailTemplateResponses = {
+    /**
+     * The template
+     */
+    200: MailTemplateResponse;
+};
+
+export type UpdateMailTemplateResponse = UpdateMailTemplateResponses[keyof UpdateMailTemplateResponses];
+
+export type MailAssistData = {
+    body: MailAssistRequest;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/assist';
+};
+
+export type MailAssistResponses = {
+    /**
+     * The body
+     */
+    200: MailAssistResponse;
+};
+
+export type MailAssistResponse2 = MailAssistResponses[keyof MailAssistResponses];
+
+export type MailReplyDraftData = {
+    body?: never;
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/reply-draft';
+};
+
+export type MailReplyDraftResponses = {
+    /**
+     * The draft, or null
+     */
+    200: MailReplyDraftResponse;
+};
+
+export type MailReplyDraftResponse2 = MailReplyDraftResponses[keyof MailReplyDraftResponses];
+
+export type MailThreadSummaryData = {
+    body?: never;
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/summary';
+};
+
+export type MailThreadSummaryResponses = {
+    /**
+     * The summary, or null
+     */
+    200: MailThreadSummaryResponse;
+};
+
+export type MailThreadSummaryResponse2 = MailThreadSummaryResponses[keyof MailThreadSummaryResponses];
+
+export type ListMailSplitsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/splits';
+};
+
+export type ListMailSplitsResponses = {
+    /**
+     * Splits
+     */
+    200: ListMailSplitsResponse;
+};
+
+export type ListMailSplitsResponse2 = ListMailSplitsResponses[keyof ListMailSplitsResponses];
+
+export type CreateMailSplitData = {
+    body: CreateMailSplitRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/splits';
+};
+
+export type CreateMailSplitResponses = {
+    /**
+     * The split
+     */
+    200: MailSplitResponse;
+};
+
+export type CreateMailSplitResponse = CreateMailSplitResponses[keyof CreateMailSplitResponses];
+
+export type DeleteMailSplitData = {
+    body?: never;
+    path: {
+        ws: string;
+        splitId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/splits/{splitId}';
+};
+
+export type DeleteMailSplitResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailSplitResponse = DeleteMailSplitResponses[keyof DeleteMailSplitResponses];
+
+export type UpdateMailSplitData = {
+    body: UpdateMailSplitRequest;
+    path: {
+        ws: string;
+        splitId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/splits/{splitId}';
+};
+
+export type UpdateMailSplitResponses = {
+    /**
+     * The split
+     */
+    200: MailSplitResponse;
+};
+
+export type UpdateMailSplitResponse = UpdateMailSplitResponses[keyof UpdateMailSplitResponses];
+
+export type ListMailSplitThreadsData = {
+    body?: never;
+    path: {
+        ws: string;
+        splitId: string;
+    };
+    query?: {
+        cursor?: string;
+        limit?: number;
+        counts?: 'none';
+    };
+    url: '/v1/w/{ws}/mail/splits/{splitId}/threads';
+};
+
+export type ListMailSplitThreadsResponses = {
+    /**
+     * Threads
+     */
+    200: ListMailThreadsResponse;
+};
+
+export type ListMailSplitThreadsResponse = ListMailSplitThreadsResponses[keyof ListMailSplitThreadsResponses];
+
+export type AnswerMailInviteData = {
+    body: AnswerMailInviteRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/messages/{messageId}/invite';
+};
+
+export type AnswerMailInviteResponses = {
+    /**
+     * The invite card
+     */
+    200: MailInviteResponse;
+};
+
+export type AnswerMailInviteResponse = AnswerMailInviteResponses[keyof AnswerMailInviteResponses];
+
+export type CancelMailSendData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/messages/{messageId}/cancel';
+};
+
+export type CancelMailSendResponses = {
+    /**
+     * The draft
+     */
+    200: MailDraftResponse;
+};
+
+export type CancelMailSendResponse = CancelMailSendResponses[keyof CancelMailSendResponses];
+
+export type ListMailLabelsData = {
+    body?: never;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/labels';
+};
+
+export type ListMailLabelsResponses = {
+    /**
+     * Labels
+     */
+    200: ListMailLabelsResponse;
+};
+
+export type ListMailLabelsResponse2 = ListMailLabelsResponses[keyof ListMailLabelsResponses];
+
+export type CreateMailLabelData = {
+    body: SaveMailLabelRequest;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/labels';
+};
+
+export type CreateMailLabelResponses = {
+    /**
+     * The label
+     */
+    200: MailLabelResponse;
+};
+
+export type CreateMailLabelResponse = CreateMailLabelResponses[keyof CreateMailLabelResponses];
+
+export type DeleteMailLabelData = {
+    body?: never;
+    path: {
+        ws: string;
+        labelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/labels/{labelId}';
+};
+
+export type DeleteMailLabelResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailLabelResponse = DeleteMailLabelResponses[keyof DeleteMailLabelResponses];
+
+export type UpdateMailLabelData = {
+    body: SaveMailLabelRequest;
+    path: {
+        ws: string;
+        labelId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/labels/{labelId}';
+};
+
+export type UpdateMailLabelResponses = {
+    /**
+     * The label
+     */
+    200: MailLabelResponse;
+};
+
+export type UpdateMailLabelResponse = UpdateMailLabelResponses[keyof UpdateMailLabelResponses];
+
+export type ListMailDraftsData = {
+    body?: never;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/drafts';
+};
+
+export type ListMailDraftsResponses = {
+    /**
+     * Drafts
+     */
+    200: ListMailDraftsResponse;
+};
+
+export type ListMailDraftsResponse2 = ListMailDraftsResponses[keyof ListMailDraftsResponses];
+
+export type SaveMailDraftData = {
+    body: SaveMailDraftRequest;
+    path: {
+        ws: string;
+        mailboxId: string;
+        draftId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/drafts/{draftId}';
+};
+
+export type SaveMailDraftResponses = {
+    /**
+     * The draft
+     */
+    200: MailDraftResponse;
+};
+
+export type SaveMailDraftResponse = SaveMailDraftResponses[keyof SaveMailDraftResponses];
+
+export type DeleteMailDraftData = {
+    body?: never;
+    path: {
+        ws: string;
+        draftId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/drafts/{draftId}';
+};
+
+export type DeleteMailDraftResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailDraftResponse = DeleteMailDraftResponses[keyof DeleteMailDraftResponses];
+
+export type ListMailboxesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        all?: '0' | '1';
+    };
+    url: '/v1/w/{ws}/mail/mailboxes';
+};
+
+export type ListMailboxesResponses = {
+    /**
+     * Mailboxes
+     */
+    200: ListMailboxesResponse;
+};
+
+export type ListMailboxesResponse2 = ListMailboxesResponses[keyof ListMailboxesResponses];
+
+export type CreateMailboxData = {
+    body: CreateMailboxRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes';
+};
+
+export type CreateMailboxResponses = {
+    /**
+     * The mailbox
+     */
+    200: MailboxResponse;
+};
+
+export type CreateMailboxResponse = CreateMailboxResponses[keyof CreateMailboxResponses];
+
+export type UpdateMailboxRoutingData = {
+    body: UpdateMailboxRoutingRequest;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/routing';
+};
+
+export type UpdateMailboxRoutingResponses = {
+    /**
+     * The mailbox
+     */
+    200: MailboxResponse;
+};
+
+export type UpdateMailboxRoutingResponse = UpdateMailboxRoutingResponses[keyof UpdateMailboxRoutingResponses];
+
+export type DeleteMailboxData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}';
+};
+
+export type DeleteMailboxResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailboxResponse = DeleteMailboxResponses[keyof DeleteMailboxResponses];
+
+export type UpdateMailboxData = {
+    body: UpdateMailboxRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}';
+};
+
+export type UpdateMailboxResponses = {
+    /**
+     * The mailbox
+     */
+    200: MailboxResponse;
+};
+
+export type UpdateMailboxResponse = UpdateMailboxResponses[keyof UpdateMailboxResponses];
+
+export type ListMailThreadsData = {
+    body?: never;
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: {
+        folder?: MailListFolder;
+        label?: string;
+        tab?: MailTabId;
+        q?: string;
+        filter?: string;
+        cursor?: string;
+        limit?: number;
+        counts?: 'none';
+    };
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/threads';
+};
+
+export type ListMailThreadsResponses = {
+    /**
+     * Threads
+     */
+    200: ListMailThreadsResponse;
+};
+
+export type ListMailThreadsResponse2 = ListMailThreadsResponses[keyof ListMailThreadsResponses];
+
+export type MailHomeData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        tz?: string;
+    };
+    url: '/v1/w/{ws}/mail/home';
+};
+
+export type MailHomeResponses = {
+    /**
+     * Mail Home
+     */
+    200: MailHomeResponse;
+};
+
+export type MailHomeResponse2 = MailHomeResponses[keyof MailHomeResponses];
+
+export type ListAllMailThreadsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        folder?: MailListFolder;
+        label?: string;
+        tab?: MailTabId;
+        q?: string;
+        filter?: string;
+        cursor?: string;
+        limit?: number;
+        counts?: 'none';
+    };
+    url: '/v1/w/{ws}/mail/threads';
+};
+
+export type ListAllMailThreadsResponses = {
+    /**
+     * Threads
+     */
+    200: ListMailThreadsResponse;
+};
+
+export type ListAllMailThreadsResponse = ListAllMailThreadsResponses[keyof ListAllMailThreadsResponses];
+
+export type ClearMailSearchHistoryData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/search-history';
+};
+
+export type ClearMailSearchHistoryResponses = {
+    /**
+     * Cleared
+     */
+    204: void;
+};
+
+export type ClearMailSearchHistoryResponse = ClearMailSearchHistoryResponses[keyof ClearMailSearchHistoryResponses];
+
+export type ListMailSearchHistoryData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/search-history';
+};
+
+export type ListMailSearchHistoryResponses = {
+    /**
+     * Recent searches
+     */
+    200: ListMailSearchHistoryResponse;
+};
+
+export type ListMailSearchHistoryResponse2 = ListMailSearchHistoryResponses[keyof ListMailSearchHistoryResponses];
+
+export type SaveMailSearchData = {
+    body: SaveMailSearchRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/search-history';
+};
+
+export type SaveMailSearchResponses = {
+    /**
+     * The saved search
+     */
+    200: MailSearchEntry;
+};
+
+export type SaveMailSearchResponse = SaveMailSearchResponses[keyof SaveMailSearchResponses];
+
+export type DeleteMailSearchData = {
+    body?: never;
+    path: {
+        ws: string;
+        entryId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/search-history/{entryId}';
+};
+
+export type DeleteMailSearchResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailSearchResponse = DeleteMailSearchResponses[keyof DeleteMailSearchResponses];
+
+export type MailContextData = {
+    body?: never;
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/context';
+};
+
+export type MailContextResponses = {
+    /**
+     * The rail
+     */
+    200: MailContextResponse;
+};
+
+export type MailContextResponse2 = MailContextResponses[keyof MailContextResponses];
+
+export type MemberContextData = {
+    body?: never;
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/members/{userId}/context';
+};
+
+export type MemberContextResponses = {
+    /**
+     * The card
+     */
+    200: MailContextResponse;
+};
+
+export type MemberContextResponse = MemberContextResponses[keyof MemberContextResponses];
+
+export type GetMailThreadData = {
+    body?: never;
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: {
+        lite?: '0' | '1';
+        fullAfter?: number | null;
+        markRead?: '0' | '1';
+    };
+    url: '/v1/w/{ws}/mail/threads/{threadId}';
+};
+
+export type GetMailThreadResponses = {
+    /**
+     * The thread
+     */
+    200: MailThreadResponse;
+};
+
+export type GetMailThreadResponse = GetMailThreadResponses[keyof GetMailThreadResponses];
+
+export type UpdateMailThreadData = {
+    body: UpdateMailThreadRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}';
+};
+
+export type UpdateMailThreadResponses = {
+    /**
+     * The thread
+     */
+    200: MailThreadOnlyResponse;
+};
+
+export type UpdateMailThreadResponse = UpdateMailThreadResponses[keyof UpdateMailThreadResponses];
+
+export type SendMailData = {
+    body: SendMailRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        mailboxId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/mailboxes/{mailboxId}/send';
+};
+
+export type SendMailResponses = {
+    /**
+     * The queued message and its thread
+     */
+    200: SendMailResponse;
+};
+
+export type SendMailResponse2 = SendMailResponses[keyof SendMailResponses];
+
+export type MailMessageTextData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/messages/{messageId}/text';
+};
+
+export type MailMessageTextResponses = {
+    /**
+     * The text
+     */
+    200: MailMessageTextResponse;
+};
+
+export type MailMessageTextResponse2 = MailMessageTextResponses[keyof MailMessageTextResponses];
+
+export type MailMessageBodyData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: {
+        images?: '0' | '1';
+        view?: 'readable' | 'original';
+    };
+    url: '/v1/w/{ws}/mail/messages/{messageId}/body';
+};
+
+export type MailMessageBodyResponses = {
+    /**
+     * text/html
+     */
+    200: string;
+};
+
+export type MailMessageBodyResponse = MailMessageBodyResponses[keyof MailMessageBodyResponses];
+
+export type MailAttachmentData = {
+    body?: never;
+    path: {
+        ws: string;
+        messageId: string;
+        attachmentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/messages/{messageId}/attachments/{attachmentId}';
+};
+
+export type MailAttachmentResponses = {
+    /**
+     * The file
      */
     200: unknown;
 };
+
+export type MailNotifyPrefsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/notifications';
+};
+
+export type MailNotifyPrefsResponses = {
+    /**
+     * Preferences
+     */
+    200: MailNotifyPrefsResponse;
+};
+
+export type MailNotifyPrefsResponse2 = MailNotifyPrefsResponses[keyof MailNotifyPrefsResponses];
+
+export type SetMailNotifyPrefsData = {
+    body: MailNotifyPrefs;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/notifications';
+};
+
+export type SetMailNotifyPrefsResponses = {
+    /**
+     * Preferences
+     */
+    200: MailNotifyPrefsResponse;
+};
+
+export type SetMailNotifyPrefsResponse = SetMailNotifyPrefsResponses[keyof SetMailNotifyPrefsResponses];
+
+export type MailSendSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/send-settings';
+};
+
+export type MailSendSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: MailSendSettingsResponse;
+};
+
+export type MailSendSettingsResponse2 = MailSendSettingsResponses[keyof MailSendSettingsResponses];
+
+export type UpdateMailSendSettingsData = {
+    body: MailSendSettings;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/send-settings';
+};
+
+export type UpdateMailSendSettingsResponses = {
+    /**
+     * Saved
+     */
+    200: MailSendSettingsResponse;
+};
+
+export type UpdateMailSendSettingsResponse = UpdateMailSendSettingsResponses[keyof UpdateMailSendSettingsResponses];
+
+export type ListContactsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        kind?: ContactKind;
+        q?: string;
+    };
+    url: '/v1/w/{ws}/mail/contacts';
+};
+
+export type ListContactsResponses = {
+    /**
+     * Contacts
+     */
+    200: ListContactsResponse;
+};
+
+export type ListContactsResponse2 = ListContactsResponses[keyof ListContactsResponses];
+
+export type CreateContactData = {
+    body: CreateContactRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/contacts';
+};
+
+export type CreateContactResponses = {
+    /**
+     * The contact
+     */
+    200: ContactResponse;
+};
+
+export type CreateContactResponse = CreateContactResponses[keyof CreateContactResponses];
+
+export type DeleteContactData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        contactId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/contacts/{contactId}';
+};
+
+export type DeleteContactResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteContactResponse = DeleteContactResponses[keyof DeleteContactResponses];
+
+export type UpdateContactData = {
+    body: UpdateContactRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        contactId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/contacts/{contactId}';
+};
+
+export type UpdateContactResponses = {
+    /**
+     * The contact
+     */
+    200: ContactResponse;
+};
+
+export type UpdateContactResponse = UpdateContactResponses[keyof UpdateContactResponses];
+
+export type ListMailProjectsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/projects';
+};
+
+export type ListMailProjectsResponses = {
+    /**
+     * Projects
+     */
+    200: ListMailProjectsResponse;
+};
+
+export type ListMailProjectsResponse2 = ListMailProjectsResponses[keyof ListMailProjectsResponses];
+
+export type UnlinkContactProjectData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        contactId: string;
+        rowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/contacts/{contactId}/projects/{rowId}';
+};
+
+export type UnlinkContactProjectResponses = {
+    /**
+     * The project
+     */
+    200: MailProjectResponse;
+};
+
+export type UnlinkContactProjectResponse = UnlinkContactProjectResponses[keyof UnlinkContactProjectResponses];
+
+export type LinkContactProjectData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        contactId: string;
+        rowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/contacts/{contactId}/projects/{rowId}';
+};
+
+export type LinkContactProjectResponses = {
+    /**
+     * The project
+     */
+    200: MailProjectResponse;
+};
+
+export type LinkContactProjectResponse = LinkContactProjectResponses[keyof LinkContactProjectResponses];
+
+export type ListMailDomainsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/domains';
+};
+
+export type ListMailDomainsResponses = {
+    /**
+     * Domains
+     */
+    200: ListMailDomainsResponse;
+};
+
+export type ListMailDomainsResponse2 = ListMailDomainsResponses[keyof ListMailDomainsResponses];
+
+export type AddMailDomainData = {
+    body: AddMailDomainRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/domains';
+};
+
+export type AddMailDomainResponses = {
+    /**
+     * The domain
+     */
+    200: MailDomainResponse;
+};
+
+export type AddMailDomainResponse = AddMailDomainResponses[keyof AddMailDomainResponses];
+
+export type DeleteMailDomainData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        domainId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/domains/{domainId}';
+};
+
+export type DeleteMailDomainResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteMailDomainResponse = DeleteMailDomainResponses[keyof DeleteMailDomainResponses];
+
+export type UpdateMailDomainData = {
+    body: UpdateMailDomainRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        domainId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/domains/{domainId}';
+};
+
+export type UpdateMailDomainResponses = {
+    /**
+     * The domain
+     */
+    200: MailDomainResponse;
+};
+
+export type UpdateMailDomainResponse = UpdateMailDomainResponses[keyof UpdateMailDomainResponses];
+
+export type CheckMailDomainData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        domainId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/domains/{domainId}/check';
+};
+
+export type CheckMailDomainResponses = {
+    /**
+     * The domain
+     */
+    200: MailDomainResponse;
+};
+
+export type CheckMailDomainResponse = CheckMailDomainResponses[keyof CheckMailDomainResponses];
+
+export type ListMailGroupsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/groups';
+};
+
+export type ListMailGroupsResponses = {
+    /**
+     * Groups
+     */
+    200: ListMailGroupsResponse;
+};
+
+export type ListMailGroupsResponse2 = ListMailGroupsResponses[keyof ListMailGroupsResponses];
+
+export type CreateMailGroupData = {
+    body: CreateMailGroupRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/groups';
+};
+
+export type CreateMailGroupResponses = {
+    /**
+     * The group
+     */
+    200: MailGroupResponse;
+};
+
+export type CreateMailGroupResponse = CreateMailGroupResponses[keyof CreateMailGroupResponses];
+
+export type DeleteMailGroupData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/groups/{groupId}';
+};
+
+export type DeleteMailGroupResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteMailGroupResponse = DeleteMailGroupResponses[keyof DeleteMailGroupResponses];
+
+export type UpdateMailGroupData = {
+    body: UpdateMailGroupRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        groupId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/groups/{groupId}';
+};
+
+export type UpdateMailGroupResponses = {
+    /**
+     * The group
+     */
+    200: MailGroupResponse;
+};
+
+export type UpdateMailGroupResponse = UpdateMailGroupResponses[keyof UpdateMailGroupResponses];
+
+export type ShareMailData = {
+    body: ShareMailRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/messages/{messageId}/share';
+};
+
+export type ShareMailResponses = {
+    /**
+     * The new message
+     */
+    200: ShareMailResponse;
+};
+
+export type ShareMailResponse2 = ShareMailResponses[keyof ShareMailResponses];
+
+export type GetMailShareData = {
+    body?: never;
+    path: {
+        ws: string;
+        shareId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail-shares/{shareId}';
+};
+
+export type GetMailShareResponses = {
+    /**
+     * The snapshot
+     */
+    200: MailShareResponse;
+};
+
+export type GetMailShareResponse = GetMailShareResponses[keyof GetMailShareResponses];
+
+export type ListMailTaskDatabasesData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/task-databases';
+};
+
+export type ListMailTaskDatabasesResponses = {
+    /**
+     * Databases
+     */
+    200: ListMailTaskDatabasesResponse;
+};
+
+export type ListMailTaskDatabasesResponse2 = ListMailTaskDatabasesResponses[keyof ListMailTaskDatabasesResponses];
+
+export type CreateMailTaskData = {
+    body: CreateMailTaskRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/task';
+};
+
+export type CreateMailTaskResponses = {
+    /**
+     * The row and its link
+     */
+    200: CreateMailTaskResponse;
+};
+
+export type CreateMailTaskResponse2 = CreateMailTaskResponses[keyof CreateMailTaskResponses];
+
+export type CreateMailDocData = {
+    body: CreateMailDocRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/doc';
+};
+
+export type CreateMailDocResponses = {
+    /**
+     * The page and its link
+     */
+    200: CreateMailDocResponse;
+};
+
+export type CreateMailDocResponse2 = CreateMailDocResponses[keyof CreateMailDocResponses];
+
+export type ListMailLinksData = {
+    body?: never;
+    path: {
+        ws: string;
+        threadId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/threads/{threadId}/links';
+};
+
+export type ListMailLinksResponses = {
+    /**
+     * Links
+     */
+    200: ListMailLinksResponse;
+};
+
+export type ListMailLinksResponse2 = ListMailLinksResponses[keyof ListMailLinksResponses];
+
+export type ListMailSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/sync';
+};
+
+export type ListMailSyncResponses = {
+    /**
+     * Connections
+     */
+    200: ListMailSyncResponse;
+};
+
+export type ListMailSyncResponse2 = ListMailSyncResponses[keyof ListMailSyncResponses];
+
+export type CreateMailSyncData = {
+    body: CreateMailSyncRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/sync';
+};
+
+export type CreateMailSyncResponses = {
+    /**
+     * The connection
+     */
+    200: MailSyncResponse;
+};
+
+export type CreateMailSyncResponse = CreateMailSyncResponses[keyof CreateMailSyncResponses];
+
+export type ProbeImapData = {
+    body: ProbeImapRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/sync/imap/probe';
+};
+
+export type ProbeImapResponses = {
+    /**
+     * Folders
+     */
+    200: ProbeImapResponse;
+};
+
+export type ProbeImapResponse2 = ProbeImapResponses[keyof ProbeImapResponses];
+
+export type DeleteMailSyncData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        syncId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/sync/{syncId}';
+};
+
+export type DeleteMailSyncResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteMailSyncResponse = DeleteMailSyncResponses[keyof DeleteMailSyncResponses];
+
+export type UpdateMailSyncData = {
+    body: UpdateMailSyncRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        syncId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/sync/{syncId}';
+};
+
+export type UpdateMailSyncResponses = {
+    /**
+     * The connection
+     */
+    200: MailSyncResponse;
+};
+
+export type UpdateMailSyncResponse = UpdateMailSyncResponses[keyof UpdateMailSyncResponses];
+
+export type CreateMailProfileData = {
+    body?: CreateAppPasswordRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/mail/apple-profile';
+};
+
+export type CreateMailProfileResponses = {
+    /**
+     * The .mobileconfig, base64
+     */
+    200: MailProfileResponse;
+};
+
+export type CreateMailProfileResponse = CreateMailProfileResponses[keyof CreateMailProfileResponses];
+
+export type PostLeadData = {
+    body?: never;
+    path: {
+        ws: string;
+        sourceId: string;
+        secret: string;
+    };
+    query?: never;
+    url: '/v1/lead-capture/{ws}/{sourceId}/{secret}';
+};
+
+export type PostLeadResponses = {
+    /**
+     * Received
+     */
+    200: LeadAcceptedResponse;
+};
+
+export type PostLeadResponse = PostLeadResponses[keyof PostLeadResponses];
+
+export type WebchatSessionData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/webchat/{token}/session';
+};
+
+export type WebchatSessionResponses = {
+    /**
+     * The session
+     */
+    200: WebchatSession;
+};
+
+export type WebchatSessionResponse = WebchatSessionResponses[keyof WebchatSessionResponses];
+
+export type WebchatMessagesData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: {
+        after?: number | null;
+    };
+    url: '/v1/webchat/{token}/messages';
+};
+
+export type WebchatMessagesResponses = {
+    /**
+     * Messages
+     */
+    200: WebchatMessagesResponse;
+};
+
+export type WebchatMessagesResponse2 = WebchatMessagesResponses[keyof WebchatMessagesResponses];
+
+export type WebchatSendData = {
+    body: WebchatSendRequest;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/webchat/{token}/messages';
+};
+
+export type WebchatSendResponses = {
+    /**
+     * Received
+     */
+    200: WebchatAcceptedResponse;
+};
+
+export type WebchatSendResponse = WebchatSendResponses[keyof WebchatSendResponses];
+
+export type WebchatSurveyData = {
+    body: WebchatSurveyRequest;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/webchat/{token}/survey';
+};
+
+export type WebchatSurveyResponses = {
+    /**
+     * Received
+     */
+    200: WebchatAcceptedResponse;
+};
+
+export type WebchatSurveyResponse = WebchatSurveyResponses[keyof WebchatSurveyResponses];
+
+export type WebchatUploadData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query: {
+        name: string;
+        mime?: string;
+    };
+    url: '/v1/webchat/{token}/files';
+};
+
+export type WebchatUploadResponses = {
+    /**
+     * Stored, waiting for a message
+     */
+    200: WebchatUploadResponse;
+};
+
+export type WebchatUploadResponse2 = WebchatUploadResponses[keyof WebchatUploadResponses];
+
+export type WebchatFileData = {
+    body?: never;
+    path: {
+        token: string;
+        fileId: string;
+    };
+    query?: never;
+    url: '/v1/webchat/{token}/files/{fileId}';
+};
+
+export type WebchatFileResponses = {
+    /**
+     * The bytes
+     */
+    200: unknown;
+};
+
+export type PublicProposalData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/public/proposals/{token}';
+};
+
+export type PublicProposalResponses = {
+    /**
+     * The proposal
+     */
+    200: PublicProposalResponse;
+};
+
+export type PublicProposalResponse2 = PublicProposalResponses[keyof PublicProposalResponses];
+
+export type ListWebhooksData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/webhooks';
+};
+
+export type ListWebhooksResponses = {
+    /**
+     * Webhooks
+     */
+    200: ListWebhooksResponse;
+};
+
+export type ListWebhooksResponse2 = ListWebhooksResponses[keyof ListWebhooksResponses];
+
+export type CreateWebhookData = {
+    body: CreateWebhookRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/webhooks';
+};
+
+export type CreateWebhookResponses = {
+    /**
+     * The webhook and its secret URL
+     */
+    200: WebhookSecretResponse;
+};
+
+export type CreateWebhookResponse = CreateWebhookResponses[keyof CreateWebhookResponses];
+
+export type DeleteWebhookData = {
+    body?: never;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/webhooks/{webhookId}';
+};
+
+export type DeleteWebhookResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteWebhookResponse = DeleteWebhookResponses[keyof DeleteWebhookResponses];
+
+export type UpdateWebhookData = {
+    body: UpdateWebhookRequest;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/webhooks/{webhookId}';
+};
+
+export type UpdateWebhookResponses = {
+    /**
+     * The webhook
+     */
+    200: WebhookResponse;
+};
+
+export type UpdateWebhookResponse = UpdateWebhookResponses[keyof UpdateWebhookResponses];
+
+export type RegenerateWebhookData = {
+    body?: never;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/webhooks/{webhookId}/regenerate';
+};
+
+export type RegenerateWebhookResponses = {
+    /**
+     * The webhook and its new secret URL
+     */
+    200: WebhookSecretResponse;
+};
+
+export type RegenerateWebhookResponse = RegenerateWebhookResponses[keyof RegenerateWebhookResponses];
+
+export type ListAppsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps';
+};
+
+export type ListAppsResponses = {
+    /**
+     * Apps
+     */
+    200: ListAppsResponse;
+};
+
+export type ListAppsResponse2 = ListAppsResponses[keyof ListAppsResponses];
+
+export type CreateAppData = {
+    body: CreateAppRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps';
+};
+
+export type CreateAppResponses = {
+    /**
+     * The app and its credentials
+     */
+    200: CreateAppResponse;
+};
+
+export type CreateAppResponse2 = CreateAppResponses[keyof CreateAppResponses];
+
+export type DeleteAppData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}';
+};
+
+export type DeleteAppResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteAppResponse = DeleteAppResponses[keyof DeleteAppResponses];
+
+export type UpdateAppData = {
+    body: UpdateAppRequest;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}';
+};
+
+export type UpdateAppResponses = {
+    /**
+     * The app
+     */
+    200: AppResponse;
+};
+
+export type UpdateAppResponse = UpdateAppResponses[keyof UpdateAppResponses];
+
+export type ListAppLevelTokensData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/app-tokens';
+};
+
+export type ListAppLevelTokensResponses = {
+    /**
+     * Tokens
+     */
+    200: ListAppLevelTokensResponse;
+};
+
+export type ListAppLevelTokensResponse2 = ListAppLevelTokensResponses[keyof ListAppLevelTokensResponses];
+
+export type CreateAppLevelTokenData = {
+    body: CreateAppLevelTokenRequest;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/app-tokens';
+};
+
+export type CreateAppLevelTokenResponses = {
+    /**
+     * The token and its secret
+     */
+    200: CreateAppLevelTokenResponse;
+};
+
+export type CreateAppLevelTokenResponse2 = CreateAppLevelTokenResponses[keyof CreateAppLevelTokenResponses];
+
+export type RevokeAppLevelTokenData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+        tokenId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/app-tokens/{tokenId}';
+};
+
+export type RevokeAppLevelTokenResponses = {
+    /**
+     * Revoked
+     */
+    204: void;
+};
+
+export type RevokeAppLevelTokenResponse = RevokeAppLevelTokenResponses[keyof RevokeAppLevelTokenResponses];
+
+export type RotateAppSecretData = {
+    body: RotateAppSecretRequest;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/secrets';
+};
+
+export type RotateAppSecretResponses = {
+    /**
+     * The new credential
+     */
+    200: AppSecretResponse;
+};
+
+export type RotateAppSecretResponse = RotateAppSecretResponses[keyof RotateAppSecretResponses];
+
+export type AppSigningSecretData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/signing-secret';
+};
+
+export type AppSigningSecretResponses = {
+    /**
+     * The signing secret
+     */
+    200: AppSecretResponse;
+};
+
+export type AppSigningSecretResponse = AppSigningSecretResponses[keyof AppSigningSecretResponses];
+
+export type ListCommandsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/commands';
+};
+
+export type ListCommandsResponses = {
+    /**
+     * Commands
+     */
+    200: ListCommandsResponse;
+};
+
+export type ListCommandsResponse2 = ListCommandsResponses[keyof ListCommandsResponses];
+
+export type RunCommandData = {
+    body: RunCommandRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/commands/run';
+};
+
+export type RunCommandResponses = {
+    /**
+     * The app's immediate answer
+     */
+    200: AppInteractionResponse;
+};
+
+export type RunCommandResponse = RunCommandResponses[keyof RunCommandResponses];
+
+export type BlockActionData = {
+    body: BlockActionRequest;
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/actions';
+};
+
+export type BlockActionResponses = {
+    /**
+     * The app's immediate answer
+     */
+    200: AppInteractionResponse;
+};
+
+export type BlockActionResponse = BlockActionResponses[keyof BlockActionResponses];
+
+export type ListOutgoingWebhooksData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/outgoing-webhooks';
+};
+
+export type ListOutgoingWebhooksResponses = {
+    /**
+     * Webhooks
+     */
+    200: ListOutgoingWebhooksResponse;
+};
+
+export type ListOutgoingWebhooksResponse2 = ListOutgoingWebhooksResponses[keyof ListOutgoingWebhooksResponses];
+
+export type CreateOutgoingWebhookData = {
+    body: CreateOutgoingWebhookRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/outgoing-webhooks';
+};
+
+export type CreateOutgoingWebhookResponses = {
+    /**
+     * The webhook
+     */
+    200: OutgoingWebhookResponse;
+};
+
+export type CreateOutgoingWebhookResponse = CreateOutgoingWebhookResponses[keyof CreateOutgoingWebhookResponses];
+
+export type DeleteOutgoingWebhookData = {
+    body?: never;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/outgoing-webhooks/{webhookId}';
+};
+
+export type DeleteOutgoingWebhookResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteOutgoingWebhookResponse = DeleteOutgoingWebhookResponses[keyof DeleteOutgoingWebhookResponses];
+
+export type UpdateOutgoingWebhookData = {
+    body: UpdateOutgoingWebhookRequest;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/outgoing-webhooks/{webhookId}';
+};
+
+export type UpdateOutgoingWebhookResponses = {
+    /**
+     * The webhook
+     */
+    200: OutgoingWebhookResponse;
+};
+
+export type UpdateOutgoingWebhookResponse = UpdateOutgoingWebhookResponses[keyof UpdateOutgoingWebhookResponses];
+
+export type RegenerateOutgoingWebhookData = {
+    body?: never;
+    path: {
+        ws: string;
+        webhookId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/outgoing-webhooks/{webhookId}/regenerate';
+};
+
+export type RegenerateOutgoingWebhookResponses = {
+    /**
+     * The webhook
+     */
+    200: OutgoingWebhookResponse;
+};
+
+export type RegenerateOutgoingWebhookResponse = RegenerateOutgoingWebhookResponses[keyof RegenerateOutgoingWebhookResponses];
+
+export type ListAppUserGrantsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/app-grants';
+};
+
+export type ListAppUserGrantsResponses = {
+    /**
+     * Grants
+     */
+    200: ListAppUserGrantsResponse;
+};
+
+export type ListAppUserGrantsResponse2 = ListAppUserGrantsResponses[keyof ListAppUserGrantsResponses];
+
+export type RevokeAppUserGrantData = {
+    body?: never;
+    path: {
+        grantId: string;
+    };
+    query?: never;
+    url: '/v1/me/app-grants/{grantId}';
+};
+
+export type RevokeAppUserGrantResponses = {
+    /**
+     * Revoked
+     */
+    204: void;
+};
+
+export type RevokeAppUserGrantResponse = RevokeAppUserGrantResponses[keyof RevokeAppUserGrantResponses];
+
+export type OauthAuthorizeInfoData = {
+    body?: never;
+    path?: never;
+    query: {
+        client_id: string;
+        scope?: string;
+        user_scope?: string;
+        redirect_uri?: string;
+    };
+    url: '/v1/oauth/authorize';
+};
+
+export type OauthAuthorizeInfoResponses = {
+    /**
+     * The app, scopes and my workspaces
+     */
+    200: OAuthAuthorizeInfoResponse;
+};
+
+export type OauthAuthorizeInfoResponse = OauthAuthorizeInfoResponses[keyof OauthAuthorizeInfoResponses];
+
+export type OauthApproveData = {
+    body: OAuthApproveRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/oauth/authorize';
+};
+
+export type OauthApproveResponses = {
+    /**
+     * Where to send the browser
+     */
+    200: OAuthApproveResponse;
+};
+
+export type OauthApproveResponse = OauthApproveResponses[keyof OauthApproveResponses];
+
+export type KitOptionsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query: {
+        source: 'users' | 'conversations' | 'channels';
+        q?: string;
+        include?: string;
+        excludeBots?: 'true' | 'false';
+        ids?: string;
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/v1/w/{ws}/kit/options';
+};
+
+export type KitOptionsResponses = {
+    /**
+     * A page of choices
+     */
+    200: KitOptionsResponse;
+};
+
+export type KitOptionsResponse2 = KitOptionsResponses[keyof KitOptionsResponses];
+
+export type ExternalOptionsData = {
+    body: ExternalOptionsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/options';
+};
+
+export type ExternalOptionsResponses = {
+    /**
+     * The app's options
+     */
+    200: ExternalOptionsResponse;
+};
+
+export type ExternalOptionsResponse2 = ExternalOptionsResponses[keyof ExternalOptionsResponses];
+
+export type AppHomeData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/home';
+};
+
+export type AppHomeResponses = {
+    /**
+     * The Home tab
+     */
+    200: AppHomeResponse;
+};
+
+export type AppHomeResponse2 = AppHomeResponses[keyof AppHomeResponses];
+
+export type HomeActionData = {
+    body: HomeActionRequest;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/home/actions';
+};
+
+export type HomeActionResponses = {
+    /**
+     * Sent
+     */
+    204: void;
+};
+
+export type HomeActionResponse = HomeActionResponses[keyof HomeActionResponses];
+
+export type LifecycleEmailsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/lifecycle-emails';
+};
+
+export type LifecycleEmailsResponses = {
+    /**
+     * My switches
+     */
+    200: LifecycleEmailPrefs;
+};
+
+export type LifecycleEmailsResponse = LifecycleEmailsResponses[keyof LifecycleEmailsResponses];
+
+export type SetLifecycleEmailsData = {
+    body: LifecycleEmailPrefs;
+    path?: never;
+    query?: never;
+    url: '/v1/account/lifecycle-emails';
+};
+
+export type SetLifecycleEmailsResponses = {
+    /**
+     * Saved
+     */
+    200: LifecycleEmailPrefs;
+};
+
+export type SetLifecycleEmailsResponse = SetLifecycleEmailsResponses[keyof SetLifecycleEmailsResponses];
+
+export type AccountData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account';
+};
+
+export type AccountResponses = {
+    /**
+     * Account
+     */
+    200: AccountResponse;
+};
+
+export type AccountResponse2 = AccountResponses[keyof AccountResponses];
+
+export type AccountSessionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/sessions';
+};
+
+export type AccountSessionsResponses = {
+    /**
+     * Sessions
+     */
+    200: ListSessionsResponse;
+};
+
+export type AccountSessionsResponse = AccountSessionsResponses[keyof AccountSessionsResponses];
+
+export type RevokeOtherSessionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/sessions/revoke-others';
+};
+
+export type RevokeOtherSessionsResponses = {
+    /**
+     * How many sessions were revoked
+     */
+    200: RevokeSessionsResponse;
+};
+
+export type RevokeOtherSessionsResponse = RevokeOtherSessionsResponses[keyof RevokeOtherSessionsResponses];
+
+export type RevokeSessionData = {
+    body?: never;
+    path: {
+        sessionId: string;
+    };
+    query?: never;
+    url: '/v1/account/sessions/{sessionId}';
+};
+
+export type RevokeSessionResponses = {
+    /**
+     * Revoked
+     */
+    200: RevokeSessionsResponse;
+};
+
+export type RevokeSessionResponse = RevokeSessionResponses[keyof RevokeSessionResponses];
+
+export type DeleteAccountData = {
+    body: DeleteAccountRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/delete';
+};
+
+export type DeleteAccountResponses = {
+    /**
+     * Deleted
+     */
+    200: DeleteAccountResponse;
+};
+
+export type DeleteAccountResponse2 = DeleteAccountResponses[keyof DeleteAccountResponses];
+
+export type AccountEmailsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/emails';
+};
+
+export type AccountEmailsResponses = {
+    /**
+     * Emails
+     */
+    200: ListAccountEmailsResponse;
+};
+
+export type AccountEmailsResponse = AccountEmailsResponses[keyof AccountEmailsResponses];
+
+export type AddAccountEmailData = {
+    body: AddAccountEmailRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/emails';
+};
+
+export type AddAccountEmailResponses = {
+    /**
+     * Pending address
+     */
+    200: AccountEmailResponse;
+};
+
+export type AddAccountEmailResponse = AddAccountEmailResponses[keyof AddAccountEmailResponses];
+
+export type VerifyAccountEmailData = {
+    body: VerifyAccountEmailRequest;
+    path: {
+        emailId: string;
+    };
+    query?: never;
+    url: '/v1/account/emails/{emailId}/verify';
+};
+
+export type VerifyAccountEmailResponses = {
+    /**
+     * Verified
+     */
+    200: AccountEmailResponse;
+};
+
+export type VerifyAccountEmailResponse = VerifyAccountEmailResponses[keyof VerifyAccountEmailResponses];
+
+export type RemoveAccountEmailData = {
+    body?: never;
+    path: {
+        emailId: string;
+    };
+    query?: never;
+    url: '/v1/account/emails/{emailId}';
+};
+
+export type RemoveAccountEmailResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type RemoveAccountEmailResponse = RemoveAccountEmailResponses[keyof RemoveAccountEmailResponses];
+
+export type MakePrimaryEmailData = {
+    body?: never;
+    path: {
+        emailId: string;
+    };
+    query?: never;
+    url: '/v1/account/emails/{emailId}/primary';
+};
+
+export type MakePrimaryEmailResponses = {
+    /**
+     * Emails
+     */
+    200: ListAccountEmailsResponse;
+};
+
+export type MakePrimaryEmailResponse = MakePrimaryEmailResponses[keyof MakePrimaryEmailResponses];
+
+export type RemovePasswordData = {
+    body: RemovePasswordRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/password';
+};
+
+export type RemovePasswordResponses = {
+    /**
+     * Removed
+     */
+    200: PasswordResponse;
+};
+
+export type RemovePasswordResponse = RemovePasswordResponses[keyof RemovePasswordResponses];
+
+export type SetPasswordData = {
+    body: SetPasswordRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/password';
+};
+
+export type SetPasswordResponses = {
+    /**
+     * Saved
+     */
+    200: PasswordResponse;
+};
+
+export type SetPasswordResponse = SetPasswordResponses[keyof SetPasswordResponses];
+
+export type StepUpCodeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/step-up-code';
+};
+
+export type StepUpCodeResponses = {
+    /**
+     * Sent
+     */
+    200: StepUpCodeResponse;
+};
+
+export type StepUpCodeResponse2 = StepUpCodeResponses[keyof StepUpCodeResponses];
+
+export type SendPhoneCodeData = {
+    body: SendPhoneCodeRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/phone/code';
+};
+
+export type SendPhoneCodeResponses = {
+    /**
+     * Sent
+     */
+    200: SendPhoneCodeResponse;
+};
+
+export type SendPhoneCodeResponse2 = SendPhoneCodeResponses[keyof SendPhoneCodeResponses];
+
+export type RemovePhoneData = {
+    body: RemovePhoneRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/phone';
+};
+
+export type RemovePhoneResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type RemovePhoneResponse = RemovePhoneResponses[keyof RemovePhoneResponses];
+
+export type VerifyPhoneData = {
+    body: VerifyPhoneRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/phone';
+};
+
+export type VerifyPhoneResponses = {
+    /**
+     * Verified
+     */
+    200: PhoneResponse;
+};
+
+export type VerifyPhoneResponse = VerifyPhoneResponses[keyof VerifyPhoneResponses];
+
+export type ImportGooglePhoneData = {
+    body: ImportGooglePhoneRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/account/phone/import/google';
+};
+
+export type ImportGooglePhoneResponses = {
+    /**
+     * Read
+     */
+    200: ImportGooglePhoneResponse;
+};
+
+export type ImportGooglePhoneResponse2 = ImportGooglePhoneResponses[keyof ImportGooglePhoneResponses];
+
+export type AccountExportData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/export';
+};
+
+export type AccountExportResponses = {
+    /**
+     * Latest export
+     */
+    200: DataExportResponse;
+};
+
+export type AccountExportResponse = AccountExportResponses[keyof AccountExportResponses];
+
+export type CreateAccountExportData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/export';
+};
+
+export type CreateAccountExportResponses = {
+    /**
+     * The new export
+     */
+    200: DataExportResponse;
+};
+
+export type CreateAccountExportResponse = CreateAccountExportResponses[keyof CreateAccountExportResponses];
+
+export type NotifyKindsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/notifications/kinds';
+};
+
+export type NotifyKindsResponses = {
+    /**
+     * My switches
+     */
+    200: NotifyKindPrefsResponse;
+};
+
+export type NotifyKindsResponse = NotifyKindsResponses[keyof NotifyKindsResponses];
+
+export type SetNotifyKindsData = {
+    body: NotifyKindPrefs;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/notifications/kinds';
+};
+
+export type SetNotifyKindsResponses = {
+    /**
+     * Saved
+     */
+    200: NotifyKindPrefsResponse;
+};
+
+export type SetNotifyKindsResponse = SetNotifyKindsResponses[keyof SetNotifyKindsResponses];
+
+export type NotifyKeywordsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/notifications/keywords';
+};
+
+export type NotifyKeywordsResponses = {
+    /**
+     * My keywords
+     */
+    200: NotifyKeywordsResponse;
+};
+
+export type NotifyKeywordsResponse2 = NotifyKeywordsResponses[keyof NotifyKeywordsResponses];
+
+export type SetNotifyKeywordsData = {
+    body: NotifyKeywords;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/notifications/keywords';
+};
+
+export type SetNotifyKeywordsResponses = {
+    /**
+     * Saved (normalized)
+     */
+    200: NotifyKeywordsResponse;
+};
+
+export type SetNotifyKeywordsResponse = SetNotifyKeywordsResponses[keyof SetNotifyKeywordsResponses];
+
+export type NotificationSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/notifications';
+};
+
+export type NotificationSettingsResponses = {
+    /**
+     * Notification settings
+     */
+    200: NotificationSettingsResponse;
+};
+
+export type NotificationSettingsResponse2 = NotificationSettingsResponses[keyof NotificationSettingsResponses];
+
+export type UpdateNotificationSettingsData = {
+    body: NotificationSettings;
+    path?: never;
+    query?: never;
+    url: '/v1/account/notifications';
+};
+
+export type UpdateNotificationSettingsResponses = {
+    /**
+     * Saved
+     */
+    200: NotificationSettingsResponse;
+};
+
+export type UpdateNotificationSettingsResponse = UpdateNotificationSettingsResponses[keyof UpdateNotificationSettingsResponses];
+
+export type NavigationSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/navigation';
+};
+
+export type NavigationSettingsResponses = {
+    /**
+     * Navigation settings
+     */
+    200: NavigationSettingsResponse;
+};
+
+export type NavigationSettingsResponse2 = NavigationSettingsResponses[keyof NavigationSettingsResponses];
+
+export type UpdateNavigationSettingsData = {
+    body: NavigationSettings;
+    path?: never;
+    query?: never;
+    url: '/v1/account/navigation';
+};
+
+export type UpdateNavigationSettingsResponses = {
+    /**
+     * Saved
+     */
+    200: NavigationSettingsResponse;
+};
+
+export type UpdateNavigationSettingsResponse = UpdateNavigationSettingsResponses[keyof UpdateNavigationSettingsResponses];
+
+export type AppearanceSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/account/appearance';
+};
+
+export type AppearanceSettingsResponses = {
+    /**
+     * Appearance settings
+     */
+    200: AppearanceSettingsResponse;
+};
+
+export type AppearanceSettingsResponse2 = AppearanceSettingsResponses[keyof AppearanceSettingsResponses];
+
+export type UpdateAppearanceSettingsData = {
+    body: AppearanceSettings;
+    path?: never;
+    query?: never;
+    url: '/v1/account/appearance';
+};
+
+export type UpdateAppearanceSettingsResponses = {
+    /**
+     * Saved
+     */
+    200: AppearanceSettingsResponse;
+};
+
+export type UpdateAppearanceSettingsResponse = UpdateAppearanceSettingsResponses[keyof UpdateAppearanceSettingsResponses];
+
+export type ListImportsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports';
+};
+
+export type ListImportsResponses = {
+    /**
+     * Imports
+     */
+    200: ListImportsResponse;
+};
+
+export type ListImportsResponse2 = ListImportsResponses[keyof ListImportsResponses];
+
+export type CreateImportData = {
+    body: CreateImportRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports';
+};
+
+export type CreateImportResponses = {
+    /**
+     * The new import (scanning)
+     */
+    200: ImportResponse;
+};
+
+export type CreateImportResponse = CreateImportResponses[keyof CreateImportResponses];
+
+export type GetImportData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}';
+};
+
+export type GetImportResponses = {
+    /**
+     * The import
+     */
+    200: ImportResponse;
+};
+
+export type GetImportResponse = GetImportResponses[keyof GetImportResponses];
+
+export type StartImportData = {
+    body: StartImportRequest;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/start';
+};
+
+export type StartImportResponses = {
+    /**
+     * The import (importing)
+     */
+    200: ImportResponse;
+};
+
+export type StartImportResponse = StartImportResponses[keyof StartImportResponses];
+
+export type RescanImportData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/rescan';
+};
+
+export type RescanImportResponses = {
+    /**
+     * The import (review, freshly read)
+     */
+    200: ImportResponse;
+};
+
+export type RescanImportResponse = RescanImportResponses[keyof RescanImportResponses];
+
+export type CancelImportData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/cancel';
+};
+
+export type CancelImportResponses = {
+    /**
+     * The import (cancelled)
+     */
+    200: ImportResponse;
+};
+
+export type CancelImportResponse = CancelImportResponses[keyof CancelImportResponses];
+
+export type ConnectDiscordData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/connect';
+};
+
+export type ConnectDiscordResponses = {
+    /**
+     * Where to add the bot
+     */
+    200: DiscordConnectResponse;
+};
+
+export type ConnectDiscordResponse = ConnectDiscordResponses[keyof ConnectDiscordResponses];
+
+export type StopSlackSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-sync';
+};
+
+export type StopSlackSyncResponses = {
+    /**
+     * Stopped
+     */
+    200: SlackSyncSettings;
+};
+
+export type StopSlackSyncResponse = StopSlackSyncResponses[keyof StopSlackSyncResponses];
+
+export type GetSlackSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-sync';
+};
+
+export type GetSlackSyncResponses = {
+    /**
+     * Its state and last run
+     */
+    200: SlackSyncSettings;
+};
+
+export type GetSlackSyncResponse = GetSlackSyncResponses[keyof GetSlackSyncResponses];
+
+export type UpdateSlackSyncData = {
+    body: UpdateSlackSyncRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-sync';
+};
+
+export type UpdateSlackSyncResponses = {
+    /**
+     * Saved
+     */
+    200: SlackSyncSettings;
+};
+
+export type UpdateSlackSyncResponse = UpdateSlackSyncResponses[keyof UpdateSlackSyncResponses];
+
+export type RunSlackSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-sync/run';
+};
+
+export type RunSlackSyncResponses = {
+    /**
+     * The sync (running)
+     */
+    200: SlackSyncSettings;
+};
+
+export type RunSlackSyncResponse = RunSlackSyncResponses[keyof RunSlackSyncResponses];
+
+export type StopDiscordSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/sync';
+};
+
+export type StopDiscordSyncResponses = {
+    /**
+     * Stopped
+     */
+    200: DiscordSyncSettings;
+};
+
+export type StopDiscordSyncResponse = StopDiscordSyncResponses[keyof StopDiscordSyncResponses];
+
+export type GetDiscordSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/sync';
+};
+
+export type GetDiscordSyncResponses = {
+    /**
+     * Its state and last run
+     */
+    200: DiscordSyncSettings;
+};
+
+export type GetDiscordSyncResponse = GetDiscordSyncResponses[keyof GetDiscordSyncResponses];
+
+export type UpdateDiscordSyncData = {
+    body: UpdateDiscordSyncRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/sync';
+};
+
+export type UpdateDiscordSyncResponses = {
+    /**
+     * Saved
+     */
+    200: DiscordSyncSettings;
+};
+
+export type UpdateDiscordSyncResponse = UpdateDiscordSyncResponses[keyof UpdateDiscordSyncResponses];
+
+export type RunDiscordSyncData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/sync/run';
+};
+
+export type RunDiscordSyncResponses = {
+    /**
+     * The sync (running)
+     */
+    200: DiscordSyncSettings;
+};
+
+export type RunDiscordSyncResponse = RunDiscordSyncResponses[keyof RunDiscordSyncResponses];
+
+export type ListImportPeopleData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/people';
+};
+
+export type ListImportPeopleResponses = {
+    /**
+     * Most messages first
+     */
+    200: ImportPeopleResponse;
+};
+
+export type ListImportPeopleResponse = ListImportPeopleResponses[keyof ListImportPeopleResponses];
+
+export type MatchImportPeopleData = {
+    body: MatchImportPeopleRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/people';
+};
+
+export type MatchImportPeopleResponses = {
+    /**
+     * Saved
+     */
+    200: MatchImportPeopleResponse;
+};
+
+export type MatchImportPeopleResponse2 = MatchImportPeopleResponses[keyof MatchImportPeopleResponses];
+
+export type ListDiscordClaimsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/claims';
+};
+
+export type ListDiscordClaimsResponses = {
+    /**
+     * Mine
+     */
+    200: DiscordClaimsResponse;
+};
+
+export type ListDiscordClaimsResponse = ListDiscordClaimsResponses[keyof ListDiscordClaimsResponses];
+
+export type ConnectDiscordClaimData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/claim/connect';
+};
+
+export type ConnectDiscordClaimResponses = {
+    /**
+     * Where to sign in
+     */
+    200: DiscordConnectResponse;
+};
+
+export type ConnectDiscordClaimResponse = ConnectDiscordClaimResponses[keyof ConnectDiscordClaimResponses];
+
+export type GetDiscordClaimData = {
+    body?: never;
+    path: {
+        ws: string;
+        ticket: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/claim/{ticket}';
+};
+
+export type GetDiscordClaimResponses = {
+    /**
+     * Counts
+     */
+    200: DiscordClaimPreview;
+};
+
+export type GetDiscordClaimResponse = GetDiscordClaimResponses[keyof GetDiscordClaimResponses];
+
+export type ConfirmDiscordClaimData = {
+    body?: never;
+    path: {
+        ws: string;
+        ticket: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/claim/{ticket}';
+};
+
+export type ConfirmDiscordClaimResponses = {
+    /**
+     * Claimed
+     */
+    200: DiscordClaimPreview;
+};
+
+export type ConfirmDiscordClaimResponse = ConfirmDiscordClaimResponses[keyof ConfirmDiscordClaimResponses];
+
+export type UndoDiscordClaimData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/discord/claim';
+};
+
+export type UndoDiscordClaimResponses = {
+    /**
+     * Mine now
+     */
+    200: DiscordClaimsResponse;
+};
+
+export type UndoDiscordClaimResponse = UndoDiscordClaimResponses[keyof UndoDiscordClaimResponses];
+
+export type MyImportsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/my-imports';
+};
+
+export type MyImportsResponses = {
+    /**
+     * My imports
+     */
+    200: ListImportsResponse;
+};
+
+export type MyImportsResponse = MyImportsResponses[keyof MyImportsResponses];
+
+export type GetSlackAppData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-app';
+};
+
+export type GetSlackAppResponses = {
+    /**
+     * Whether it's set (owners and admins also see its Client ID)
+     */
+    200: SlackAppSettings;
+};
+
+export type GetSlackAppResponse = GetSlackAppResponses[keyof GetSlackAppResponses];
+
+export type UpdateSlackAppData = {
+    body: UpdateSlackAppRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-app';
+};
+
+export type UpdateSlackAppResponses = {
+    /**
+     * Saved
+     */
+    200: SlackAppSettings;
+};
+
+export type UpdateSlackAppResponse = UpdateSlackAppResponses[keyof UpdateSlackAppResponses];
+
+export type ConnectSlackData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports-slack-connect';
+};
+
+export type ConnectSlackResponses = {
+    /**
+     * Where to authorise
+     */
+    200: SlackConnectResponse;
+};
+
+export type ConnectSlackResponse = ConnectSlackResponses[keyof ConnectSlackResponses];
+
+export type ImportTrashData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/trash';
+};
+
+export type ImportTrashResponses = {
+    /**
+     * Counts
+     */
+    200: ImportTrashResponse;
+};
+
+export type ImportTrashResponse2 = ImportTrashResponses[keyof ImportTrashResponses];
+
+export type TrashImportData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/trash';
+};
+
+export type TrashImportResponses = {
+    /**
+     * The run
+     */
+    202: ImportUndoResponse;
+};
+
+export type TrashImportResponse = TrashImportResponses[keyof TrashImportResponses];
+
+export type ImportDeletableData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/delete';
+};
+
+export type ImportDeletableResponses = {
+    /**
+     * Counts
+     */
+    200: ImportTrashResponse;
+};
+
+export type ImportDeletableResponse = ImportDeletableResponses[keyof ImportDeletableResponses];
+
+export type DeleteImportData = {
+    body?: never;
+    path: {
+        ws: string;
+        importId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/imports/{importId}/delete';
+};
+
+export type DeleteImportResponses = {
+    /**
+     * The run
+     */
+    202: ImportUndoResponse;
+};
+
+export type DeleteImportResponse = DeleteImportResponses[keyof DeleteImportResponses];
+
+export type SignSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/settings';
+};
+
+export type SignSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SignSettings;
+};
+
+export type SignSettingsResponse = SignSettingsResponses[keyof SignSettingsResponses];
+
+export type UpdateSignSettingsData = {
+    body: UpdateSignSettingsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/settings';
+};
+
+export type UpdateSignSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SignSettings;
+};
+
+export type UpdateSignSettingsResponse = UpdateSignSettingsResponses[keyof UpdateSignSettingsResponses];
+
+export type SignAgentSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/agents';
+};
+
+export type SignAgentSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SignAgentSettings;
+};
+
+export type SignAgentSettingsResponse = SignAgentSettingsResponses[keyof SignAgentSettingsResponses];
+
+export type UpdateSignAgentSettingsData = {
+    body: UpdateSignAgentSettingsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/agents';
+};
+
+export type UpdateSignAgentSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: SignAgentSettings;
+};
+
+export type UpdateSignAgentSettingsResponse = UpdateSignAgentSettingsResponses[keyof UpdateSignAgentSettingsResponses];
+
+export type ListSignRequestsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        filter?: SignBoxFilter;
+        q?: string;
+        cursor?: string;
+    };
+    url: '/v1/w/{ws}/sign/requests';
+};
+
+export type ListSignRequestsResponses = {
+    /**
+     * Requests
+     */
+    200: ListSignRequestsResponse;
+};
+
+export type ListSignRequestsResponse2 = ListSignRequestsResponses[keyof ListSignRequestsResponses];
+
+export type CreateSignRequestData = {
+    body: CreateSignRequestRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests';
+};
+
+export type CreateSignRequestResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type CreateSignRequestResponse = CreateSignRequestResponses[keyof CreateSignRequestResponses];
+
+export type DeleteSignDraftData = {
+    body?: never;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}';
+};
+
+export type DeleteSignDraftResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteSignDraftResponse = DeleteSignDraftResponses[keyof DeleteSignDraftResponses];
+
+export type GetSignRequestData = {
+    body?: never;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}';
+};
+
+export type GetSignRequestResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type GetSignRequestResponse = GetSignRequestResponses[keyof GetSignRequestResponses];
+
+export type SaveSignDraftData = {
+    body: SaveSignDraftRequest;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}';
+};
+
+export type SaveSignDraftResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type SaveSignDraftResponse = SaveSignDraftResponses[keyof SaveSignDraftResponses];
+
+export type AddSignDocumentData = {
+    body: Blob | File;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: {
+        name?: string;
+    };
+    url: '/v1/w/{ws}/sign/requests/{requestId}/documents';
+};
+
+export type AddSignDocumentResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type AddSignDocumentResponse = AddSignDocumentResponses[keyof AddSignDocumentResponses];
+
+export type RemoveSignDocumentData = {
+    body?: never;
+    path: {
+        ws: string;
+        requestId: string;
+        documentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/documents/{documentId}';
+};
+
+export type RemoveSignDocumentResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type RemoveSignDocumentResponse = RemoveSignDocumentResponses[keyof RemoveSignDocumentResponses];
+
+export type GetSignDocumentData = {
+    body?: never;
+    path: {
+        ws: string;
+        requestId: string;
+        documentId: string;
+    };
+    query?: {
+        /**
+         * One of: `1`.
+         */
+        sealed?: string;
+    };
+    url: '/v1/w/{ws}/sign/requests/{requestId}/documents/{documentId}';
+};
+
+export type GetSignDocumentResponses = {
+    /**
+     * The PDF
+     */
+    200: Blob | File;
+};
+
+export type GetSignDocumentResponse = GetSignDocumentResponses[keyof GetSignDocumentResponses];
+
+export type AddSignPageData = {
+    body: AddSignPageRequest;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/pages';
+};
+
+export type AddSignPageResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type AddSignPageResponse = AddSignPageResponses[keyof AddSignPageResponses];
+
+export type SendSignRequestData = {
+    body: SendSignRequestRequest;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/send';
+};
+
+export type SendSignRequestResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type SendSignRequestResponse = SendSignRequestResponses[keyof SendSignRequestResponses];
+
+export type VoidSignRequestData = {
+    body: VoidSignRequestRequest;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/void';
+};
+
+export type VoidSignRequestResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type VoidSignRequestResponse = VoidSignRequestResponses[keyof VoidSignRequestResponses];
+
+export type RemindSignPersonData = {
+    body?: never;
+    path: {
+        ws: string;
+        requestId: string;
+        personId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/people/{personId}/remind';
+};
+
+export type RemindSignPersonResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type RemindSignPersonResponse = RemindSignPersonResponses[keyof RemindSignPersonResponses];
+
+export type FixSignPersonData = {
+    body: FixSignPersonRequest;
+    path: {
+        ws: string;
+        requestId: string;
+        personId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/people/{personId}';
+};
+
+export type FixSignPersonResponses = {
+    /**
+     * The request
+     */
+    200: SignRequestResponse;
+};
+
+export type FixSignPersonResponse = FixSignPersonResponses[keyof FixSignPersonResponses];
+
+export type OpenMySignData = {
+    body: OpenMySignRequest;
+    path: {
+        ws: string;
+        requestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/requests/{requestId}/open';
+};
+
+export type OpenMySignResponses = {
+    /**
+     * The session (native apps)
+     */
+    200: OpenMySignResponse;
+};
+
+export type OpenMySignResponse2 = OpenMySignResponses[keyof OpenMySignResponses];
+
+export type SavedSignatureData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/signature';
+};
+
+export type SavedSignatureResponses = {
+    /**
+     * Mine
+     */
+    200: SavedSignature;
+};
+
+export type SavedSignatureResponse = SavedSignatureResponses[keyof SavedSignatureResponses];
+
+export type SaveSignatureData = {
+    body: SavedSignature;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/sign/signature';
+};
+
+export type SaveSignatureResponses = {
+    /**
+     * Mine
+     */
+    200: SavedSignature;
+};
+
+export type SaveSignatureResponse = SaveSignatureResponses[keyof SaveSignatureResponses];
+
+export type GetAgentToolsPolicyData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/agent-tools';
+};
+
+export type GetAgentToolsPolicyResponses = {
+    /**
+     * The policy
+     */
+    200: AgentToolsPolicy;
+};
+
+export type GetAgentToolsPolicyResponse = GetAgentToolsPolicyResponses[keyof GetAgentToolsPolicyResponses];
+
+export type SetAgentToolsPolicyData = {
+    body: AgentToolsPolicy;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/agent-tools';
+};
+
+export type SetAgentToolsPolicyResponses = {
+    /**
+     * The policy
+     */
+    200: AgentToolsPolicy;
+};
+
+export type SetAgentToolsPolicyResponse = SetAgentToolsPolicyResponses[keyof SetAgentToolsPolicyResponses];
+
+export type SetAgentInternetData = {
+    body: SetAgentInternetRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/internet';
+};
+
+export type SetAgentInternetResponses = {
+    /**
+     * The agent
+     */
+    200: MemberResponse;
+};
+
+export type SetAgentInternetResponse = SetAgentInternetResponses[keyof SetAgentInternetResponses];
+
+export type AgentPagesData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/pages';
+};
+
+export type AgentPagesResponses = {
+    /**
+     * Its pages
+     */
+    200: AgentPagesResponse;
+};
+
+export type AgentPagesResponse2 = AgentPagesResponses[keyof AgentPagesResponses];
+
+export type ListAgentConnectorsData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/connectors';
+};
+
+export type ListAgentConnectorsResponses = {
+    /**
+     * Connectors and skills
+     */
+    200: ListAgentConnectorsResponse;
+};
+
+export type ListAgentConnectorsResponse2 = ListAgentConnectorsResponses[keyof ListAgentConnectorsResponses];
+
+export type AddAgentConnectorData = {
+    body: AddAgentConnectorRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/connectors';
+};
+
+export type AddAgentConnectorResponses = {
+    /**
+     * The connector (+ authUrl)
+     */
+    200: AgentConnectorResponse;
+};
+
+export type AddAgentConnectorResponse = AddAgentConnectorResponses[keyof AddAgentConnectorResponses];
+
+export type RemoveAgentConnectorData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        cid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/connectors/{cid}';
+};
+
+export type RemoveAgentConnectorResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RemoveAgentConnectorResponse = RemoveAgentConnectorResponses[keyof RemoveAgentConnectorResponses];
+
+export type UpdateAgentConnectorData = {
+    body: UpdateAgentConnectorRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+        cid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/connectors/{cid}';
+};
+
+export type UpdateAgentConnectorResponses = {
+    /**
+     * The connector
+     */
+    200: AgentConnectorResponse;
+};
+
+export type UpdateAgentConnectorResponse = UpdateAgentConnectorResponses[keyof UpdateAgentConnectorResponses];
+
+export type ReconnectAgentConnectorData = {
+    body?: ReconnectAgentConnectorRequest;
+    path: {
+        ws: string;
+        agentId: string;
+        cid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/connectors/{cid}/reconnect';
+};
+
+export type ReconnectAgentConnectorResponses = {
+    /**
+     * The connector (+ authUrl)
+     */
+    200: AgentConnectorResponse;
+};
+
+export type ReconnectAgentConnectorResponse = ReconnectAgentConnectorResponses[keyof ReconnectAgentConnectorResponses];
+
+export type ParseOpenApiData = {
+    body: ParseOpenApiRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agent-connectors/openapi';
+};
+
+export type ParseOpenApiResponses = {
+    /**
+     * The operations
+     */
+    200: ParseOpenApiResponse;
+};
+
+export type ParseOpenApiResponse2 = ParseOpenApiResponses[keyof ParseOpenApiResponses];
+
+export type AddRestApiData = {
+    body: AddRestApiRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/rest-apis';
+};
+
+export type AddRestApiResponses = {
+    /**
+     * The connector
+     */
+    200: AgentConnectorResponse;
+};
+
+export type AddRestApiResponse = AddRestApiResponses[keyof AddRestApiResponses];
+
+export type UpdateRestApiData = {
+    body: UpdateRestApiRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        agentId: string;
+        cid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/rest-apis/{cid}';
+};
+
+export type UpdateRestApiResponses = {
+    /**
+     * The connector
+     */
+    200: AgentConnectorResponse;
+};
+
+export type UpdateRestApiResponse = UpdateRestApiResponses[keyof UpdateRestApiResponses];
+
+export type TestRestApiData = {
+    body: TestRestApiRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/rest-apis/test';
+};
+
+export type TestRestApiResponses = {
+    /**
+     * What the API answered
+     */
+    200: TestRestApiResponse;
+};
+
+export type TestRestApiResponse2 = TestRestApiResponses[keyof TestRestApiResponses];
+
+export type ConnectorDirectoryData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agent-connectors/directory';
+};
+
+export type ConnectorDirectoryResponses = {
+    /**
+     * Directory entries
+     */
+    200: ConnectorDirectoryResponse;
+};
+
+export type ConnectorDirectoryResponse2 = ConnectorDirectoryResponses[keyof ConnectorDirectoryResponses];
+
+export type RequestConnectorData = {
+    body: RequestConnectorRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agent-connectors/requests';
+};
+
+export type RequestConnectorResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RequestConnectorResponse = RequestConnectorResponses[keyof RequestConnectorResponses];
+
+export type AddAgentSkillData = {
+    body: AddAgentSkillRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/skills';
+};
+
+export type AddAgentSkillResponses = {
+    /**
+     * The skill
+     */
+    200: AgentSkillResponse;
+};
+
+export type AddAgentSkillResponse = AddAgentSkillResponses[keyof AddAgentSkillResponses];
+
+export type RemoveAgentSkillData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        sid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/skills/{sid}';
+};
+
+export type RemoveAgentSkillResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RemoveAgentSkillResponse = RemoveAgentSkillResponses[keyof RemoveAgentSkillResponses];
+
+export type UpdateAgentSkillData = {
+    body: UpdateAgentSkillRequest;
+    path: {
+        ws: string;
+        agentId: string;
+        sid: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/skills/{sid}';
+};
+
+export type UpdateAgentSkillResponses = {
+    /**
+     * The skill
+     */
+    200: AgentSkillResponse;
+};
+
+export type UpdateAgentSkillResponse = UpdateAgentSkillResponses[keyof UpdateAgentSkillResponses];
+
+export type GetRunCallData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        runId: string;
+        callId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/runs/{runId}/calls/{callId}';
+};
+
+export type GetRunCallResponses = {
+    /**
+     * Input and result
+     */
+    200: RunCallResponse;
+};
+
+export type GetRunCallResponse = GetRunCallResponses[keyof GetRunCallResponses];
+
+export type ListAuditLogData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        type?: AuditLogType;
+        agentId?: string;
+        connectorId?: string;
+        result?: 'allowed' | 'denied' | 'expired' | 'failed';
+        from?: string;
+        to?: string;
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/v1/w/{ws}/audit';
+};
+
+export type ListAuditLogResponses = {
+    /**
+     * Entries, newest first
+     */
+    200: ListAuditLogResponse;
+};
+
+export type ListAuditLogResponse2 = ListAuditLogResponses[keyof ListAuditLogResponses];
+
+export type MyProfileData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/profile';
+};
+
+export type MyProfileResponses = {
+    /**
+     * My member record
+     */
+    200: MemberResponse;
+};
+
+export type MyProfileResponse = MyProfileResponses[keyof MyProfileResponses];
+
+export type UpdateProfileData = {
+    body: UpdateProfileRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/profile';
+};
+
+export type UpdateProfileResponses = {
+    /**
+     * My updated member record
+     */
+    200: MemberResponse;
+};
+
+export type UpdateProfileResponse = UpdateProfileResponses[keyof UpdateProfileResponses];
+
+export type CheckHandleData = {
+    body?: never;
+    path: {
+        ws: string;
+        handle: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/handles/{handle}';
+};
+
+export type CheckHandleResponses = {
+    /**
+     * Availability
+     */
+    200: HandleAvailabilityResponse;
+};
+
+export type CheckHandleResponse = CheckHandleResponses[keyof CheckHandleResponses];
+
+export type WorkspaceSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings';
+};
+
+export type WorkspaceSettingsResponses = {
+    /**
+     * Workspace
+     */
+    200: WorkspaceResponse;
+};
+
+export type WorkspaceSettingsResponse = WorkspaceSettingsResponses[keyof WorkspaceSettingsResponses];
+
+export type UpdateWorkspaceData = {
+    body: UpdateWorkspaceRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings';
+};
+
+export type UpdateWorkspaceResponses = {
+    /**
+     * Updated workspace
+     */
+    200: WorkspaceResponse;
+};
+
+export type UpdateWorkspaceResponse = UpdateWorkspaceResponses[keyof UpdateWorkspaceResponses];
+
+export type TransferOwnershipData = {
+    body: TransferOwnershipRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/transfer-ownership';
+};
+
+export type TransferOwnershipResponses = {
+    /**
+     * Workspace with the new primary owner
+     */
+    200: WorkspaceResponse;
+};
+
+export type TransferOwnershipResponse = TransferOwnershipResponses[keyof TransferOwnershipResponses];
+
+export type DeleteWorkspaceData = {
+    body: DeleteWorkspaceRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/delete';
+};
+
+export type DeleteWorkspaceResponses = {
+    /**
+     * Deleted
+     */
+    200: DeleteWorkspaceResponse;
+};
+
+export type DeleteWorkspaceResponse2 = DeleteWorkspaceResponses[keyof DeleteWorkspaceResponses];
+
+export type EmailDomainsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/email-domains';
+};
+
+export type EmailDomainsResponses = {
+    /**
+     * Allowed domains
+     */
+    200: EmailDomainsResponse;
+};
+
+export type EmailDomainsResponse2 = EmailDomainsResponses[keyof EmailDomainsResponses];
+
+export type UpdateEmailDomainsData = {
+    body: UpdateEmailDomainsRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/email-domains';
+};
+
+export type UpdateEmailDomainsResponses = {
+    /**
+     * Allowed domains
+     */
+    200: EmailDomainsResponse;
+};
+
+export type UpdateEmailDomainsResponse = UpdateEmailDomainsResponses[keyof UpdateEmailDomainsResponses];
+
+export type WorkspaceSetupData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/setup';
+};
+
+export type WorkspaceSetupResponses = {
+    /**
+     * The guide
+     */
+    200: WorkspaceSetupResponse;
+};
+
+export type WorkspaceSetupResponse2 = WorkspaceSetupResponses[keyof WorkspaceSetupResponses];
+
+export type UpdateWorkspaceSetupData = {
+    body: UpdateWorkspaceSetupRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/setup';
+};
+
+export type UpdateWorkspaceSetupResponses = {
+    /**
+     * The guide
+     */
+    200: WorkspaceSetupResponse;
+};
+
+export type UpdateWorkspaceSetupResponse = UpdateWorkspaceSetupResponses[keyof UpdateWorkspaceSetupResponses];
+
+export type SendDnsStepsData = {
+    body: SendDnsStepsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/setup/send-dns';
+};
+
+export type SendDnsStepsResponses = {
+    /**
+     * Sent
+     */
+    204: void;
+};
+
+export type SendDnsStepsResponse = SendDnsStepsResponses[keyof SendDnsStepsResponses];
+
+export type WorkspaceExportData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/export';
+};
+
+export type WorkspaceExportResponses = {
+    /**
+     * Latest export
+     */
+    200: DataExportResponse;
+};
+
+export type WorkspaceExportResponse = WorkspaceExportResponses[keyof WorkspaceExportResponses];
+
+export type CreateWorkspaceExportData = {
+    body?: CreateWorkspaceExportRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/export';
+};
+
+export type CreateWorkspaceExportResponses = {
+    /**
+     * The new export
+     */
+    200: DataExportResponse;
+};
+
+export type CreateWorkspaceExportResponse = CreateWorkspaceExportResponses[keyof CreateWorkspaceExportResponses];
+
+export type WorkflowAiData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/ai';
+};
+
+export type WorkflowAiResponses = {
+    /**
+     * AI steps
+     */
+    200: WorkflowAiResponse;
+};
+
+export type WorkflowAiResponse2 = WorkflowAiResponses[keyof WorkflowAiResponses];
+
+export type ListWorkflowsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows';
+};
+
+export type ListWorkflowsResponses = {
+    /**
+     * Workflows
+     */
+    200: ListWorkflowsResponse;
+};
+
+export type ListWorkflowsResponse2 = ListWorkflowsResponses[keyof ListWorkflowsResponses];
+
+export type CreateWorkflowData = {
+    body: CreateWorkflowRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows';
+};
+
+export type CreateWorkflowResponses = {
+    /**
+     * The workflow
+     */
+    200: WorkflowResponse;
+};
+
+export type CreateWorkflowResponse = CreateWorkflowResponses[keyof CreateWorkflowResponses];
+
+export type DeleteWorkflowData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}';
+};
+
+export type DeleteWorkflowResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteWorkflowResponse = DeleteWorkflowResponses[keyof DeleteWorkflowResponses];
+
+export type GetWorkflowData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}';
+};
+
+export type GetWorkflowResponses = {
+    /**
+     * The workflow
+     */
+    200: WorkflowResponse;
+};
+
+export type GetWorkflowResponse = GetWorkflowResponses[keyof GetWorkflowResponses];
+
+export type UpdateWorkflowData = {
+    body: UpdateWorkflowRequest;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}';
+};
+
+export type UpdateWorkflowResponses = {
+    /**
+     * The workflow
+     */
+    200: WorkflowResponse;
+};
+
+export type UpdateWorkflowResponse = UpdateWorkflowResponses[keyof UpdateWorkflowResponses];
+
+export type PublishWorkflowData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}/publish';
+};
+
+export type PublishWorkflowResponses = {
+    /**
+     * The workflow (and a new webhook URL)
+     */
+    200: WorkflowResponse;
+};
+
+export type PublishWorkflowResponse = PublishWorkflowResponses[keyof PublishWorkflowResponses];
+
+export type UnpublishWorkflowData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}/unpublish';
+};
+
+export type UnpublishWorkflowResponses = {
+    /**
+     * The workflow
+     */
+    200: WorkflowResponse;
+};
+
+export type UnpublishWorkflowResponse = UnpublishWorkflowResponses[keyof UnpublishWorkflowResponses];
+
+export type RegenerateWorkflowHookData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}/webhook';
+};
+
+export type RegenerateWorkflowHookResponses = {
+    /**
+     * The workflow and its URL
+     */
+    200: WorkflowResponse;
+};
+
+export type RegenerateWorkflowHookResponse = RegenerateWorkflowHookResponses[keyof RegenerateWorkflowHookResponses];
+
+export type RunWorkflowData = {
+    body: RunWorkflowRequest;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}/run';
+};
+
+export type RunWorkflowResponses = {
+    /**
+     * The run
+     */
+    200: WorkflowRunResponse;
+};
+
+export type RunWorkflowResponse = RunWorkflowResponses[keyof RunWorkflowResponses];
+
+export type ListWorkflowRunsData = {
+    body?: never;
+    path: {
+        ws: string;
+        workflowId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflows/{workflowId}/runs';
+};
+
+export type ListWorkflowRunsResponses = {
+    /**
+     * Runs, newest first
+     */
+    200: ListWorkflowRunsResponse;
+};
+
+export type ListWorkflowRunsResponse2 = ListWorkflowRunsResponses[keyof ListWorkflowRunsResponses];
+
+export type WorkflowSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflow-settings';
+};
+
+export type WorkflowSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: WorkflowSettingsResponse;
+};
+
+export type WorkflowSettingsResponse2 = WorkflowSettingsResponses[keyof WorkflowSettingsResponses];
+
+export type UpdateWorkflowSettingsData = {
+    body: UpdateWorkflowSettingsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/workflow-settings';
+};
+
+export type UpdateWorkflowSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: WorkflowSettingsResponse;
+};
+
+export type UpdateWorkflowSettingsResponse = UpdateWorkflowSettingsResponses[keyof UpdateWorkflowSettingsResponses];
+
+export type ListToolsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools';
+};
+
+export type ListToolsResponses = {
+    /**
+     * Tools
+     */
+    200: ListToolsResponse;
+};
+
+export type ListToolsResponse2 = ListToolsResponses[keyof ListToolsResponses];
+
+export type GetToolData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/tool';
+};
+
+export type GetToolResponses = {
+    /**
+     * The tool
+     */
+    200: ToolResponse;
+};
+
+export type GetToolResponse = GetToolResponses[keyof GetToolResponses];
+
+export type PutToolData = {
+    body: PutToolRequest;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/tool';
+};
+
+export type PutToolResponses = {
+    /**
+     * The tool
+     */
+    200: ToolResponse;
+};
+
+export type PutToolResponse = PutToolResponses[keyof PutToolResponses];
+
+export type UploadToolVersionData = {
+    body: string;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/apps/{appId}/tool/versions';
+};
+
+export type UploadToolVersionResponses = {
+    /**
+     * The new version, now running
+     */
+    200: ToolVersionResponse;
+};
+
+export type UploadToolVersionResponse = UploadToolVersionResponses[keyof UploadToolVersionResponses];
+
+export type ListToolPlacementsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        pageId?: string;
+        channelId?: string;
+    };
+    url: '/v1/w/{ws}/tools/placements';
+};
+
+export type ListToolPlacementsResponses = {
+    /**
+     * Placements
+     */
+    200: ListToolPlacementsResponse;
+};
+
+export type ListToolPlacementsResponse2 = ListToolPlacementsResponses[keyof ListToolPlacementsResponses];
+
+export type CreateToolPlacementData = {
+    body: CreateToolPlacementRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/placements';
+};
+
+export type CreateToolPlacementResponses = {
+    /**
+     * The placement
+     */
+    200: ToolPlacementResponse;
+};
+
+export type CreateToolPlacementResponse = CreateToolPlacementResponses[keyof CreateToolPlacementResponses];
+
+export type DeleteToolPlacementData = {
+    body?: never;
+    path: {
+        ws: string;
+        placementId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/placements/{placementId}';
+};
+
+export type DeleteToolPlacementResponses = {
+    /**
+     * Removed
+     */
+    204: void;
+};
+
+export type DeleteToolPlacementResponse = DeleteToolPlacementResponses[keyof DeleteToolPlacementResponses];
+
+export type OpenToolData = {
+    body?: never;
+    path: {
+        ws: string;
+        placementId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/placements/{placementId}/open';
+};
+
+export type OpenToolResponses = {
+    /**
+     * What to show
+     */
+    200: OpenToolResponse;
+};
+
+export type OpenToolResponse2 = OpenToolResponses[keyof OpenToolResponses];
+
+export type OpenAppToolData = {
+    body?: never;
+    path: {
+        ws: string;
+        appId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/{appId}/view';
+};
+
+export type OpenAppToolResponses = {
+    /**
+     * What to show
+     */
+    200: OpenToolResponse;
+};
+
+export type OpenAppToolResponse = OpenAppToolResponses[keyof OpenAppToolResponses];
+
+export type ToolRailData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/rail';
+};
+
+export type ToolRailResponses = {
+    /**
+     * Rail
+     */
+    200: ToolRailResponse;
+};
+
+export type ToolRailResponse2 = ToolRailResponses[keyof ToolRailResponses];
+
+export type PutToolPinsData = {
+    body: PutToolPinsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/pins';
+};
+
+export type PutToolPinsResponses = {
+    /**
+     * Rail
+     */
+    200: ToolRailResponse;
+};
+
+export type PutToolPinsResponse = PutToolPinsResponses[keyof PutToolPinsResponses];
+
+export type GetToolSettingsData = {
+    body?: never;
+    path: {
+        ws: string;
+        placementId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/placements/{placementId}/settings';
+};
+
+export type GetToolSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: ToolSettingsResponse;
+};
+
+export type GetToolSettingsResponse = GetToolSettingsResponses[keyof GetToolSettingsResponses];
+
+export type PutToolSettingsData = {
+    body: PutToolSettingsRequest;
+    path: {
+        ws: string;
+        placementId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/tools/placements/{placementId}/settings';
+};
+
+export type PutToolSettingsResponses = {
+    /**
+     * Settings
+     */
+    200: ToolSettingsResponse;
+};
+
+export type PutToolSettingsResponse = PutToolSettingsResponses[keyof PutToolSettingsResponses];
+
+export type AgentJobsData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs';
+};
+
+export type AgentJobsResponses = {
+    /**
+     * Jobs
+     */
+    200: AgentJobsResponse;
+};
+
+export type AgentJobsResponse2 = AgentJobsResponses[keyof AgentJobsResponses];
+
+export type CreateAgentJobData = {
+    body: SaveAgentJobRequest;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs';
+};
+
+export type CreateAgentJobResponses = {
+    /**
+     * The job
+     */
+    200: AgentJobResponse;
+};
+
+export type CreateAgentJobResponse = CreateAgentJobResponses[keyof CreateAgentJobResponses];
+
+export type DeleteAgentJobData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        jobId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs/{jobId}';
+};
+
+export type DeleteAgentJobResponses = {
+    /**
+     * Deleted
+     */
+    204: void;
+};
+
+export type DeleteAgentJobResponse = DeleteAgentJobResponses[keyof DeleteAgentJobResponses];
+
+export type UpdateAgentJobData = {
+    body: SaveAgentJobRequest;
+    path: {
+        ws: string;
+        agentId: string;
+        jobId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs/{jobId}';
+};
+
+export type UpdateAgentJobResponses = {
+    /**
+     * The job
+     */
+    200: AgentJobResponse;
+};
+
+export type UpdateAgentJobResponse = UpdateAgentJobResponses[keyof UpdateAgentJobResponses];
+
+export type SetAgentJobStateData = {
+    body: SetAgentJobStateRequest;
+    path: {
+        ws: string;
+        agentId: string;
+        jobId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs/{jobId}/state';
+};
+
+export type SetAgentJobStateResponses = {
+    /**
+     * The job
+     */
+    200: AgentJobResponse;
+};
+
+export type SetAgentJobStateResponse = SetAgentJobStateResponses[keyof SetAgentJobStateResponses];
+
+export type TestAgentJobData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        jobId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/jobs/{jobId}/test';
+};
+
+export type TestAgentJobResponses = {
+    /**
+     * The test run
+     */
+    200: AgentJobRunResponse;
+};
+
+export type TestAgentJobResponse = TestAgentJobResponses[keyof TestAgentJobResponses];
+
+export type AgentJobRunsData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+    };
+    query?: {
+        jobId?: string;
+        before?: string;
+    };
+    url: '/v1/w/{ws}/agents/{agentId}/runs';
+};
+
+export type AgentJobRunsResponses = {
+    /**
+     * Runs
+     */
+    200: AgentJobRunsResponse;
+};
+
+export type AgentJobRunsResponse2 = AgentJobRunsResponses[keyof AgentJobRunsResponses];
+
+export type AgentJobRunData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        runId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/runs/{runId}';
+};
+
+export type AgentJobRunResponses = {
+    /**
+     * The run
+     */
+    200: AgentJobRunResponse;
+};
+
+export type AgentJobRunResponse2 = AgentJobRunResponses[keyof AgentJobRunResponses];
+
+export type StopAgentJobRunData = {
+    body?: never;
+    path: {
+        ws: string;
+        agentId: string;
+        runId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agents/{agentId}/runs/{runId}/stop';
+};
+
+export type StopAgentJobRunResponses = {
+    /**
+     * The run
+     */
+    200: AgentJobRunResponse;
+};
+
+export type StopAgentJobRunResponse = StopAgentJobRunResponses[keyof StopAgentJobRunResponses];
+
+export type AgentJobPolicyData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agent-jobs/policy';
+};
+
+export type AgentJobPolicyResponses = {
+    /**
+     * Policy
+     */
+    200: AgentJobPolicyResponse;
+};
+
+export type AgentJobPolicyResponse2 = AgentJobPolicyResponses[keyof AgentJobPolicyResponses];
+
+export type SetAgentJobPolicyData = {
+    body: AgentJobPolicy;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/agent-jobs/policy';
+};
+
+export type SetAgentJobPolicyResponses = {
+    /**
+     * Policy
+     */
+    200: AgentJobPolicyResponse;
+};
+
+export type SetAgentJobPolicyResponse = SetAgentJobPolicyResponses[keyof SetAgentJobPolicyResponses];
+
+export type DailyDigestData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest';
+};
+
+export type DailyDigestResponses = {
+    /**
+     * My digest
+     */
+    200: DigestResponse;
+};
+
+export type DailyDigestResponse = DailyDigestResponses[keyof DailyDigestResponses];
+
+export type UpdateDigestPrefsData = {
+    body: UpdateDigestPrefsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/prefs';
+};
+
+export type UpdateDigestPrefsResponses = {
+    /**
+     * My settings
+     */
+    200: DigestPrefsResponse;
+};
+
+export type UpdateDigestPrefsResponse = UpdateDigestPrefsResponses[keyof UpdateDigestPrefsResponses];
+
+export type PreviewDigestData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/preview';
+};
+
+export type PreviewDigestResponses = {
+    /**
+     * Started, or AI is off
+     */
+    200: DigestPreviewResponse;
+};
+
+export type PreviewDigestResponse = PreviewDigestResponses[keyof PreviewDigestResponses];
+
+export type ReadDigestData = {
+    body?: never;
+    path: {
+        ws: string;
+        digestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/{digestId}/read';
+};
+
+export type ReadDigestResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type ReadDigestResponse = ReadDigestResponses[keyof ReadDigestResponses];
+
+export type DigestItemDoneData = {
+    body: DigestItemDoneRequest;
+    path: {
+        ws: string;
+        digestId: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/{digestId}/items/{itemId}/done';
+};
+
+export type DigestItemDoneResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DigestItemDoneResponse = DigestItemDoneResponses[keyof DigestItemDoneResponses];
+
+export type DigestItemAssignData = {
+    body: DigestAssignRequest;
+    path: {
+        ws: string;
+        digestId: string;
+        itemId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/{digestId}/items/{itemId}/assign';
+};
+
+export type DigestItemAssignResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DigestItemAssignResponse = DigestItemAssignResponses[keyof DigestItemAssignResponses];
+
+export type DigestFeedbackData = {
+    body: DigestFeedbackRequest;
+    path: {
+        ws: string;
+        digestId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/digest/{digestId}/feedback';
+};
+
+export type DigestFeedbackResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type DigestFeedbackResponse = DigestFeedbackResponses[keyof DigestFeedbackResponses];
+
+export type ReportMessageData = {
+    body: ReportMessageRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/messages/{messageId}/report';
+};
+
+export type ReportMessageResponses = {
+    /**
+     * Reported
+     */
+    204: void;
+};
+
+export type ReportMessageResponse = ReportMessageResponses[keyof ReportMessageResponses];
+
+export type ListReportsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        status?: ReportStatus;
+    };
+    url: '/v1/w/{ws}/reports';
+};
+
+export type ListReportsResponses = {
+    /**
+     * Reports
+     */
+    200: ListReportsResponse;
+};
+
+export type ListReportsResponse2 = ListReportsResponses[keyof ListReportsResponses];
+
+export type ResolveReportData = {
+    body: ResolveReportRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        reportId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/reports/{reportId}';
+};
+
+export type ResolveReportResponses = {
+    /**
+     * The report
+     */
+    200: MessageReport;
+};
+
+export type ResolveReportResponse = ResolveReportResponses[keyof ResolveReportResponses];
+
+export type ListBlocksData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/blocks';
+};
+
+export type ListBlocksResponses = {
+    /**
+     * Blocked people
+     */
+    200: ListBlocksResponse;
+};
+
+export type ListBlocksResponse2 = ListBlocksResponses[keyof ListBlocksResponses];
+
+export type UnblockUserData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/blocks/{userId}';
+};
+
+export type UnblockUserResponses = {
+    /**
+     * Unblocked
+     */
+    204: void;
+};
+
+export type UnblockUserResponse = UnblockUserResponses[keyof UnblockUserResponses];
+
+export type BlockUserData = {
+    body?: never;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+        userId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/blocks/{userId}';
+};
+
+export type BlockUserResponses = {
+    /**
+     * Blocked
+     */
+    204: void;
+};
+
+export type BlockUserResponse = BlockUserResponses[keyof BlockUserResponses];
+
+export type GetBillingData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing';
+};
+
+export type GetBillingResponses = {
+    /**
+     * Billing summary
+     */
+    200: BillingResponse;
+};
+
+export type GetBillingResponse = GetBillingResponses[keyof GetBillingResponses];
+
+export type CreateBillingCheckoutData = {
+    body: CreateBillingCheckoutRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing/checkout';
+};
+
+export type CreateBillingCheckoutResponses = {
+    /**
+     * Checkout page to open
+     */
+    200: BillingRedirectResponse;
+};
+
+export type CreateBillingCheckoutResponse = CreateBillingCheckoutResponses[keyof CreateBillingCheckoutResponses];
+
+export type CreateBillingPortalData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing/portal';
+};
+
+export type CreateBillingPortalResponses = {
+    /**
+     * Billing portal to open
+     */
+    200: BillingRedirectResponse;
+};
+
+export type CreateBillingPortalResponse = CreateBillingPortalResponses[keyof CreateBillingPortalResponses];
+
+export type SetStorageAddonsData = {
+    body: SetStorageAddonsRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing/storage-addons';
+};
+
+export type SetStorageAddonsResponses = {
+    /**
+     * Checkout page to open, or the billing summary after the change
+     */
+    200: SetStorageAddonsResponse;
+};
+
+export type SetStorageAddonsResponse2 = SetStorageAddonsResponses[keyof SetStorageAddonsResponses];
+
+export type UpdateStorageCardData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing/storage-addons/card';
+};
+
+export type UpdateStorageCardResponses = {
+    /**
+     * Stripe page to open
+     */
+    200: BillingRedirectResponse;
+};
+
+export type UpdateStorageCardResponse = UpdateStorageCardResponses[keyof UpdateStorageCardResponses];
+
+export type RedeemLifetimeCodeData = {
+    body: RedeemLifetimeCodeRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/billing/redeem';
+};
+
+export type RedeemLifetimeCodeResponses = {
+    /**
+     * Billing summary with the code applied
+     */
+    200: BillingResponse;
+};
+
+export type RedeemLifetimeCodeResponse = RedeemLifetimeCodeResponses[keyof RedeemLifetimeCodeResponses];
+
+export type GetAiUsageData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/ai-usage';
+};
+
+export type GetAiUsageResponses = {
+    /**
+     * AI usage
+     */
+    200: AiUsageResponse;
+};
+
+export type GetAiUsageResponse = GetAiUsageResponses[keyof GetAiUsageResponses];
+
+export type GetAiUsageHistoryData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: {
+        kind?: AiUsageKind;
+        cursor?: string;
+    };
+    url: '/v1/w/{ws}/ai-usage/history';
+};
+
+export type GetAiUsageHistoryResponses = {
+    /**
+     * AI usage history
+     */
+    200: AiUsageHistoryResponse;
+};
+
+export type GetAiUsageHistoryResponse = GetAiUsageHistoryResponses[keyof GetAiUsageHistoryResponses];
+
+export type GetAiAccessData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/ai-access';
+};
+
+export type GetAiAccessResponses = {
+    /**
+     * AI access
+     */
+    200: AiAccessResponse;
+};
+
+export type GetAiAccessResponse = GetAiAccessResponses[keyof GetAiAccessResponses];
+
+export type UpdateAiAccessData = {
+    body: UpdateAiAccessRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/settings/ai-access';
+};
+
+export type UpdateAiAccessResponses = {
+    /**
+     * AI access
+     */
+    200: AiAccessResponse;
+};
+
+export type UpdateAiAccessResponse = UpdateAiAccessResponses[keyof UpdateAiAccessResponses];
+
+export type CreateAiCreditsCheckoutData = {
+    body: CreateAiCreditsCheckoutRequest;
+    headers?: {
+        /**
+         * Retry-safe replays: the first result is stored ~24 h per user and returned again.
+         */
+        'idempotency-key'?: string;
+    };
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/ai-usage/credits/checkout';
+};
+
+export type CreateAiCreditsCheckoutResponses = {
+    /**
+     * Checkout page to open
+     */
+    200: AiCreditsCheckoutResponse;
+};
+
+export type CreateAiCreditsCheckoutResponse = CreateAiCreditsCheckoutResponses[keyof CreateAiCreditsCheckoutResponses];
+
+export type ListDevicesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/devices';
+};
+
+export type ListDevicesResponses = {
+    /**
+     * My devices
+     */
+    200: ListDevicesResponse;
+};
+
+export type ListDevicesResponse2 = ListDevicesResponses[keyof ListDevicesResponses];
+
+export type RegisterDeviceData = {
+    body: RegisterDeviceRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/devices';
+};
+
+export type RegisterDeviceResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type RegisterDeviceResponse = RegisterDeviceResponses[keyof RegisterDeviceResponses];
+
+export type UpdateDeviceNotifyData = {
+    body: UpdateDeviceNotifyRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/devices/{id}/notify';
+};
+
+export type UpdateDeviceNotifyResponses = {
+    /**
+     * Saved
+     */
+    200: DeviceResponse;
+};
+
+export type UpdateDeviceNotifyResponse = UpdateDeviceNotifyResponses[keyof UpdateDeviceNotifyResponses];
+
+export type UnregisterDeviceData = {
+    body?: never;
+    path: {
+        token: string;
+    };
+    query?: never;
+    url: '/v1/devices/{token}';
+};
+
+export type UnregisterDeviceResponses = {
+    /**
+     * Done
+     */
+    204: void;
+};
+
+export type UnregisterDeviceResponse = UnregisterDeviceResponses[keyof UnregisterDeviceResponses];
+
+export type ClientDiagnosticData = {
+    body: ClientDiagnosticRequest;
+    path?: never;
+    query?: never;
+    url: '/v1/diagnostics';
+};
+
+export type ClientDiagnosticResponses = {
+    /**
+     * Recorded (or dropped over the cap)
+     */
+    204: void;
+};
+
+export type ClientDiagnosticResponse = ClientDiagnosticResponses[keyof ClientDiagnosticResponses];
+
+export type NpsPromptData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/nps';
+};
+
+export type NpsPromptResponses = {
+    /**
+     * ask = show the card
+     */
+    200: NpsPromptResponse;
+};
+
+export type NpsPromptResponse2 = NpsPromptResponses[keyof NpsPromptResponses];
+
+export type NpsAskData = {
+    body: NpsAskRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/nps/asks';
+};
+
+export type NpsAskResponses = {
+    /**
+     * The ask
+     */
+    200: NpsAskResponse;
+};
+
+export type NpsAskResponse2 = NpsAskResponses[keyof NpsAskResponses];
+
+export type NpsAnswerData = {
+    body: NpsAnswerRequest;
+    path: {
+        ws: string;
+        id: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/nps/asks/{id}';
+};
+
+export type NpsAnswerResponses = {
+    /**
+     * Saved
+     */
+    204: void;
+};
+
+export type NpsAnswerResponse = NpsAnswerResponses[keyof NpsAnswerResponses];
+
+export type ListAppPasswordsData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/app-passwords';
+};
+
+export type ListAppPasswordsResponses = {
+    /**
+     * App passwords
+     */
+    200: ListAppPasswordsResponse;
+};
+
+export type ListAppPasswordsResponse2 = ListAppPasswordsResponses[keyof ListAppPasswordsResponses];
+
+export type CreateAppPasswordData = {
+    body?: CreateAppPasswordRequest;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/app-passwords';
+};
+
+export type CreateAppPasswordResponses = {
+    /**
+     * Server, user name and password
+     */
+    200: CalDavPasswordResponse;
+};
+
+export type CreateAppPasswordResponse = CreateAppPasswordResponses[keyof CreateAppPasswordResponses];
+
+export type DeleteAppPasswordData = {
+    body?: never;
+    path: {
+        ws: string;
+        appPasswordId: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/app-passwords/{appPasswordId}';
+};
+
+export type DeleteAppPasswordResponses = {
+    /**
+     * Revoked
+     */
+    204: void;
+};
+
+export type DeleteAppPasswordResponse = DeleteAppPasswordResponses[keyof DeleteAppPasswordResponses];
+
+export type SupportDmData = {
+    body?: never;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/support/dm';
+};
+
+export type SupportDmResponses = {
+    /**
+     * The DM and Support's member id
+     */
+    200: SupportDmResult;
+};
+
+export type SupportDmResponse = SupportDmResponses[keyof SupportDmResponses];
+
+export type SupportRequestData = {
+    body: SupportRequestInput;
+    path: {
+        ws: string;
+    };
+    query?: never;
+    url: '/v1/w/{ws}/support/requests';
+};
+
+export type SupportRequestResponses = {
+    /**
+     * The card
+     */
+    200: SupportRequestResult;
+};
+
+export type SupportRequestResponse = SupportRequestResponses[keyof SupportRequestResponses];
